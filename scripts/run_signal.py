@@ -314,7 +314,10 @@ def intraday(now, today):
         px = d.get('last')
         if not px:
             continue
-        items.append(dict(ticker=s['ticker'], name=s['name'], px=px,
+        lvl = s.get('level')
+        items.append(dict(ticker=s['ticker'], name=s['name'], px=px, level=lvl,
+                          vs_level_pct=(round((px / lvl - 1) * 100, 2) if lvl else None),
+                          above_level=(px >= lvl) if lvl else None,
                           vs_entry_pct=round((px / s['entry'] - 1) * 100, 2),
                           to_stop_pct=round((px / s['stop'] - 1) * 100, 2),
                           to_target_pct=round((s['target'] / px - 1) * 100, 2),

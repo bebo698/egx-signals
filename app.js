@@ -242,25 +242,65 @@
     rich($('sig-note'), 'كل الأرقام فوق منقولة زي ما هي من ملف التحليل (card_rows.json) — الموقع مش بيحسب دخول ولا وقف ولا هدف. الدخول على إغلاق جلسة الاختراق · المخاطرة 5٪ من سعر الدخول · الهدف ضِعفها · أقصى مدة 15 جلسة. «أولية» معناها إن الجلسة لسه مفتوحة؛ «بيانات متحققة» معناها إن سلسلة السهم اتراجعت من الملفات الرسمية.');
   }
 
-  function renderLive(live) {
-    var strip = $('live-strip');
-    if (!live || live.state !== 'ok' || !live.session_open || !(live.items || []).length) { strip.hidden = true; return; }
-    strip.hidden = false;
-    strip.innerHTML = '';
-    var h = el('b', null, 'أسعار الجلسة');
-    strip.appendChild(h);
-    strip.appendChild(document.createTextNode(' · ' + (live.data_stamp_cairo || live.generated_at_cairo) + ' · تأخير لحد ١٥ دقيقة'));
-    var t = el('table');
-    live.items.forEach(function (it) {
-      var tr = el('tr');
-      tr.appendChild(el('td', 'num', it.ticker));
-      tr.appendChild(el('td', 'num', px(it.px)));
-      tr.appendChild(el('td', it.above_entry ? 'num up' : 'num down', pct(it.vs_entry_pct) + ' عن الدخول'));
-      tr.appendChild(el('td', 'num', 'لوقف ' + n(it.to_stop_pct, 2) + '%'));
-      tr.appendChild(el('td', 'num', 'لهدف ' + n(it.to_target_pct, 2) + '%'));
-      t.appendChild(tr);
-    });
-    strip.appendChild(t);
+  function renderLiveCard(live, sig) {
+    var body = $('live-body'), meta = $('live-meta'), notice = $('live-notice');
+    if (!body) return;
+    rich(notice, 'النموذج بيحسب على إغلاق الجلسة. اللي تحت بيقارن السعر الحالي بمستوى الاختراق — فوقه ولا تحته. ده مش إشارة لحظية: الإشارة نفسها بتتأكد بعد الإغلاق بس، وبتنشر في تحديث اليوم.');
+    body.innerHTML = '';
+    var sigs = (sig && sig.signals) || [];
+    if (!live) {
+      body.appendChild(el('div', 'empty', 'بنجيب آخر سعر…'));
+      rich(meta, '');
+      return;
+    }
+    var items = (live.items || []).filter(function (it) { return it.px != null; });
+    if (!items.length) {
+      var e = el('div', 'empty');
+      e.appendChild(el('b', null, live.state === 'ok' ? 'مفيش سعر حالي متاح للسهم/الأسهم دي.' : 'مصدر الأسعار مش راد دلوقتي.'));
+      e.appendChild(document.createTextNode(' بنعرض الإغلاق ومستوى الاختراق من ملف التحليل، ومش بنخترع سعر.'));
+      body.appendChild(e);
+    } else {
+      var t = el('table', 'tbl live-tbl');
+      t.innerHTML = '<thead><tr><th>السهم</th><th>مستوى الاختراق</th><th>السعر الحالي</th>' +
+        '<th>الفرق عن المستوى</th><th>الحالة</th><th>إغلاق التحليل</th></tr></thead>';
+      var tb = el('tbody');
+      var byT = {};
+      sigs.forEach(function (s) { byT[s.ticker] = s; });
+      items.forEach(function (it) {
+        var s = byT[it.ticker] || {};
+        var tr = el('tr');
+        tr.appendChild(el('td', 'num', it.ticker));
+        tr.appendChild(el('td', 'num', it.level == null ? '—' : px(it.level)));
+        tr.appendChild(el('td', 'num', px(it.px)));
+        tr.appendChild(el('td', it.vs_level_pct > 0 ? 'num up' : (it.vs_level_pct < 0 ? 'num down' : 'num'),
+          it.vs_level_pct == null ? '—' : pct(it.vs_level_pct)));
+        var td = el('td');
+        td.appendChild(el('span', 'pill ' + (it.above_level ? 'ver' : 'prov'),
+          it.above_level == null ? 'مستوى غير متاح' : (it.above_level ? 'فوق المستوى' : 'تحت المستوى')));
+        tr.appendChild(td);
+        tr.appendChild(el('td', 'num', s.close == null ? '—' : px(s.close)));
+        tb.appendChild(tr);
+      });
+      t.appendChild(tb);
+      body.appendChild(t);
+    }
+    var bits = [];
+    if (live.generated_at_cairo) bits.push('آخر تحديث للسعر: ' + live.generated_at_cairo + ' (القاهرة)');
+    bits.push('بيتحدث كل ١٥ دقيقة أثناء التداول');
+    if (live.session_open === false) bits.push('السوق مقفول — دي آخر أسعار معروفة');
+    if (live.state !== 'ok') bits.push('مصدر الأسعار مش راد في آخر محاولة');
+    if (live.source) bits.push('المصدر: ' + live.source);
+    rich(meta, bits.join(' · '));
+  }
+
+  var LIVE_TIMER = null;
+  function startLivePolling(sig) {
+    function pull() {
+      getJSON('data/live.json').then(function (l) { renderLiveCard(l, sig); });
+    }
+    pull();
+    if (LIVE_TIMER) clearInterval(LIVE_TIMER);
+    LIVE_TIMER = setInterval(pull, 120000);   // كل دقيقتين: بيقرا ملف الموقع، مش مصدر الأسعار
   }
 
   function normWatch(x) {
@@ -490,7 +530,7 @@
       safe(renderHero, sig);
       safe(renderClass, sig);
       safe(function () { renderRule(sig.engine && sig.engine.config); });
-      safe(renderLive, live);
+      safe(function () { startLivePolling(sig); });
       safe(renderSignals, sig);
       safe(renderWatch, sig);
       safe(function () { renderHistory(hist, sig); });

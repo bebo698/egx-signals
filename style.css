@@ -118,3 +118,9 @@ footer p{margin:0 0 8px}
 .calc-tbl td.num.down { color:#b42318; }
 .calc-tbl td.num.up { color:#1f6f43; }
 #calc-note { margin-top:10px; }
+
+/* تنبيه حد النموذج — لازم يبان، مش هامش */
+.notice { background:#fff8e6; border:1px solid #f0d18a; border-right:4px solid #c98a00; color:#4a3a10;
+  font-size:13.5px; line-height:1.85; border-radius:10px; padding:11px 13px; margin:0 0 14px; }
+.live-tbl td.num { font-variant-numeric: tabular-nums; }
+#live-meta { margin-top:10px; }
