@@ -1377,7 +1377,8 @@
     var ref = {};
     (sc.score_reference || []).forEach(function (r) { ref[r.score] = r; });
     var sCols = sc.score_columns_ar || [];
-    if (sCols.length >= 3) { cols.push(sCols[1]); cols.push(sCols[2]); }
+    // الاحتمال (كل السنين) · الرفع (كل السنين) · الرفع (٢٠٢٢–٢٠٢٦) — كلها من رؤوس الملف
+    if (sCols.length >= 5) { cols.push(sCols[1]); cols.push(sCols[2]); cols.push(sCols[4]); }
 
     var t = el('table', 'tbl spk-tbl cand-tbl');
     t.innerHTML = '<thead><tr>' + cols.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr></thead>';
@@ -1411,7 +1412,8 @@
       tr.appendChild(el('td', 'num rate', r.rate_2022_2026_pct == null ? '—' : n(r.rate_2022_2026_pct, 2) + '٪'));
       tr.appendChild(el('td', 'num', r.rate_all_pct == null ? '—' : n(r.rate_all_pct, 2) + '٪'));
       var rf = ref[r.score] || {};
-      tr.appendChild(el('td', 'num', rf.lift_2022_2026 == null ? '—' : n(rf.lift_2022_2026, 2) + '×'));
+      tr.appendChild(el('td', 'num lift', rf.lift_all == null ? '—' : n(rf.lift_all, 2) + '×'));
+      tr.appendChild(el('td', 'num lift', rf.lift_2022_2026 == null ? '—' : n(rf.lift_2022_2026, 2) + '×'));
       tb.appendChild(tr);
     });
     t.appendChild(tb);

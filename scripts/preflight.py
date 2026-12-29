@@ -220,6 +220,12 @@ chk(all(r.get('rate_all_pct') is not None and r.get('rate_2022_2026_pct') is not
 _sref = {r.get('score'): r for r in (_sc.get('score_reference') or [])}
 chk(all(r.get('score') in _sref for r in _rows), 'كل درجة في الليستة ليها صف في score_reference')
 chk(bool(_sc.get('caveat_ar')), 'التحذير موجود في الملف')
+chk(all(r.get('rate_all_pct') != (_sref.get(r.get('score')) or {}).get('lift_all') for r in _rows),
+    'عمود الرفع ≠ عمود الاحتمال (مش نفس الرقم مطبوع مرتين)')
+chk(all((_sref.get(r.get('score')) or {}).get('lift_all') is not None and (_sref.get(r.get('score')) or {}).get('lift_2022_2026') is not None for r in _rows),
+    'كل صف ليه lift_all و lift_2022_2026 من score_reference')
+print('    الرفع: ' + ', '.join('%s: %.2f× / %.2f×' % (r['ticker'], (_sref.get(r['score']) or {}).get('lift_all') or 0, (_sref.get(r['score']) or {}).get('lift_2022_2026') or 0) for r in _rows[:3]))
+
 print('    مرشحي الانفجار: %d صف · عدادات %s · متعلّمين «اجتهاد» %d' % (len(_rows), _c, sum(1 for r in _rows if r.get('ambiguous'))))
 
 print()
