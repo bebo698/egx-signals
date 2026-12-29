@@ -8,6 +8,8 @@ on:
     - cron: '*/15 7-14 * * 0-4'      # الأحد–الخميس · 07:00–14:59 UTC
   push:
     branches: [main]          # أي push على main = تشغيل يومي يدوي (للاختبار والتحديث)
+    # الـbot بيكتب commit اسمه "signal: ..." — من غير الشرط ده كل commit بتاعه بيعيد تشغيل الوركفلو
+    # ويدخل في حلقة لا نهائية (وكل لفة بتنادي مصدر الأسعار من جديد)
   workflow_dispatch:
     inputs:
       mode:
@@ -28,6 +30,7 @@ permissions:
 
 jobs:
   run:
+    if: ${{ !startsWith(github.event.head_commit.message || '', 'signal:') }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
