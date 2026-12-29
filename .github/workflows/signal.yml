@@ -14,6 +14,10 @@ on:
         description: 'daily أو intraday — سيبه فاضي والموديل يقرر لوحده'
         required: false
         default: ''
+      force:
+        description: 'true = يشغّل حتى لو نتيجة النهاردة متسجلة (اختبار المصدر)'
+        required: false
+        default: ''
 
 concurrency:
   group: signal
@@ -53,7 +57,12 @@ jobs:
         continue-on-error: true
         run: |
           set -o pipefail
-          python3 scripts/run_signal.py --mode ${{ steps.gate.outputs.mode }} 2>&1 | tee /tmp/run.log
+          EXTRA=""
+          if [ "${{ github.event_name }}" = "push" ] || [ "${{ inputs.force }}" = "true" ]; then
+            EXTRA="--force"
+          fi
+          echo "run: mode=${{ steps.gate.outputs.mode }} $EXTRA"
+          python3 scripts/run_signal.py --mode ${{ steps.gate.outputs.mode }} $EXTRA 2>&1 | tee /tmp/run.log
 
       - name: تسجيل حالة التشغيل (بتتكتب حتى لو المحرك فشل)
         if: always() && steps.gate.outputs.mode != 'skip'
