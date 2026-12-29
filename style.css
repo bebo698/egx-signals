@@ -579,3 +579,14 @@ details.more > *:not(summary) { padding-bottom: 6px; }
   background: rgba(240, 180, 41, .06); border-radius: 9px; padding: 8px 10px;
 }
 .lesson-meta { margin: 9px 0 0 !important; color: var(--muted2) !important; }
+
+/* ---------- تبويبات بدل الباجر ---------- */
+.topnav { flex-wrap: wrap; overflow-x: visible; row-gap: 6px; }
+.topnav a.on {
+  color: #04150c !important;
+  background: linear-gradient(180deg, #4dffa6, #23d97e);
+  border-color: transparent !important;
+  box-shadow: 0 0 18px rgba(0, 255, 136, .35);
+}
+main.wrap > section { margin: 0 0 18px; }
+main.wrap > section.card { display: block; }

@@ -1609,8 +1609,9 @@
       if (!head) { head = el('div', 'blk-head'); v.sec.insertBefore(head, v.sec.firstChild); }
       head.textContent = '';
       head.appendChild(el('span', 'bh-name', v.blk.label));
-      head.appendChild(el('span', 'bh-pos', 'صفحة ' + (k + 1) + ' من ' + total));
+      head.appendChild(el('span', 'bh-pos', 'تبويب ' + (k + 1) + ' من ' + total));
     });
+    buildTabs();
   }
 
   /* ---------- دروس تحليلية ---------- */
@@ -1754,7 +1755,79 @@
       if ($('lessons-count')) $('lessons-count').textContent = '· ' + list.length + ' درس';
       if ($('lessons-note')) rich($('lessons-note'), 'كل درس: شارت الحالة، أرقام القياس، والنص التحليلي. الأوامر — لما تكون موجودة — محسوبة بقاعدة النموذج، مش أوامر اتنفذت.');
       structureHeads();
-      if (window.__pager && window.__pager.fit) window.__pager.fit();
+      if (TAB_STATE.cur) showTab(TAB_STATE.cur, true);
+    });
+  }
+
+  var TAB_LABELS = {
+    'hero': 'الملخص', 'live-card': 'السعر الحالي', 'cls-card': 'تصنيف الجلسة',
+    'prof-card': 'مرشحي الجلسة', 'spikec-card': 'مرشحي الانفجار',
+    'review-card': 'أسهم جلسة اليوم', 'eval-card': 'تقييم الجلسة السابقة', 'watch-card': 'تحت المراقبة',
+    'lessons-card': 'دروس تحليلية', 'calc-card': 'حاسبة الدخول', 'stats-card': 'الأرقام المقيسة',
+    'spike-card': 'الانفجارات', 'hist-card': 'السجل', 'rule-card': 'الشرط المؤهل'
+  };
+  var TAB_STATE = { list: [], cur: null };
+
+  function visibleSections() {
+    var vis = [];
+    BLOCKS.forEach(function (b) {
+      b.pages.forEach(function (id) {
+        var sec = $(id);
+        if (!sec || sec.hidden) return;
+        vis.push({ blk: b, sec: sec });
+      });
+    });
+    return vis;
+  }
+
+  function buildTabs() {
+    var nav = $('topnav');
+    if (!nav) return;
+    var vis = visibleSections();
+    TAB_STATE.list = vis;
+    nav.textContent = '';
+    var lastBlk = null;
+    vis.forEach(function (v) {
+      if (v.blk.id !== lastBlk) {
+        nav.appendChild(el('span', 'tn-grp', v.blk.label));
+        lastBlk = v.blk.id;
+      }
+      var a = el('a', null, TAB_LABELS[v.sec.id] || v.sec.id);
+      a.href = '#' + v.sec.id;
+      a.setAttribute('data-target', v.sec.id);
+      if (v.sec.id === TAB_STATE.cur) a.classList.add('on');
+      a.addEventListener('click', function (ev) { ev.preventDefault(); showTab(v.sec.id); });
+      nav.appendChild(a);
+    });
+  }
+
+  function showTab(id, noHash) {
+    var vis = TAB_STATE.list.length ? TAB_STATE.list : visibleSections();
+    var target = null;
+    vis.forEach(function (v) { if (v.sec.id === id) target = v.sec; });
+    if (!target) return;
+    vis.forEach(function (v) { v.sec.style.display = (v.sec === target) ? '' : 'none'; });
+    TAB_STATE.cur = id;
+    var nav = $('topnav');
+    if (nav) {
+      [].slice.call(nav.querySelectorAll('a')).forEach(function (a) {
+        a.classList.toggle('on', a.getAttribute('data-target') === id);
+      });
+    }
+    if (!noHash) {
+      try { history.replaceState(null, '', '#' + id); } catch (e) {}
+      window.scrollTo(0, 0);
+    }
+  }
+
+  function initTabs() {
+    buildTabs();
+    var start = (location.hash || '').replace(/^#/, '');
+    var ok = TAB_STATE.list.some(function (v) { return v.sec.id === start; });
+    showTab(ok ? start : (TAB_STATE.list.length ? TAB_STATE.list[0].sec.id : 'hero'), true);
+    window.addEventListener('hashchange', function () {
+      var h = (location.hash || '').replace(/^#/, '');
+      if (h) showTab(h, true);
     });
   }
 
@@ -1906,8 +1979,7 @@
       safe(renderFoot, sig);
       safe(initLessons);
       safe(structureHeads);
-      safe(initPager);
+      safe(initTabs);
       safe(initCollapse);
-      safe(initTopNav);
     });
 })();
