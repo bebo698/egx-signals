@@ -385,7 +385,8 @@ def intraday(now, today):
         if lvl and px >= lvl:
             c = crossings.get(t)
             if not c or c.get('date') != sess_key:
-                crossings[t] = dict(date=sess_key, time=stamp_text(now).split(' ')[1],
+                # وقت اللمسة = وقت الاقتباس نفسه، مش وقت ما الجوب شافه
+                crossings[t] = dict(date=sess_key, time=(stamp_time or stamp_text(now).split(' ')[1]),
                                     px=px, level=lvl, name=w.get('name') or t)
     for i in items:
         i.setdefault('kind', 'candidate')

@@ -368,7 +368,7 @@
     if (l.state && l.state !== 'ok') {
       kind = 'مش متحدّث'; when = hhmm(stamp); td.classList.add('stalepx');
     } else if (l.session_open) {
-      kind = 'لحظي'; when = hhmm(stamp);
+      kind = 'متأخر لحد ١٥ دقيقة'; when = hhmm(stamp);
       var t = String(l.data_stamp_cairo || '').split(' ');
       var nowm = cairoNow(), mins = null;
       if (t[1]) { var q = t[1].split(':'); mins = (nowm.hh * 60 + nowm.mm) - (+q[0] * 60 + +q[1]); }
