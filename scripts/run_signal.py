@@ -250,15 +250,31 @@ def daily(now, today):
                          if r['state'] == 'دخول' and r.get('pattern') != pattern)
 
     payload = base_payload(now, 'daily')
-    # القاعدة المعتمدة: دخول على إغلاق جلسة الاختراق · وقف ٥٪ · هدف 2R — من states.py مباشرة
-    signals = [signal_row(r, verified, today == data_date)
-               for r in states if r['state'] == 'دخول' and r.get('pattern') == pattern]
+    # المصدر الوحيد للأرقام المعروضة: ملف التحليل card_rows.json — مفيش حساب هنا
+    card = load_json(os.path.join(ROOT, 'card_rows.json'), None)
+    if not isinstance(card, dict) or not isinstance(card.get('qualified'), list):
+        write_stale(now, 'daily', 'ملف التحليل (card_rows.json) مش موجود في الريبو — مفيش أرقام تتكتب',
+                    prev, extra=extra)
+        return 0
+    if card.get('date') != today:
+        write_stale(now, 'daily', 'ملف التحليل بتاع %s — مش جلسة النهاردة (%s)' % (card.get('date'), today),
+                    prev, extra=extra)
+        return 0
+    signals = [dict(ticker=q['ticker'], name=q['name'], close=q['close'], entry=q['entry'],
+                    stop=q['stop'], target=q['target'], risk=q['risk_pct'], why=q.get('why'),
+                    level=q.get('level'), above_level_pct=q.get('above_level_pct'),
+                    vol_ratio=q.get('vol_ratio'), position=q.get('position_per_100k_1pct'),
+                    verified=(q['ticker'] in verified), provisional=(today == data_date))
+               for q in card['qualified']]
     entries = update_history(load_json(P_HISTORY, {'entries': []}).get('entries') or [], prices, today, signals)
     write_json(P_HISTORY, dict(updated=stamp_text(now), entries=list(reversed(entries))))
 
     cfg = load_json(P_CONFIG, {})
     payload.update(state='ok', stale_reason=None, data_date=today, signals=signals,
-                   watch=load_json(os.path.join(WEB, 'watch.json'), None), counts=counts,
+                   watch=card.get('watch'), stats=card.get('stats'), funnel=card.get('funnel'),
+                   analysis=dict(date=card.get('date'), session=card.get('session'),
+                                 engine=card.get('engine'), notes=card.get('notes'),
+                                 field_notes=card.get('field_notes')), counts=counts,
                    scan=dict(universe=len(prices), evaluated=len(states), excluded=sorted(EL.excluded()),
                              verified_count=len(verified)),
                    classification=dict(qualified_signals=len(signals),

@@ -1,0 +1,135 @@
+{
+ "date": "2026-12-29",
+ "session": "2026-12-30",
+ "engine": "v9.7",
+ "funnel": {
+  "universe": 129,
+  "passed_exec": 22,
+  "qualified": 2
+ },
+ "stats": {
+  "signals": 2573,
+  "years": 9,
+  "per_year": 286,
+  "win_pct": 45.9,
+  "expectancy_R": 0.279,
+  "t": 9.73,
+  "periods": {
+   "2018-21": 0.34,
+   "2022-24": 0.2,
+   "2025-26": 0.32
+  },
+  "basis": "عائد خام بعد تكلفة 0.3٪ · R = 5٪ من سعر الدخول · 129 سهم · 2018+ · دخول على إغلاق الإشارة"
+ },
+ "qualified": [
+  {
+   "ticker": "AIFI",
+   "name": "Atlas For Investment and Food Industries",
+   "close": 2.87,
+   "entry": 2.87,
+   "stop": 2.727,
+   "target": 3.157,
+   "risk_pct": 5.0,
+   "level": 2.84,
+   "above_level_pct": 1.06,
+   "vol_ratio": 2.05,
+   "ma20_slope_pct": 2.39,
+   "turnover20_m": 24.4,
+   "bars": 3361,
+   "position_per_100k_1pct": {
+    "shares": 6990,
+    "value_egp": 20060
+   },
+   "why": "كسر 2.840 (+١.١٪) · فوليوم ٢.٠٥× المتوسط · متوسط ٢٠ صاعد +٢.٤٪ · سيولة ٢٤.٤ مليون · ٣,٣٦١ جلسة"
+  },
+  {
+   "ticker": "ICFC",
+   "name": "International Company For Fertilizers",
+   "close": 30.49,
+   "entry": 30.49,
+   "stop": 28.97,
+   "target": 33.54,
+   "risk_pct": 5.0,
+   "level": 29.98,
+   "above_level_pct": 1.7,
+   "vol_ratio": 2.43,
+   "ma20_slope_pct": 1.09,
+   "turnover20_m": 27.2,
+   "bars": 2817,
+   "position_per_100k_1pct": {
+    "shares": 657,
+    "value_egp": 20030
+   },
+   "why": "كسر 29.980 (+١.٧٪) · فوليوم ٢.٤٣× المتوسط · متوسط ٢٠ صاعد +١.١٪ · سيولة ٢٧.٢ مليون · ٢,٨١٧ جلسة"
+  }
+ ],
+ "watch": {
+  "rule": "عدّى فلتر التنفيذ (سيولة 20ج ≥5M · بلا جلسة صفرية · flow ≥1 · إغلاق في أعلى نصف المدى) + فوليوم ≥1× متوسط 20 + بعيد عن قمة 52 ≤15% + مش في exclude + مش من المرشحين المؤهلين — مرتّب بالمسافة من القمة تصاعديًا",
+  "rule_note": "العدد متغيّر بالقاعدة: وسيط 3 في آخر 40 جلسة · أقل 0 · أعلى 12 · النهاردة 3",
+  "count": 3,
+  "items": [
+   {
+    "rank": 1,
+    "ticker": "COSG",
+    "name": "Cairo Oils & Soap",
+    "sector": "Food, Beverages and Tobacco",
+    "close": 1.83,
+    "high52": 1.94,
+    "to52_pct": -5.67,
+    "vol_ratio": 1.98,
+    "ma20_slope_pct": 6.65,
+    "level": 1.94,
+    "need_pct": 6.01,
+    "turnover20_m": 47.9,
+    "flow": 4.75,
+    "asof": "2026-12-29"
+   },
+   {
+    "rank": 2,
+    "ticker": "KABO",
+    "name": "El Nasr Clothes & Textiles (Kabo)",
+    "sector": "Textile & Durables",
+    "close": 9.29,
+    "high52": 10.0,
+    "to52_pct": -7.1,
+    "vol_ratio": 1.74,
+    "ma20_slope_pct": 3.83,
+    "level": 10.0,
+    "need_pct": 7.64,
+    "turnover20_m": 30.4,
+    "flow": 5.32,
+    "asof": "2026-12-29"
+   },
+   {
+    "rank": 3,
+    "ticker": "ALCN",
+    "name": "Alexandria Containers and goods",
+    "sector": "Shipping & Transportation Services",
+    "close": 30.25,
+    "high52": 35.07,
+    "to52_pct": -13.74,
+    "vol_ratio": 3.51,
+    "ma20_slope_pct": -1.53,
+    "level": 35.07,
+    "need_pct": 15.93,
+    "turnover20_m": 5.6,
+    "flow": 2.62,
+    "asof": "2026-12-29"
+   }
+  ],
+  "excluded": [
+   {
+    "ticker": "SNFC",
+    "reason": "آخر شمعة ٢٨ ديسمبر — الملف الرسمي لسه مش عندنا، مفيش قرار على شمعة ناقصة"
+   }
+  ]
+ },
+ "field_notes": {
+  "level": "أعلى إغلاق في آخر ٢٥٢ جلسة قبل اليوم — نفس الرقم اللي الفلتر بيقارن بيه",
+  "above_level_pct": "(الإغلاق ÷ level − ١) × ١٠٠ — شرط النمط ≥ ٠",
+  "vol_ratio": "فوليوم اليوم ÷ متوسط ٢٠ جلسة — شرط النمط ≥ ١.٥",
+  "to52_pct": "للمراقبة: المسافة تحت القمة (سالبة) · need_pct = الحركة المطلوبة للوصول",
+  "why": "نص جاهز للعرض مبني على نفس الحقول — مش حساب تاني"
+ },
+ "notes": "الدخول على إغلاق الإشارة (قاعدة موحّدة ٢٩ ديسمبر). مفيش أرقام غير مقاسة."
+}

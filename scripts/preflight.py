@@ -18,7 +18,7 @@ REQUIRED = [
     'VERSION', 'states.py', 'filters.py', 'patterns.py', 'names.py', 'dict.py',
     'prices6.json', 'qualify_v9.json', 'exclude.json', 'bibo/__init__.py', 'bibo/fetch.py',
     'bibo/exits.py', 'bibo/horizons.py', 'scripts/run_signal.py', 'scripts/session_gate.py',
-    'scripts/engine_lib.py', 'scripts/fetch_sources.py', 'index.html', 'app.js', 'style.css', 'vercel.json', 'site_config.json', '.github/workflows/signal.yml',
+    'scripts/engine_lib.py', 'scripts/fetch_sources.py', 'card_rows.json', 'index.html', 'app.js', 'style.css', 'vercel.json', 'site_config.json', '.github/workflows/signal.yml',
 ]
 fails = []
 
@@ -69,7 +69,36 @@ for t, rows in seen.items():
         bad.append('%s: %s' % (t, ' · '.join('%s=%s' % (src, (r['entry'], r['stop'], r['target'])) for src, r in rows)))
 chk(not bad, 'مفيش سهم برقمين مختلفين في أي جدول' + ('' if not bad else ': ' + ' | '.join(bad)))
 watch = sig.get('watch')
-chk(watch is None or isinstance(watch, list), 'قسم المراقبة (لو موجود) ليستة من ملف التحليل')
+chk(watch is None or isinstance(watch, dict), 'قسم المراقبة (لو موجود) جاي من ملف التحليل')
+
+print('٣-ج) كل رقم معروض في الموقع = نفس الرقم في card_rows.json (المصدر الوحيد)')
+card = json.load(open(os.path.join(ROOT, 'card_rows.json'), encoding='utf-8'))
+chk(sig.get('data_date') == card.get('date'), 'تاريخ الموقع (%s) = تاريخ ملف التحليل (%s)' % (sig.get('data_date'), card.get('date')))
+qs = {q['ticker']: q for q in (card.get('qualified') or [])}
+ss = {r['ticker']: r for r in (sig.get('signals') or [])}
+chk(sorted(qs) == sorted(ss), 'نفس الأسهم: الملف %s · الموقع %s' % (sorted(qs), sorted(ss)))
+drift = []
+for t in sorted(set(qs) & set(ss)):
+    q, r = qs[t], ss[t]
+    for kf, ks in (('close', 'close'), ('entry', 'entry'), ('stop', 'stop'), ('target', 'target'), ('risk_pct', 'risk')):
+        if abs(float(q[kf]) - float(r[ks])) > 1e-9:
+            drift.append('%s %s: الملف %s ≠ الموقع %s' % (t, kf, q[kf], r[ks]))
+    if (q.get('why') or '') != (r.get('why') or ''):
+        drift.append('%s: نص السبب مختلف' % t)
+    if (q.get('position_per_100k_1pct') or {}).get('shares') != (r.get('position') or {}).get('shares'):
+        drift.append('%s: حجم المركز مختلف' % t)
+chk(not drift, 'أرقام الإشارات منقولة حرفيًا من الملف' + ('' if not drift else ': ' + ' · '.join(drift)))
+sd, st = card.get('stats') or {}, sig.get('stats') or {}
+for k in ('signals', 'years', 'per_year', 'win_pct', 'expectancy_R', 't'):
+    chk(sd.get(k) == st.get(k), 'stats.%s: الملف %s = الموقع %s' % (k, sd.get(k), st.get(k)))
+for k in (sd.get('periods') or {}):
+    chk((sd['periods'] or {}).get(k) == (st.get('periods') or {}).get(k), 'stats.periods[%s] = %s' % (k, sd['periods'].get(k)))
+chk(card.get('funnel') == sig.get('funnel'), 'مسار الفلترة منقول زي ما هو: %s' % (sig.get('funnel'),))
+cw, sw = card.get('watch') or {}, sig.get('watch') or {}
+chk((cw.get('items') or []) == (sw.get('items') or []), 'ليستة المراقبة منقولة زي ما هي (%d)' % len(cw.get('items') or []))
+chk(cw.get('rule') == sw.get('rule') and cw.get('rule_note') == sw.get('rule_note'), 'قاعدة وملاحظة المراقبة منقولة زي ما هي')
+chk(cw.get('excluded') == sw.get('excluded'), 'المستثنى من المراقبة منقول زي ما هو')
+
 
 print('٤) ملفات الموقع سليمة')
 for f in ('data/signal.json', 'data/history.json', 'data/live.json'):
@@ -85,7 +114,7 @@ chk(sig.get('engine', {}).get('config', {}).get('version') == cfg.get('version')
     'نسخة الموقع في signal.json = نسخة site_config (%s)' % cfg.get('version'))
 chk(sig.get('data_date') == last, 'data_date في signal.json (%s) = آخر جلسة في البيانات' % sig.get('data_date'))
 chk(cfg['measured'].get('planning_r') is not None, 'رقم التوقع للتخطيط موجود (%sR) — مصدر واحد للهيرو والجدول' % cfg['measured'].get('planning_r'))
-chk(cfg['measured'].get('signals_per_year') is not None, 'رقم إشارات/سنة موجود (%s)' % cfg['measured'].get('signals_per_year'))
+chk((sig.get('stats') or {}).get('per_year') is not None, 'رقم إشارات/سنة جاي من ملف التحليل (%s)' % (sig.get('stats') or {}).get('per_year'))
 hist = json.load(open(os.path.join(ROOT, 'data/history.json'), encoding='utf-8'))
 hrows = {(h['date'], h['ticker']): h for h in (hist.get('entries') or [])}
 mismatch = []

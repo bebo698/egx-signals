@@ -100,7 +100,8 @@
     var cfg = (sig.engine && sig.engine.config) || {};
     var h = cfg.hero || {}, m = cfg.measured || {};
     var planR = m.planning_r;
-    var rYear = (planR != null && m.signals_per_year != null) ? planR * m.signals_per_year : null;
+    var perYear = (sig.stats && sig.stats.per_year != null) ? sig.stats.per_year : m.signals_per_year;
+    var rYear = (planR != null && perYear != null) ? planR * perYear : null;
     $('hero-r').textContent = planR != null ? n(planR, 2) + 'R' : '—';
     if (rYear != null) {
       rich($('hero-line'), n(rYear, 0) + 'R في السنة · ' + (h.annual_at_1pct || '—') + ' سنويًا بمخاطرة 1%');
@@ -212,28 +213,38 @@
       return;
     }
     var t = el('table', 'tbl');
-    t.innerHTML = '<thead><tr><th>السهم</th><th>الاسم</th><th>إغلاق</th><th>تغير اليوم</th><th>دخول</th><th>وقف</th><th>هدف</th><th>مخاطرة</th><th>البيانات</th></tr></thead>';
+    t.innerHTML = '<thead><tr><th>السهم</th><th>الاسم</th><th>إغلاق</th><th>دخول</th><th>وقف</th><th>هدف</th><th>مخاطرة</th><th>البيانات</th></tr></thead>';
     var tb = el('tbody');
     sigs.forEach(function (s) {
       var tr = el('tr');
       tr.appendChild(el('td', 'num', s.ticker));
       tr.appendChild(el('td', 'name', s.name));
       tr.appendChild(el('td', 'num', px(s.close)));
-      tr.appendChild(el('td', s.chg > 0 ? 'num up' : (s.chg < 0 ? 'num down' : 'num'), pct(s.chg)));
       tr.appendChild(el('td', 'num', px(s.entry)));
       tr.appendChild(el('td', 'num', px(s.stop)));
       tr.appendChild(el('td', 'num', px(s.target)));
       tr.appendChild(el('td', 'num', n(s.risk, 1) + '%'));
       var tdd = el('td');
-      if (s.provisional) tdd.appendChild(el('span', 'pill prov', 'أولية — البيانات تحت التحقق'));
+      if (s.provisional) tdd.appendChild(el('span', 'pill prov', 'أولية'));
       tdd.appendChild(document.createTextNode(' '));
       tdd.appendChild(el('span', 'pill ver', s.verified ? 'بيانات متحققة' : 'بيانات غير متحققة'));
       tr.appendChild(tdd);
       tb.appendChild(tr);
+      if (s.why || (s.position && s.position.shares)) {
+        var sr = el('tr', 'whyrow');
+        var cell = el('td'); cell.colSpan = 8;
+        if (s.why) { var w = el('div', 'why'); rich(w, s.why); cell.appendChild(w); }
+        if (s.position && s.position.shares) {
+          var pos = el('div', 'why pos');
+          rich(pos, 'حجم المركز لكل 100 ألف جنيه بمخاطرة 1%: ' + i(s.position.shares) + ' سهم (' + i(s.position.value_egp) + ' جنيه)');
+          cell.appendChild(pos);
+        }
+        sr.appendChild(cell); tb.appendChild(sr);
+      }
     });
     t.appendChild(tb);
     box.appendChild(t);
-    rich($('sig-note'), 'الدخول على إغلاق جلسة الاختراق · الوقف أدنى قاع في آخر ٥ جلسات · الهدف ضِعف المخاطرة · أقصى مدة ١٥ جلسة. «أولية» معناها إن الإشارة لسه على بيانات آخر جلسة ومحتاجة تحقق؛ و«بيانات متحققة» معناها إن سلسلة السهم دي اتراجعت من الملفات الرسمية (٤٢ من ١٢٩).');
+    rich($('sig-note'), 'كل الأرقام فوق منقولة زي ما هي من ملف التحليل (card_rows.json) — الموقع مش بيحسب دخول ولا وقف ولا هدف. الدخول على إغلاق جلسة الاختراق · المخاطرة 5٪ من سعر الدخول · الهدف ضِعفها · أقصى مدة 15 جلسة. «أولية» معناها إن الجلسة لسه مفتوحة؛ «بيانات متحققة» معناها إن سلسلة السهم اتراجعت من الملفات الرسمية.');
   }
 
   function renderLive(live) {
@@ -273,96 +284,64 @@
 
   function renderWatch(sig) {
     var box = $('watch'); box.innerHTML = '';
-    var raw = sig.watch;
-    if (!raw || !raw.length) {
+    var w = sig.watch;
+    if (!w || typeof w !== 'object' || !w.items || !w.items.length) {
       var e = el('div', 'empty');
       e.appendChild(el('b', null, 'قسم المراقبة لسه مش منزّل.'));
       e.appendChild(document.createTextNode(' الليستة دي بتتولد من ملف التحليل (نفس مصدر الكارت) وبتظهر هنا أول ما ينزل — الموقع مش بيحسبها بنفسه.'));
       box.appendChild(e);
       return;
     }
-    var items = raw.map(normWatch).filter(function (x) { return x.code && x.px != null; });
-    items.sort(function (p, q) {
-      var a = p.need == null ? 999 : p.need, b = q.need == null ? 999 : q.need;
-      return a - b;
-    });
+    if (w.rule) { var r = el('div', 'rule'); rich(r, 'القاعدة: ' + w.rule); box.appendChild(r); }
+    if (w.rule_note) { var rn = el('div', 'fine rulenote'); rich(rn, w.rule_note); box.appendChild(rn); }
     var t = el('table', 'tbl');
-    t.innerHTML = '<thead><tr><th>الاسم</th><th>الكود</th><th>الإغلاق</th><th>المسافة من قمة ٥٢</th>' +
-      '<th>الفوليوم / متوسطه</th><th>مستوى الاختراق</th><th>بعيد عنه</th></tr></thead>';
+    t.innerHTML = '<thead><tr><th>الاسم</th><th>الكود</th><th>القطاع</th><th>الإغلاق</th><th>المسافة من قمة ٥٢</th>' +
+      '<th>الفوليوم / متوسطه</th><th>مستوى الاختراق</th><th>بعيد عنه</th><th>سيولة ٢٠ ج</th></tr></thead>';
     var tb = el('tbody');
-    items.slice(0, 10).forEach(function (x) {
+    w.items.slice(0, 12).forEach(function (x) {
       var tr = el('tr');
-      tr.appendChild(el('td', 'name', x.name));
-      tr.appendChild(el('td', 'num', x.code));
-      tr.appendChild(el('td', 'num', px(x.px)));
-      tr.appendChild(el('td', 'num', x.to52 == null ? '—' : n(x.to52, 2) + '%'));
-      tr.appendChild(el('td', 'num', x.volr == null ? '—' : n(x.volr, 2) + '×'));
+      tr.appendChild(el('td', 'name', x.name || '—'));
+      tr.appendChild(el('td', 'num', x.ticker));
+      tr.appendChild(el('td', 'sector', x.sector || '—'));
+      tr.appendChild(el('td', 'num', px(x.close)));
+      tr.appendChild(el('td', 'num', x.to52_pct == null ? '—' : n(x.to52_pct, 2) + '%'));
+      tr.appendChild(el('td', 'num', x.vol_ratio == null ? '—' : n(x.vol_ratio, 2) + '×'));
       tr.appendChild(el('td', 'num', x.level == null ? '—' : px(x.level)));
-      tr.appendChild(el('td', 'num', x.need == null ? '—' : n(x.need, 2) + '%'));
+      tr.appendChild(el('td', 'num', x.need_pct == null ? '—' : n(x.need_pct, 2) + '%'));
+      tr.appendChild(el('td', 'num', x.turnover20_m == null ? '—' : n(x.turnover20_m, 1) + 'M'));
       tb.appendChild(tr);
     });
     t.appendChild(tb);
     box.appendChild(t);
-    var f = el('p', 'fine');
-    rich(f, 'مرتبة بالأقرب للشرط · ' + items.length + ' سهم في الليستة · المصدر: ملف التحليل');
-    box.appendChild(f);
-  }
-
-  function renderHistory(hist, sig) {
-    var box = $('history'); box.innerHTML = '';
-    var rows = (hist && hist.entries) || [];
-    if (!rows.length) {
-      box.appendChild(el('div', 'empty', 'السجل بيبدأ من أول جلسة بعد التشغيل.'));
-      return;
+    if (w.excluded && w.excluded.length) {
+      var ex = el('div', 'fine excluded');
+      ex.appendChild(el('b', null, 'مستثنى: '));
+      w.excluded.forEach(function (x, k) {
+        if (k) ex.appendChild(document.createTextNode(' · '));
+        var sp = el('span');
+        sp.appendChild(ltr(x.ticker));
+        sp.appendChild(document.createTextNode(' — ' + (x.reason || '')));
+        ex.appendChild(sp);
+      });
+      box.appendChild(ex);
     }
-    var dates = rows.map(function (r) { return r.date; }).sort();
-    $('hist-range').textContent = '— ' + arabicDate(dates[0]) + ' إلى ' + arabicDate(dates[dates.length - 1]);
-    var t = el('table', 'tbl');
-    t.innerHTML = '<thead><tr><th>التاريخ</th><th>السهم</th><th>دخول</th><th>وقف</th><th>هدف</th><th>النتيجة</th><th>عائد</th><th>جلسات</th></tr></thead>';
-    var tb = el('tbody');
-    rows.slice(0, 40).forEach(function (r) {
-      var tr = el('tr');
-      tr.appendChild(el('td', 'num', r.date));
-      tr.appendChild(el('td', 'num', r.ticker));
-      tr.appendChild(el('td', 'num', px(r.entry)));
-      tr.appendChild(el('td', 'num', px(r.stop)));
-      tr.appendChild(el('td', 'num', px(r.target)));
-      var kind = r.outcome === 'هدف' ? 'tgt' : (r.outcome === 'وقف' ? 'stp' : (r.outcome === 'منتهي بالزمن' ? 'tmo' : 'wait'));
-      var td = el('td'); td.appendChild(el('span', 'pill ' + kind, r.outcome)); tr.appendChild(td);
-      tr.appendChild(el('td', r.ret_pct > 0 ? 'num up' : (r.ret_pct < 0 ? 'num down' : 'num'), r.ret_pct == null ? '—' : pct(r.ret_pct)));
-      tr.appendChild(el('td', 'num', r.sessions || '—'));
-      tb.appendChild(tr);
-    });
-    t.appendChild(tb);
-    var hs = sig.history;
-    if (hs) {
-      var tot = el('tr', 'total');
-      tot.appendChild(el('td', null, ''));
-      tot.appendChild(el('td', null, 'الإجمالي'));
-      tot.appendChild(el('td', 'num', ''));
-      tot.appendChild(el('td', 'num', ''));
-      tot.appendChild(el('td', 'num', ''));
-      tot.appendChild(el('td', 'num', hs.closed + ' مقفول · ' + hs.open + ' مفتوح'));
-      tot.appendChild(el('td', 'num', hs.avg_ret_pct == null ? '—' : pct(hs.avg_ret_pct)));
-      tot.appendChild(el('td', 'num', hs.win_pct == null ? '—' : n(hs.win_pct, 1) + '%'));
-      t.appendChild(tot);
-    }
-    box.appendChild(t);
   }
 
   function renderStats(sig) {
     var cfg = (sig.engine && sig.engine.config) || {};
     var m = cfg.measured || {};
-    rich($('stats-note'), [m.note, m.review_note, cfg.source_note].filter(Boolean).join(' · '));
+    var st = sig.stats || {}, fn = sig.funnel || {}, pd = st.periods || {};
+    rich($('stats-note'), [st.basis, cfg.source_note].filter(Boolean).join(' · '));
     var rows = [
-      ['أفضلية النمط على السوق في 3 جلسات — 2018 إلى 2021', m.periods ? n(m.periods['2018_21'], 3) + 'R' : '—', ''],
-      ['أفضلية 2022 إلى 2024', m.periods ? n(m.periods['2022_24'], 3) + 'R' : '—', ''],
-      ['أفضلية 2025 إلى 2026', m.periods ? n(m.periods['2025_26'], 3) + 'R' : '—', ''],
-      ['خارج العينة', m.out_of_sample ? 'بناء ' + n(m.out_of_sample.build, 3) + 'R · اختبار ' + n(m.out_of_sample.test, 3) + 'R' : '—', ''],
-      ['إشارات في السنة', i(m.signals_per_year), ''],
-      ['نسبة الوصول للهدف', n(m.win_rate_pct, 1) + '%', ''],
-      ['التوقع المقيس', m.expectancy_r == null ? '—' : n(m.expectancy_r, 3) + 'R', 'والتخطيط المستخدم ' + n(m.planning_r, 2) + 'R'],
-      ['قيمة t', n(m.t, 2), '']
+      ['إشارات في السنة', i(st.per_year), ''],
+      ['نسبة الوصول للهدف', st.win_pct == null ? '—' : n(st.win_pct, 1) + '%', ''],
+      ['التوقع المقيس', st.expectancy_R == null ? '—' : n(st.expectancy_R, 3) + 'R', 'والتخطيط المستخدم ' + n(m.planning_r, 2) + 'R'],
+      ['قيمة t', st.t == null ? '—' : n(st.t, 2), ''],
+      ['إجمالي الإشارات المقاسة', st.signals == null ? '—' : i(st.signals) + ' في ' + i(st.years) + ' سنين', ''],
+      ['أفضلية 2018 إلى 2021', pd['2018-21'] == null ? '—' : n(pd['2018-21'], 2) + 'R', 'لكل صفقة على 3 جلسات'],
+      ['أفضلية 2022 إلى 2024', pd['2022-24'] == null ? '—' : n(pd['2022-24'], 2) + 'R', ''],
+      ['أفضلية 2025 إلى 2026', pd['2025-26'] == null ? '—' : n(pd['2025-26'], 2) + 'R', ''],
+      ['مسار الفلترة النهاردة', fn.universe == null ? '—' : i(fn.universe) + ' → ' + i(fn.passed_exec) + ' → ' + i(fn.qualified), 'كون ← عدّوا فلتر التنفيذ ← مؤهلين']
     ];
     var t = $('stats'); t.innerHTML = '';
     var tb = el('tbody');

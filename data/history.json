@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-29 17:55",
+ "updated": "2026-12-29 17:56",
  "entries": [
   {
    "date": "2026-12-29",
    "ticker": "ICFC",
-   "name": "الدولية للأسمدة والكيماويات",
+   "name": "International Company For Fertilizers",
    "entry": 30.49,
-   "stop": 28.965,
-   "target": 33.539,
+   "stop": 28.97,
+   "target": 33.54,
    "risk": 5.0,
    "outcome": "مفتوح",
    "exit_date": "",
@@ -18,7 +18,7 @@
   {
    "date": "2026-12-29",
    "ticker": "AIFI",
-   "name": "اطلس للاستثمار والصناعات الغذائية",
+   "name": "Atlas For Investment and Food Industries",
    "entry": 2.87,
    "stop": 2.727,
    "target": 3.157,

@@ -15,3 +15,4 @@ scripts/
 *.md
 VERSION
 data/card.html
+card_rows.json
