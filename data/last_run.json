@@ -2,9 +2,9 @@
  "event": "push",
  "mode": "daily",
  "engine_outcome": "success",
- "run_id": "52569305937",
- "sha": "15e9e3f",
- "finished_utc": "2026-12-29T16:58:07Z",
+ "run_id": "52570040765",
+ "sha": "bde5899",
+ "finished_utc": "2026-12-29T17:02:04Z",
  "log_tail": [
   "OK 2026-12-29 · إشارات النمط المؤهل: 2 · الحالات: {'دخول': 27, 'مراقبة': 7, 'لا نمط': 1, 'ممنوع': 93}",
   "تليجرام: البوت @egx1_signals_bot",
@@ -14,8 +14,9 @@
   "تليجرام: chat id اتحفظ في data/telegram_chat.json",
   "تليجرام: رسالة الربط اتبعتت ",
   "تليجرام: مفيش لمسة جديدة — مفيش تنبيهات",
-  "/home/runner/work/egx-signals/egx-signals/scripts/session_summary.py:156: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).",
+  "/home/runner/work/egx-signals/egx-signals/scripts/session_summary.py:157: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).",
   "  now = datetime.datetime.utcnow() + datetime.timedelta(hours=2)   # القاهرة (+٢ شتا)",
-  "ملخص: بره نافذة الإغلاق (18:58 القاهرة) — مفيش رسالة"
+  "ملخص: وضع التجربة — الحمايات متخطية للرسالة دي بس",
+  "ملخص: اتبعت"
  ]
 }
