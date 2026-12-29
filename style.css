@@ -670,3 +670,10 @@ main.wrap > section { overflow: hidden; }
 }
 .pgbar .pg-btn:disabled { opacity: .3; cursor: default; }
 .lessons-grid .lesson { margin: 0; }
+
+@media (max-height: 640px) {
+  main.wrap .hero { gap: 8px; }
+  main.wrap .hero .card { padding: 12px 14px; }
+  main.wrap .hero .big { font-size: 30px; }
+  main.wrap > section.card > h2 { font-size: 14px; padding: 5px 12px; }
+}

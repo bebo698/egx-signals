@@ -1765,6 +1765,7 @@
       if ($('lessons-count')) $('lessons-count').textContent = '· ' + list.length + ' درس';
       if ($('lessons-note')) rich($('lessons-note'), 'كل درس: شارت الحالة، أرقام القياس، والنص التحليلي. الأوامر — لما تكون موجودة — محسوبة بقاعدة النموذج، مش أوامر اتنفذت.');
       structureHeads();
+      initPagers();
     });
   }
 
@@ -1875,12 +1876,14 @@
   /* ---------- صفحات جوه التبويب: مفيش سكرول ---------- */
   var PAGERS = [
     { host: 'live-body', per: 8 },
+    { host: 'profile-body', per: 5 },
     { host: 'spikec', per: 6 },
     { host: 'watch', per: 3 },
     { host: 'history', per: 5 },
     { host: 'spike', per: 1 },
     { host: 'review', per: 5 },
-    { host: 'lessons', per: 1 }
+    { host: 'lessons', per: 1 },
+    { host: 'eval', per: 4 }
   ];
 
   function pagerItems(host) {
