@@ -25,6 +25,7 @@ concurrency:
 
 permissions:
   contents: write
+  issues: write
 
 jobs:
   run:
@@ -121,6 +122,7 @@ jobs:
 
       # نشر الداتا على ريبو الداتا العام — commit الداتا مش بيعمل build على Vercel
       - name: نشر الداتا على ريبو الداتا
+        id: publish
         if: always() && steps.gate.outputs.mode != 'skip'
         continue-on-error: true
         run: |
@@ -143,6 +145,14 @@ jobs:
           fi
           git commit -q -m "data: $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -q origin main && echo "الداتا اتنشرت"
+
+      - name: إبلاغ لو نشر الداتا فشل
+        if: always() && steps.publish.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BODY="$(tail -40 /tmp/run.log 2>/dev/null || echo 'مفيش لوج')"
+          gh issue create --title "نشر الداتا فشل — $(date -u +%Y-%m-%dT%H:%MZ)" --body "$BODY" || true
 
       - name: فشل الـjob لو المحرك فشل
         if: steps.engine.outcome == 'failure'
