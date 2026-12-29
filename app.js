@@ -167,10 +167,10 @@
     var live = window.__live;
     var sigs = (staleNow && lg && lg.signals) ? lg.signals : (sig.signals || []);
     $('sess-state').textContent = sigs.length ? String(sigs.length) : '0';
-    var scan = sig.scan || {};
+    var cls = sig.classification || {};
     var sm = [];
     sm.push('إشارة على النمط المؤهل');
-    if (scan.evaluated) sm.push('من ' + scan.evaluated + ' سهم اتفحصوا');
+    if (cls.total) sm.push('من ' + cls.total + ' سهم في التصنيف');
     if (live && live.session_open) sm.push('الجلسة مفتوحة دلوقتي');
     rich($('sess-meta'), sm.join(' · '));
   }
@@ -199,6 +199,40 @@
     });
   }
 
+  function renderBucketList(host, list, kind) {
+    var t = el('table', 'tbl bkt');
+    t.innerHTML = '<thead><tr><th>السهم</th><th>الاسم</th><th>إغلاق</th><th>آخر سعر</th>' +
+      (kind === 'excluded' ? '<th>الفلاتر اللي قصّته</th>' : '<th>السبب</th>') + '</tr></thead>';
+    var tb = el('tbody');
+    list.forEach(function (x) {
+      var tr = el('tr');
+      var tc = el('td', 'num');
+      tc.appendChild(document.createTextNode(x.ticker));
+      if (x.data_stale) {
+        var sp = el('span', 'pill stale', 'شمعة ٢٨ ديسمبر');
+        tc.appendChild(document.createTextNode(' '));
+        tc.appendChild(sp);
+      }
+      tr.appendChild(tc);
+      tr.appendChild(el('td', 'name', x.name || '—'));
+      tr.appendChild(el('td', 'num', px(x.close)));
+      tr.appendChild(liveCell(x.ticker));
+      var rc = el('td', 'reason');
+      if (kind === 'excluded' && (x.failed_filters || []).length) {
+        var bits = (x.failed_filters || []).map(function (f) {
+          return { liquidity_20d: 'سيولة ٢٠ج', flow: 'flow', close_in_lower_half: 'الإغلاق في النصف السفلي' }[f] || f;
+        });
+        rc.appendChild(el('b', null, bits.join(' + ')));
+        rc.appendChild(document.createElement('br'));
+      }
+      rich(rc, x.reason_ar || '—');
+      tr.appendChild(rc);
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb);
+    host.appendChild(t);
+  }
+
   function renderClass(sig) {
     var sec = $('cls-card'), box = $('buckets'), note = $('cls-note');
     var cls = sig.classification;
@@ -220,10 +254,28 @@
       var b = cls[d[0]] || (d[0] === 'excluded' ? (cls.blocked || {}) : {});
       var v = b.count || 0;
       total += v;
-      var cell = el('div', 'bucket ' + d[2]);
+      var list = (cls.lists || {})[d[0]] || [];
+      var cell = el('div', 'bucket ' + d[2] + (list.length ? ' has-list' : ''));
       cell.appendChild(el('div', 'k', d[1]));
       cell.appendChild(el('span', 'n', String(v)));
       if (b.rule) cell.appendChild(el('span', 'd', b.rule));
+      if (list.length) {
+        var tog = el('button', 'bucket-open');
+        tog.type = 'button';
+        tog.appendChild(el('span', 'arw2', '▾'));
+        tog.appendChild(document.createTextNode(' الأسهم (' + list.length + ')'));
+        var host = el('div', 'bucket-list');
+        host.hidden = true;
+        tog.addEventListener('click', function () {
+          var open = host.hidden;
+          host.hidden = !open;
+          cell.classList.toggle('open', open);
+          tog.querySelector('.arw2').style.transform = open ? 'rotate(180deg)' : '';
+          if (open && !host.childNodes.length) renderBucketList(host, list, d[0]);
+        });
+        cell.appendChild(tog);
+        cell.appendChild(host);
+      }
       box.appendChild(cell);
     });
     $('cls-total').textContent = '— ' + cls.total + ' سهم';

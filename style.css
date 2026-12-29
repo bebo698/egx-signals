@@ -396,3 +396,17 @@ tr.hitrow td:first-child { box-shadow: inset -3px 0 0 0 var(--neon, #00ff88); }
 .fblab { color: #9fb6a9; font-weight: 700; }
 
 .riskline { margin-top: 4px; color: #9fb6a9; }
+
+/* ---------- البَكِتات: ليستة قابلة للفتح ---------- */
+.bucket.has-list { cursor: default; }
+.bucket-open {
+  margin-top: 8px; background: rgba(0,255,136,.06); border: 1px solid var(--line2);
+  color: var(--neon, #00ff88); border-radius: 9px; padding: 5px 9px; font-size: 11.5px;
+  font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+}
+.bucket-open:hover { background: rgba(0,255,136,.14); }
+.bucket-list { margin-top: 8px; overflow-x: auto; }
+.bucket.open { grid-column: 1 / -1; }
+.tbl.bkt th, .tbl.bkt td { font-size: 11.5px; padding: 6px 7px; }
+.buckets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+@media (max-width: 760px) { .buckets { grid-template-columns: 1fr 1fr; } }

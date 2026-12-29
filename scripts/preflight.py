@@ -178,6 +178,23 @@ if isinstance(rv, dict) and rv:
         'متوسط R لآخر الصفقات منقول زي ما هو (%s)' % sm.get('avg_r_closed'))
     print('    مراكز %d · مقفولة %d · كسر %d · متوسط R %s' % (len(rv.get('positions') or []), len(rv.get('closed') or []), len(rv.get('broken') or []), sm.get('avg_r_closed')))
 
+# ٣-و) البَكِتات وليستاتها: كل رقم = طول ليسته بالظبط
+cl2 = sig.get('classification') or {}
+lists = cl2.get('lists') or {}
+if lists:
+    for k in ('qualified', 'watch', 'no_pattern', 'excluded'):
+        cnt = (cl2.get(k) or {}).get('count')
+        ln = len(lists.get(k) or [])
+        chk(cnt == ln, 'بَكِت %s: الرقم %s = طول الليستة %d' % (k, cnt, ln))
+    missing = [x.get('ticker') for k in lists for x in (lists.get(k) or []) if not x.get('reason_ar')]
+    chk(not missing, 'كل صف في كل ليستة فيه reason_ar (%d ناقص)' % len(missing))
+    fn2 = sig.get('funnel') or {}
+    chk(fn2.get('classified') == sum((cl2.get(k) or {}).get('count') or 0 for k in ('qualified', 'watch', 'no_pattern', 'excluded')),
+        'مجموع البَكِتات = classified (%s)' % fn2.get('classified'))
+    print('    ليستات: %s' % {k: len(v) for k, v in lists.items()})
+else:
+    print('    مفيش classification.lists في الملف — الليستات مش هتفتح')
+
 print()
 if fails:
     print('فشل %d فحص:' % len(fails))

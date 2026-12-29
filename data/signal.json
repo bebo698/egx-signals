@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "mode": "daily",
- "generated_at_utc": "2026-12-29T16:50:03Z",
- "generated_at_cairo": "2026-12-29 18:49",
+ "generated_at_utc": "2026-12-29T16:16:15Z",
+ "generated_at_cairo": "2026-12-29 18:16",
  "engine": {
   "version": "v9.7",
   "pattern": "اختراق قمة 52 أسبوع بفوليوم 1.5×",
@@ -98,7 +98,7 @@
  "watch": {
   "rule": "عدّى فلتر التنفيذ (سيولة 20ج ≥5M · بلا جلسة صفرية · flow ≥1 · إغلاق في أعلى نصف المدى) + فوليوم ≥1× متوسط 20 + بعيد عن قمة 52 ≤15% + مش في exclude + مش من المرشحين المؤهلين — مرتّب بالمسافة من القمة تصاعديًا",
   "rule_note": "العدد متغيّر بالقاعدة — مش رقم ثابت، وبيطلع من البيانات كل جلسة",
-  "count": 4,
+  "count": 5,
   "items": [
    {
     "rank": 1,
@@ -150,6 +150,22 @@
    },
    {
     "rank": 4,
+    "ticker": "COMI",
+    "name": "Commercial International Bank-Egypt (CIB)",
+    "sector": "Banks",
+    "close": 128.0,
+    "high52": 143.51,
+    "to52_pct": -10.81,
+    "vol_ratio": 1.13,
+    "ma20_slope_pct": 0.58,
+    "level": 143.51,
+    "need_pct": 12.12,
+    "turnover20_m": 244.9,
+    "flow": 2.94,
+    "asof": "2026-12-29"
+   },
+   {
+    "rank": 5,
     "ticker": "ALCN",
     "name": "Alexandria Containers and goods",
     "sector": "Shipping & Transportation Services",
@@ -169,33 +185,29 @@
    {
     "ticker": "CRST",
     "reason": "في exclude.json (ممنوع)"
-   },
-   {
-    "ticker": "SNFC",
-    "reason": "آخر شمعة 2026-12-28 — مش جلسة اليوم (2026-12-29)"
    }
   ]
  },
  "stats": {
   "win_pct": 45.9,
-  "expectancy_R": 0.279,
-  "t": 9.74,
-  "signals": 2573,
-  "per_year": 286,
+  "expectancy_R": 0.28,
+  "t": 9.71,
+  "signals": 2537,
+  "per_year": 282,
   "periods": {
    "2018-21": 0.34,
-   "2022-24": 0.2,
+   "2022-24": 0.21,
    "2025-26": 0.32
   },
   "build": {
-   "signals": 488,
-   "win_pct": 47.5,
-   "expectancy_R": 0.327
+   "signals": 481,
+   "win_pct": 47.4,
+   "expectancy_R": 0.326
   },
   "test": {
-   "signals": 2085,
+   "signals": 2056,
    "win_pct": 45.5,
-   "expectancy_R": 0.268
+   "expectancy_R": 0.269
   },
   "avg_win": 9.13,
   "avg_loss": -5.16,
@@ -206,12 +218,12 @@
  },
  "funnel": {
   "universe": 129,
-  "passed_exec": 32,
+  "passed_exec": 44,
   "qualified": 2,
   "outside_universe": 1,
   "classified": 128,
-  "with_today_bar": 81,
-  "reconciliation_ar": "السوق 129 سهم · مستثنى بقرارك 1 (CRST) · داخل التصنيف 128 = 2 + 4 + 37 + 85"
+  "with_today_bar": 128,
+  "reconciliation_ar": "السوق 129 سهم · مستثنى بقرارك 1 (CRST) · داخل التصنيف 128 = 2 + 5 + 37 + 84"
  },
  "classification": {
   "total": 128,
@@ -220,7 +232,7 @@
    "rule": "نمط «اختراق قمة 52 أسبوع بفوليوم 1.5×»: إغلاق > أعلى إغلاق في ٢٥٢ جلسة + فوليوم ≥1.5× متوسط 20 + سيولة 20ج ≥5M + flow ≥1 + الإغلاق في أعلى نصف المدى ≥0.50"
   },
   "watch": {
-   "count": 4,
+   "count": 5,
    "rule": "عدّى فلاتر التنفيذ + فوليوم ≥1× متوسط 20 + ≤15٪ تحت قمة 52 — نفس ليستة watch.items، مش رقم تاني"
   },
   "no_pattern": {
@@ -228,7 +240,7 @@
    "rule": "عدّى فلاتر التنفيذ بس مفيش نمط مؤهل النهاردة ومش في المراقبة"
   },
   "excluded": {
-   "count": 85,
+   "count": 84,
    "rule": "فشل في فلتر تنفيذ واحد على الأقل: سيولة 20ج <5M · flow <1 · الإغلاق في النصف السفلي من المدى",
    "alias_note": "كان اسمه blocked قبل v9.9 — اسم واحد للمعنى من غير مرادف"
   },
@@ -237,6 +249,7 @@
     {
      "ticker": "ICFC",
      "name": "International Company For Fertilizers & Chemicals",
+     "bucket": "qualified",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 30.49,
@@ -249,11 +262,13 @@
      ],
      "failed_filter": null,
      "failed_filters": [],
+     "exec_failed_filters": [],
      "reason_ar": "قفل 30.490 فوق قمة 29.980 بـ+١٫٧٪ · فوليوم ٢٫٤٣× · سيولة ٢٧٫٢M"
     },
     {
      "ticker": "AIFI",
      "name": "Atlas For Investment and Food Industries",
+     "bucket": "qualified",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 2.87,
@@ -266,13 +281,32 @@
      ],
      "failed_filter": null,
      "failed_filters": [],
+     "exec_failed_filters": [],
      "reason_ar": "قفل 2.870 فوق قمة 2.840 بـ+١٫١٪ · فوليوم ٢٫٠٥× · سيولة ٢٤٫٤M"
     }
    ],
    "watch": [
     {
+     "ticker": "COMI",
+     "name": "Commercial International Bank-Egypt (CIB)",
+     "bucket": "watch",
+     "asof": "2026-12-29",
+     "data_stale": false,
+     "close": 128.0,
+     "passed_filters": [
+      "liquidity_20d ≥ 5M (244.9M)",
+      "flow ≥ 1 (2.94)",
+      "close_in_upper_half ≥ 0.50 (0.77)"
+     ],
+     "failed_filter": null,
+     "failed_filters": [],
+     "exec_failed_filters": [],
+     "reason_ar": "بعيد ١٠٫٨٪ تحت القمة · فوليوم ١٫١٣× · محتاج +١٢٫١٪ للوصول للمستوى 143.510"
+    },
+    {
      "ticker": "ALCN",
      "name": "Alexandria Containers and goods",
+     "bucket": "watch",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 30.25,
@@ -283,11 +317,13 @@
      ],
      "failed_filter": null,
      "failed_filters": [],
+     "exec_failed_filters": [],
      "reason_ar": "بعيد ١٣٫٧٪ تحت القمة · فوليوم ٣٫٥١× · محتاج +١٥٫٩٪ للوصول للمستوى 35.070"
     },
     {
      "ticker": "KABO",
      "name": "El Nasr Clothes & Textiles (Kabo)",
+     "bucket": "watch",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 9.29,
@@ -298,11 +334,13 @@
      ],
      "failed_filter": null,
      "failed_filters": [],
+     "exec_failed_filters": [],
      "reason_ar": "بعيد ٧٫١٪ تحت القمة · فوليوم ١٫٧٤× · محتاج +٧٫٦٪ للوصول للمستوى 10.000"
     },
     {
      "ticker": "COSG",
      "name": "Cairo Oils & Soap",
+     "bucket": "watch",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 1.83,
@@ -313,11 +351,13 @@
      ],
      "failed_filter": null,
      "failed_filters": [],
+     "exec_failed_filters": [],
      "reason_ar": "بعيد ٥٫٧٪ تحت القمة · فوليوم ١٫٩٨× · محتاج +٦٫٠٪ للوصول للمستوى 1.940"
     },
     {
      "ticker": "ARAB",
      "name": "Arab Developers Holding",
+     "bucket": "watch",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 0.292,
@@ -328,6 +368,7 @@
      ],
      "failed_filter": null,
      "failed_filters": [],
+     "exec_failed_filters": [],
      "reason_ar": "بعيد ٢٫٧٪ تحت القمة · فوليوم ١٫٤٩× · محتاج +٢٫٧٪ للوصول للمستوى 0.300"
     }
    ],
@@ -335,6 +376,7 @@
     {
      "ticker": "MPCI",
      "name": "Memphis Pharmaceuticals",
+     "bucket": "no_pattern",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 298.99,
@@ -345,71 +387,30 @@
      ],
      "failed_filter": null,
      "failed_filters": [],
+     "exec_failed_filters": [],
      "reason_ar": "عدّى التنفيذ · فوليوم ١٫٣١× أقل من ١٫٥× · بعيد ٣٣٫٠٪ عن القمة"
     },
     {
-     "ticker": "EGAL",
-     "name": "Egypt Aluminum",
-     "asof": "2026-12-28",
-     "data_stale": true,
-     "close": 279.52,
+     "ticker": "ARCC",
+     "name": "Arabian Cement Company",
+     "bucket": "no_pattern",
+     "asof": "2026-12-29",
+     "data_stale": false,
+     "close": 55.7,
      "passed_filters": [
-      "liquidity_20d ≥ 5M (31.5M)",
-      "flow ≥ 1 (1.09)",
-      "close_in_upper_half ≥ 0.50 (0.56)"
+      "liquidity_20d ≥ 5M (39.5M)",
+      "flow ≥ 1 (1.21)",
+      "close_in_upper_half ≥ 0.50 (0.59)"
      ],
      "failed_filter": null,
      "failed_filters": [],
-     "reason_ar": "عدّى التنفيذ · آخر شمعة ٢٨ ديسمبر ٢٠٢٦ — مش جلسة اليوم (٢٩ ديسمبر ٢٠٢٦)"
-    },
-    {
-     "ticker": "INFI",
-     "name": "Ismailia National Food Industries",
-     "asof": "2026-12-28",
-     "data_stale": true,
-     "close": 140.48,
-     "passed_filters": [
-      "liquidity_20d ≥ 5M (42.2M)",
-      "flow ≥ 1 (3.10)",
-      "close_in_upper_half ≥ 0.50 (0.69)"
-     ],
-     "failed_filter": null,
-     "failed_filters": [],
-     "reason_ar": "عدّى التنفيذ · آخر شمعة ٢٨ ديسمبر ٢٠٢٦ — مش جلسة اليوم (٢٩ ديسمبر ٢٠٢٦)"
-    },
-    {
-     "ticker": "TMGH",
-     "name": "T M G Holding",
-     "asof": "2026-12-28",
-     "data_stale": true,
-     "close": 85.62,
-     "passed_filters": [
-      "liquidity_20d ≥ 5M (211.3M)",
-      "flow ≥ 1 (1.54)",
-      "close_in_upper_half ≥ 0.50 (0.58)"
-     ],
-     "failed_filter": null,
-     "failed_filters": [],
-     "reason_ar": "عدّى التنفيذ · آخر شمعة ٢٨ ديسمبر ٢٠٢٦ — مش جلسة اليوم (٢٩ ديسمبر ٢٠٢٦)"
-    },
-    {
-     "ticker": "GIHD",
-     "name": "Gharbia Islamic Housing Development",
-     "asof": "2026-12-28",
-     "data_stale": true,
-     "close": 52.85,
-     "passed_filters": [
-      "liquidity_20d ≥ 5M (14.4M)",
-      "flow ≥ 1 (1.42)",
-      "close_in_upper_half ≥ 0.50 (0.66)"
-     ],
-     "failed_filter": null,
-     "failed_filters": [],
-     "reason_ar": "عدّى التنفيذ · آخر شمعة ٢٨ ديسمبر ٢٠٢٦ — مش جلسة اليوم (٢٩ ديسمبر ٢٠٢٦)"
+     "exec_failed_filters": [],
+     "reason_ar": "عدّى التنفيذ · فوليوم ٠٫٥٣× أقل من ١٫٥× · بعيد ٣١٫١٪ عن القمة"
     },
     {
      "ticker": "MPRC",
      "name": "Egyptian Media Production City",
+     "bucket": "no_pattern",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 30.09,
@@ -420,11 +421,47 @@
      ],
      "failed_filter": null,
      "failed_filters": [],
+     "exec_failed_filters": [],
      "reason_ar": "عدّى التنفيذ · فوليوم ١٫٢٠× أقل من ١٫٥× · بعيد ٣٠٫٨٪ عن القمة"
+    },
+    {
+     "ticker": "VLMRA",
+     "name": "Valmore Holding-EGP",
+     "bucket": "no_pattern",
+     "asof": "2026-12-29",
+     "data_stale": false,
+     "close": 24.5,
+     "passed_filters": [
+      "liquidity_20d ≥ 5M (35.9M)",
+      "flow ≥ 1 (32.25)",
+      "close_in_upper_half ≥ 0.50 (0.71)"
+     ],
+     "failed_filter": null,
+     "failed_filters": [],
+     "exec_failed_filters": [],
+     "reason_ar": "عدّى التنفيذ · فوليوم ٠٫٤٠× أقل من ١٫٥× · بعيد ٢٩٫٨٪ عن القمة"
+    },
+    {
+     "ticker": "JUFO",
+     "name": "Juhayna Food Industries",
+     "bucket": "no_pattern",
+     "asof": "2026-12-29",
+     "data_stale": false,
+     "close": 20.75,
+     "passed_filters": [
+      "liquidity_20d ≥ 5M (16.5M)",
+      "flow ≥ 1 (1.33)",
+      "close_in_upper_half ≥ 0.50 (0.91)"
+     ],
+     "failed_filter": null,
+     "failed_filters": [],
+     "exec_failed_filters": [],
+     "reason_ar": "عدّى التنفيذ · فوليوم ٠٫٧٩× أقل من ١٫٥× · بعيد ٢٤٫٨٪ عن القمة"
     },
     {
      "ticker": "GBCO",
      "name": "GB Corp",
+     "bucket": "no_pattern",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 19.3,
@@ -435,11 +472,13 @@
      ],
      "failed_filter": null,
      "failed_filters": [],
+     "exec_failed_filters": [],
      "reason_ar": "عدّى التنفيذ · فوليوم ٠٫٥٥× أقل من ١٫٥× · بعيد ٤٢٫٠٪ عن القمة"
     },
     {
      "ticker": "FWRY",
      "name": "Fawry For Banking Technology And Electronic Payment",
+     "bucket": "no_pattern",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 17.87,
@@ -450,11 +489,13 @@
      ],
      "failed_filter": null,
      "failed_filters": [],
+     "exec_failed_filters": [],
      "reason_ar": "عدّى التنفيذ · فوليوم ٠٫٥٢× أقل من ١٫٥× · بعيد ١٥٫٩٪ عن القمة"
     },
     {
      "ticker": "TAQA",
      "name": "Taqa Arabia",
+     "bucket": "no_pattern",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 13.67,
@@ -465,26 +506,30 @@
      ],
      "failed_filter": null,
      "failed_filters": [],
+     "exec_failed_filters": [],
      "reason_ar": "عدّى التنفيذ · فوليوم ٣٫٦٤× أقل من ١٫٥× · بعيد ٢٣٫٢٪ عن القمة"
     },
     {
      "ticker": "CLHO",
      "name": "Cleopatra Hospital Company",
-     "asof": "2026-12-28",
-     "data_stale": true,
-     "close": 13.38,
+     "bucket": "no_pattern",
+     "asof": "2026-12-29",
+     "data_stale": false,
+     "close": 13.56,
      "passed_filters": [
-      "liquidity_20d ≥ 5M (21.4M)",
+      "liquidity_20d ≥ 5M (22.0M)",
       "flow ≥ 1 (12.71)",
-      "close_in_upper_half ≥ 0.50 (0.79)"
+      "close_in_upper_half ≥ 0.50 (0.92)"
      ],
      "failed_filter": null,
      "failed_filters": [],
-     "reason_ar": "عدّى التنفيذ · آخر شمعة ٢٨ ديسمبر ٢٠٢٦ — مش جلسة اليوم (٢٩ ديسمبر ٢٠٢٦)"
+     "exec_failed_filters": [],
+     "reason_ar": "عدّى التنفيذ · فوليوم ١٫٠٥× أقل من ١٫٥× · بعيد ٢٦٫٠٪ عن القمة"
     },
     {
      "ticker": "EXPA",
      "name": "Export Development Bank of Egypt",
+     "bucket": "no_pattern",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 13.31,
@@ -495,41 +540,13 @@
      ],
      "failed_filter": null,
      "failed_filters": [],
+     "exec_failed_filters": [],
      "reason_ar": "عدّى التنفيذ · فوليوم ٠٫٩١× أقل من ١٫٥× · بعيد ٢٠٫٠٪ عن القمة"
-    },
-    {
-     "ticker": "SNFC",
-     "name": "Sharkia National Food",
-     "asof": "2026-12-28",
-     "data_stale": true,
-     "close": 13.09,
-     "passed_filters": [
-      "liquidity_20d ≥ 5M (17.8M)",
-      "flow ≥ 1 (3.43)",
-      "close_in_upper_half ≥ 0.50 (0.69)"
-     ],
-     "failed_filter": null,
-     "failed_filters": [],
-     "reason_ar": "عدّى التنفيذ · آخر شمعة ٢٨ ديسمبر ٢٠٢٦ — مش جلسة اليوم (٢٩ ديسمبر ٢٠٢٦)"
-    },
-    {
-     "ticker": "ETRS",
-     "name": "Egyptian Transport & Commercial Services Co. -EGYTRANS NOSCO",
-     "asof": "2026-12-28",
-     "data_stale": true,
-     "close": 11.56,
-     "passed_filters": [
-      "liquidity_20d ≥ 5M (25.0M)",
-      "flow ≥ 1 (8.52)",
-      "close_in_upper_half ≥ 0.50 (0.85)"
-     ],
-     "failed_filter": null,
-     "failed_filters": [],
-     "reason_ar": "عدّى التنفيذ · آخر شمعة ٢٨ ديسمبر ٢٠٢٦ — مش جلسة اليوم (٢٩ ديسمبر ٢٠٢٦)"
     },
     {
      "ticker": "ORHD",
      "name": "Orascom Development Egypt",
+     "bucket": "no_pattern",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 10.27,
@@ -540,26 +557,64 @@
      ],
      "failed_filter": null,
      "failed_filters": [],
+     "exec_failed_filters": [],
      "reason_ar": "عدّى التنفيذ · فوليوم ٠٫٨٥× أقل من ١٫٥× · بعيد ٢٤٫٣٪ عن القمة"
+    },
+    {
+     "ticker": "ISPH",
+     "name": "Ibnsina Pharma",
+     "bucket": "no_pattern",
+     "asof": "2026-12-29",
+     "data_stale": false,
+     "close": 9.62,
+     "passed_filters": [
+      "liquidity_20d ≥ 5M (29.3M)",
+      "flow ≥ 1 (1.66)",
+      "close_in_upper_half ≥ 0.50 (1.00)"
+     ],
+     "failed_filter": null,
+     "failed_filters": [],
+     "exec_failed_filters": [],
+     "reason_ar": "عدّى التنفيذ · فوليوم ٠٫٣١× أقل من ١٫٥× · بعيد ٣١٫٨٪ عن القمة"
+    },
+    {
+     "ticker": "EGCH",
+     "name": "Egyptian Chemical Industries (Kima)",
+     "bucket": "no_pattern",
+     "asof": "2026-12-29",
+     "data_stale": false,
+     "close": 9.6,
+     "passed_filters": [
+      "liquidity_20d ≥ 5M (15.5M)",
+      "flow ≥ 1 (1.69)",
+      "close_in_upper_half ≥ 0.50 (0.85)"
+     ],
+     "failed_filter": null,
+     "failed_filters": [],
+     "exec_failed_filters": [],
+     "reason_ar": "عدّى التنفيذ · فوليوم ٠٫٤٢× أقل من ١٫٥× · بعيد ٣٦٫٨٪ عن القمة"
     },
     {
      "ticker": "VALU",
      "name": "U Consumer Finance",
-     "asof": "2026-12-28",
-     "data_stale": true,
-     "close": 8.72,
+     "bucket": "no_pattern",
+     "asof": "2026-12-29",
+     "data_stale": false,
+     "close": 8.8,
      "passed_filters": [
       "liquidity_20d ≥ 5M (6.7M)",
-      "flow ≥ 1 (4.76)",
-      "close_in_upper_half ≥ 0.50 (0.93)"
+      "flow ≥ 1 (1.47)",
+      "close_in_upper_half ≥ 0.50 (1.00)"
      ],
      "failed_filter": null,
      "failed_filters": [],
-     "reason_ar": "عدّى التنفيذ · آخر شمعة ٢٨ ديسمبر ٢٠٢٦ — مش جلسة اليوم (٢٩ ديسمبر ٢٠٢٦)"
+     "exec_failed_filters": [],
+     "reason_ar": "عدّى التنفيذ · فوليوم ٠٫٦٤× أقل من ١٫٥× · بعيد ٣١٫٧٪ عن القمة"
     },
     {
      "ticker": "SVCE",
      "name": "South Valley Cement",
+     "bucket": "no_pattern",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 8.65,
@@ -570,11 +625,30 @@
      ],
      "failed_filter": null,
      "failed_filters": [],
+     "exec_failed_filters": [],
      "reason_ar": "عدّى التنفيذ · فوليوم ٠٫٥٨× أقل من ١٫٥× · بعيد ٣٤٫١٪ عن القمة"
+    },
+    {
+     "ticker": "PRDC",
+     "name": "Pioneers Properties For Urban Development - PRE Group",
+     "bucket": "no_pattern",
+     "asof": "2026-12-29",
+     "data_stale": false,
+     "close": 6.4,
+     "passed_filters": [
+      "liquidity_20d ≥ 5M (6.8M)",
+      "flow ≥ 1 (2.82)",
+      "close_in_upper_half ≥ 0.50 (0.70)"
+     ],
+     "failed_filter": null,
+     "failed_filters": [],
+     "exec_failed_filters": [],
+     "reason_ar": "عدّى التنفيذ · فوليوم ٠٫٣٨× أقل من ١٫٥× · بعيد ٣٧٫٠٪ عن القمة"
     },
     {
      "ticker": "POUL",
      "name": "Cairo Poultry",
+     "bucket": "no_pattern",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 6.33,
@@ -585,11 +659,13 @@
      ],
      "failed_filter": null,
      "failed_filters": [],
+     "exec_failed_filters": [],
      "reason_ar": "عدّى التنفيذ · فوليوم ٠٫٥٢× أقل من ١٫٥× · بعيد ٤١٫٣٪ عن القمة"
     },
     {
      "ticker": "RAYA",
      "name": "Raya Holding For Financial Investments",
+     "bucket": "no_pattern",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 6.17,
@@ -600,11 +676,13 @@
      ],
      "failed_filter": null,
      "failed_filters": [],
+     "exec_failed_filters": [],
      "reason_ar": "عدّى التنفيذ · فوليوم ٠٫٣٥× أقل من ١٫٥× · بعيد ٢٥٫٦٪ عن القمة"
     },
     {
      "ticker": "NCCW",
      "name": "Nasr Company for Civil Works",
+     "bucket": "no_pattern",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 5.59,
@@ -615,11 +693,13 @@
      ],
      "failed_filter": null,
      "failed_filters": [],
+     "exec_failed_filters": [],
      "reason_ar": "عدّى التنفيذ · فوليوم ٣٫٧٣× أقل من ١٫٥× · بعيد ٣٤٫٦٪ عن القمة"
     },
     {
      "ticker": "RMDA",
      "name": "Tenth Of Ramadan Pharmaceutical Industries&Diagnostic-Rameda",
+     "bucket": "no_pattern",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 5.0,
@@ -630,11 +710,13 @@
      ],
      "failed_filter": null,
      "failed_filters": [],
+     "exec_failed_filters": [],
      "reason_ar": "عدّى التنفيذ · فوليوم ٠٫٨٦× أقل من ١٫٥× · بعيد ٢٧٫٩٪ عن القمة"
     },
     {
      "ticker": "SIPC",
      "name": "Sabaa International Company for Pharmaceutical and Chemical",
+     "bucket": "no_pattern",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 4.31,
@@ -645,11 +727,13 @@
      ],
      "failed_filter": null,
      "failed_filters": [],
+     "exec_failed_filters": [],
      "reason_ar": "عدّى التنفيذ · فوليوم ٠٫٦٨× أقل من ١٫٥× · بعيد ٣١٫٦٪ عن القمة"
     },
     {
      "ticker": "AMER",
      "name": "Amer Group Holding",
+     "bucket": "no_pattern",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 3.91,
@@ -660,11 +744,13 @@
      ],
      "failed_filter": null,
      "failed_filters": [],
+     "exec_failed_filters": [],
      "reason_ar": "عدّى التنفيذ · فوليوم ١٫١٨× أقل من ١٫٥× · بعيد ٤٥٫٣٪ عن القمة"
     },
     {
      "ticker": "EHDR",
      "name": "Egyptians Housing Development & Reconstruction",
+     "bucket": "no_pattern",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 1.98,
@@ -675,11 +761,13 @@
      ],
      "failed_filter": null,
      "failed_filters": [],
+     "exec_failed_filters": [],
      "reason_ar": "عدّى التنفيذ · فوليوم ٠٫٣٧× أقل من ١٫٥× · بعيد ٣٧٫١٪ عن القمة"
     },
     {
      "ticker": "KORA",
      "name": "KORRA",
+     "bucket": "no_pattern",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 1.75,
@@ -690,11 +778,13 @@
      ],
      "failed_filter": null,
      "failed_filters": [],
+     "exec_failed_filters": [],
      "reason_ar": "عدّى التنفيذ · فوليوم ٣٫٧٧× أقل من ١٫٥× · بعيد ٥٦٫٩٪ عن القمة"
     },
     {
      "ticker": "ACAMD",
      "name": "Arab Co. for Asset Management And Development",
+     "bucket": "no_pattern",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 1.71,
@@ -705,26 +795,30 @@
      ],
      "failed_filter": null,
      "failed_filters": [],
+     "exec_failed_filters": [],
      "reason_ar": "عدّى التنفيذ · فوليوم ١٫٦٩× أقل من ١٫٥× · بعيد ٣٠٫٥٪ عن القمة"
     },
     {
      "ticker": "GPIM",
      "name": "GPI For Urban Growth",
-     "asof": "2026-12-28",
-     "data_stale": true,
-     "close": 1.66,
+     "bucket": "no_pattern",
+     "asof": "2026-12-29",
+     "data_stale": false,
+     "close": 1.65,
      "passed_filters": [
-      "liquidity_20d ≥ 5M (11.5M)",
-      "flow ≥ 1 (3.73)",
-      "close_in_upper_half ≥ 0.50 (0.67)"
+      "liquidity_20d ≥ 5M (10.5M)",
+      "flow ≥ 1 (1.64)",
+      "close_in_upper_half ≥ 0.50 (0.50)"
      ],
      "failed_filter": null,
      "failed_filters": [],
-     "reason_ar": "عدّى التنفيذ · آخر شمعة ٢٨ ديسمبر ٢٠٢٦ — مش جلسة اليوم (٢٩ ديسمبر ٢٠٢٦)"
+     "exec_failed_filters": [],
+     "reason_ar": "عدّى التنفيذ · فوليوم ٠٫٥٥× أقل من ١٫٥× · بعيد ١٥٫٤٪ عن القمة"
     },
     {
      "ticker": "ELEC",
      "name": "Electro Cable Egypt",
+     "bucket": "no_pattern",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 1.56,
@@ -735,11 +829,13 @@
      ],
      "failed_filter": null,
      "failed_filters": [],
+     "exec_failed_filters": [],
      "reason_ar": "عدّى التنفيذ · فوليوم ٢٫٩٧× أقل من ١٫٥× · بعيد ٥٠٫٨٪ عن القمة"
     },
     {
      "ticker": "OIH",
      "name": "Orascom Investment Holding",
+     "bucket": "no_pattern",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 1.56,
@@ -750,41 +846,30 @@
      ],
      "failed_filter": null,
      "failed_filters": [],
+     "exec_failed_filters": [],
      "reason_ar": "عدّى التنفيذ · فوليوم ٢٫٢٦× أقل من ١٫٥× · بعيد ٢٨٫١٪ عن القمة"
     },
     {
      "ticker": "DSCW",
      "name": "Dice Sport & Casual Wear",
-     "asof": "2026-12-28",
-     "data_stale": true,
-     "close": 1.38,
+     "bucket": "no_pattern",
+     "asof": "2026-12-29",
+     "data_stale": false,
+     "close": 1.39,
      "passed_filters": [
-      "liquidity_20d ≥ 5M (8.4M)",
-      "flow ≥ 1 (1.39)",
+      "liquidity_20d ≥ 5M (8.3M)",
+      "flow ≥ 1 (1.54)",
       "close_in_upper_half ≥ 0.50 (1.00)"
      ],
      "failed_filter": null,
      "failed_filters": [],
-     "reason_ar": "عدّى التنفيذ · آخر شمعة ٢٨ ديسمبر ٢٠٢٦ — مش جلسة اليوم (٢٩ ديسمبر ٢٠٢٦)"
-    },
-    {
-     "ticker": "ELKA",
-     "name": "El Kahera Housing",
-     "asof": "2026-12-28",
-     "data_stale": true,
-     "close": 1.35,
-     "passed_filters": [
-      "liquidity_20d ≥ 5M (6.4M)",
-      "flow ≥ 1 (1.00)",
-      "close_in_upper_half ≥ 0.50 (0.50)"
-     ],
-     "failed_filter": null,
-     "failed_filters": [],
-     "reason_ar": "عدّى التنفيذ · آخر شمعة ٢٨ ديسمبر ٢٠٢٦ — مش جلسة اليوم (٢٩ ديسمبر ٢٠٢٦)"
+     "exec_failed_filters": [],
+     "reason_ar": "عدّى التنفيذ · فوليوم ٠٫٥٣× أقل من ١٫٥× · بعيد ٣٦٫٥٪ عن القمة"
     },
     {
      "ticker": "MCRO",
      "name": "Macro Group Pharmaceuticals -Macro Capital",
+     "bucket": "no_pattern",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 1.25,
@@ -795,11 +880,13 @@
      ],
      "failed_filter": null,
      "failed_filters": [],
+     "exec_failed_filters": [],
      "reason_ar": "عدّى التنفيذ · فوليوم ١٫٥٧× أقل من ١٫٥× · بعيد ٢٨٫٢٪ عن القمة"
     },
     {
      "ticker": "AREH",
      "name": "Egyptian Real Estate Group",
+     "bucket": "no_pattern",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 1.23,
@@ -810,11 +897,13 @@
      ],
      "failed_filter": null,
      "failed_filters": [],
+     "exec_failed_filters": [],
      "reason_ar": "عدّى التنفيذ · فوليوم ٢٫١٨× أقل من ١٫٥× · بعيد ٢٨٫١٪ عن القمة"
     },
     {
      "ticker": "IEEC",
      "name": "Industrial & Engineering Projects",
+     "bucket": "no_pattern",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 0.658,
@@ -825,11 +914,13 @@
      ],
      "failed_filter": null,
      "failed_filters": [],
+     "exec_failed_filters": [],
      "reason_ar": "عدّى التنفيذ · فوليوم ١٫١٦× أقل من ١٫٥× · بعيد ٤٣٫٣٪ عن القمة"
     },
     {
      "ticker": "LUTS",
      "name": "Lotus For Agricultural Investments And Development",
+     "bucket": "no_pattern",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 0.571,
@@ -840,11 +931,13 @@
      ],
      "failed_filter": null,
      "failed_filters": [],
+     "exec_failed_filters": [],
      "reason_ar": "عدّى التنفيذ · فوليوم ٣٫٨٥× أقل من ١٫٥× · بعيد ٥١٫٠٪ عن القمة"
     },
     {
      "ticker": "COPR",
      "name": "Copper For Commercial Investment & Real Estate Development",
+     "bucket": "no_pattern",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 0.464,
@@ -855,11 +948,13 @@
      ],
      "failed_filter": null,
      "failed_filters": [],
+     "exec_failed_filters": [],
      "reason_ar": "عدّى التنفيذ · فوليوم ٠٫٨١× أقل من ١٫٥× · بعيد ١٤٫٧٪ عن القمة"
     },
     {
      "ticker": "MOED",
      "name": "The Egyptian Modern Education Systems",
+     "bucket": "no_pattern",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 0.452,
@@ -870,11 +965,13 @@
      ],
      "failed_filter": null,
      "failed_filters": [],
+     "exec_failed_filters": [],
      "reason_ar": "عدّى التنفيذ · فوليوم ٠٫٨٢× أقل من ١٫٥× · بعيد ٥٤٫٣٪ عن القمة"
     },
     {
      "ticker": "KRDI",
      "name": "Al Khair River For Development Agricultural Investment&Envir",
+     "bucket": "no_pattern",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 0.337,
@@ -885,13 +982,32 @@
      ],
      "failed_filter": null,
      "failed_filters": [],
+     "exec_failed_filters": [],
      "reason_ar": "عدّى التنفيذ · فوليوم ٤٫١٠× أقل من ١٫٥× · بعيد ٣٠٫٤٪ عن القمة"
+    },
+    {
+     "ticker": "ASPI",
+     "name": "Aspire Capital Holding For Financial Investments",
+     "bucket": "no_pattern",
+     "asof": "2026-12-29",
+     "data_stale": false,
+     "close": 0.314,
+     "passed_filters": [
+      "liquidity_20d ≥ 5M (21.8M)",
+      "flow ≥ 1 (1.05)",
+      "close_in_upper_half ≥ 0.50 (0.50)"
+     ],
+     "failed_filter": null,
+     "failed_filters": [],
+     "exec_failed_filters": [],
+     "reason_ar": "عدّى التنفيذ · فوليوم ٠٫٢٤× أقل من ١٫٥× · بعيد ٤٣٫٦٪ عن القمة"
     }
    ],
    "excluded": [
     {
      "ticker": "IDRE",
      "name": "Ismailia Development and Real Estate Co",
+     "bucket": "excluded",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 37.99,
@@ -902,11 +1018,17 @@
       "flow",
       "close_in_lower_half"
      ],
+     "exec_failed_filters": [
+      "liquidity_20d",
+      "flow",
+      "close_in_lower_half"
+     ],
      "reason_ar": "سيولة ٢٠ج 2.1M أقل من ٥M · flow 0.49 أقل من ١ · الإغلاق في 8٪ من المدى أقل من ٥٠٪"
     },
     {
      "ticker": "ENGC",
      "name": "Engineering Industries (ICON)",
+     "bucket": "excluded",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 33.91,
@@ -918,11 +1040,16 @@
       "liquidity_20d",
       "close_in_lower_half"
      ],
+     "exec_failed_filters": [
+      "liquidity_20d",
+      "close_in_lower_half"
+     ],
      "reason_ar": "سيولة ٢٠ج 4.2M أقل من ٥M · الإغلاق في 46٪ من المدى أقل من ٥٠٪"
     },
     {
      "ticker": "ISMA",
      "name": "Ismailia Misr Poultry",
+     "bucket": "excluded",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 19.34,
@@ -933,75 +1060,99 @@
       "flow",
       "close_in_lower_half"
      ],
+     "exec_failed_filters": [
+      "liquidity_20d",
+      "flow",
+      "close_in_lower_half"
+     ],
      "reason_ar": "سيولة ٢٠ج 3.9M أقل من ٥M · flow 0.62 أقل من ١ · الإغلاق في 33٪ من المدى أقل من ٥٠٪"
     },
     {
      "ticker": "CNFN",
      "name": "Contact Financial Holding",
-     "asof": "2026-12-28",
-     "data_stale": true,
-     "close": 4.02,
+     "bucket": "excluded",
+     "asof": "2026-12-29",
+     "data_stale": false,
+     "close": 3.96,
      "passed_filters": [
-      "flow ≥ 1 (6.90)",
-      "close_in_upper_half ≥ 0.50 (1.00)"
+      "flow ≥ 1 (4.42)"
      ],
      "failed_filter": "liquidity_20d",
      "failed_filters": [
-      "liquidity_20d"
+      "liquidity_20d",
+      "close_in_lower_half"
      ],
-     "reason_ar": "سيولة ٢٠ج 2.8M أقل من ٥M · الأرقام على شمعة ٢٨ ديسمبر ٢٠٢٦ (مش جلسة اليوم)"
+     "exec_failed_filters": [
+      "liquidity_20d",
+      "close_in_lower_half"
+     ],
+     "reason_ar": "سيولة ٢٠ج 2.5M أقل من ٥M · الإغلاق في 43٪ من المدى أقل من ٥٠٪"
     },
     {
      "ticker": "GDWA",
      "name": "Gadwa For Industrial Development",
-     "asof": "2026-12-28",
-     "data_stale": true,
-     "close": 0.5,
+     "bucket": "excluded",
+     "asof": "2026-12-29",
+     "data_stale": false,
+     "close": 0.503,
      "passed_filters": [
-      "flow ≥ 1 (2.88)",
-      "close_in_upper_half ≥ 0.50 (—)"
+      "flow ≥ 1 (3.12)",
+      "close_in_upper_half ≥ 0.50 (0.56)"
      ],
      "failed_filter": "liquidity_20d",
      "failed_filters": [
       "liquidity_20d"
      ],
-     "reason_ar": "سيولة ٢٠ج 4.2M أقل من ٥M · الأرقام على شمعة ٢٨ ديسمبر ٢٠٢٦ (مش جلسة اليوم)"
+     "exec_failed_filters": [
+      "liquidity_20d"
+     ],
+     "reason_ar": "سيولة ٢٠ج 3.8M أقل من ٥M"
     },
     {
      "ticker": "UNIP",
      "name": "Universal For Paper and Packaging Materials (Unipack",
-     "asof": "2026-12-28",
-     "data_stale": true,
-     "close": 0.31,
+     "bucket": "excluded",
+     "asof": "2026-12-29",
+     "data_stale": false,
+     "close": 0.308,
      "passed_filters": [
-      "flow ≥ 1 (3.36)",
-      "close_in_upper_half ≥ 0.50 (—)"
+      "flow ≥ 1 (2.79)"
      ],
      "failed_filter": "liquidity_20d",
      "failed_filters": [
-      "liquidity_20d"
+      "liquidity_20d",
+      "close_in_lower_half"
      ],
-     "reason_ar": "سيولة ٢٠ج 4.0M أقل من ٥M · الأرقام على شمعة ٢٨ ديسمبر ٢٠٢٦ (مش جلسة اليوم)"
+     "exec_failed_filters": [
+      "liquidity_20d",
+      "close_in_lower_half"
+     ],
+     "reason_ar": "سيولة ٢٠ج 3.6M أقل من ٥M · الإغلاق في 33٪ من المدى أقل من ٥٠٪"
     },
     {
-     "ticker": "ORAS",
-     "name": "Orascom Construction PLC",
-     "asof": "2026-12-28",
-     "data_stale": true,
-     "close": 740.8,
+     "ticker": "BIOC",
+     "name": "Glaxo Smith Kline",
+     "bucket": "excluded",
+     "asof": "2026-12-29",
+     "data_stale": false,
+     "close": 315.66,
      "passed_filters": [
-      "liquidity_20d ≥ 5M (301.1M)",
-      "close_in_upper_half ≥ 0.50 (0.59)"
+      "liquidity_20d ≥ 5M (52.7M)",
+      "close_in_upper_half ≥ 0.50 (0.82)"
      ],
      "failed_filter": "flow",
      "failed_filters": [
       "flow"
      ],
-     "reason_ar": "flow 0.79 أقل من ١ · الأرقام على شمعة ٢٨ ديسمبر ٢٠٢٦ (مش جلسة اليوم)"
+     "exec_failed_filters": [
+      "flow"
+     ],
+     "reason_ar": "flow 0.59 أقل من ١"
     },
     {
      "ticker": "NIPH",
      "name": "El-Nile Co. For Pharmaceuticals And Chemical Industries",
+     "bucket": "excluded",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 219.0,
@@ -1013,27 +1164,15 @@
      "failed_filters": [
       "flow"
      ],
+     "exec_failed_filters": [
+      "flow"
+     ],
      "reason_ar": "flow 0.63 أقل من ١"
-    },
-    {
-     "ticker": "SDTI",
-     "name": "Sharm Dreams Co. for Tourism Investment",
-     "asof": "2026-12-28",
-     "data_stale": true,
-     "close": 86.18,
-     "passed_filters": [
-      "liquidity_20d ≥ 5M (24.3M)"
-     ],
-     "failed_filter": "flow",
-     "failed_filters": [
-      "flow",
-      "close_in_lower_half"
-     ],
-     "reason_ar": "flow 0.96 أقل من ١ · الإغلاق في 45٪ من المدى أقل من ٥٠٪ · الأرقام على شمعة ٢٨ ديسمبر ٢٠٢٦ (مش جلسة اليوم)"
     },
     {
      "ticker": "SCEM",
      "name": "Sinai Cement",
+     "bucket": "excluded",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 79.4,
@@ -1045,43 +1184,58 @@
       "flow",
       "close_in_lower_half"
      ],
+     "exec_failed_filters": [
+      "flow",
+      "close_in_lower_half"
+     ],
      "reason_ar": "flow 0.44 أقل من ١ · الإغلاق في 9٪ من المدى أقل من ٥٠٪"
     },
     {
-     "ticker": "ARCC",
-     "name": "Arabian Cement Company",
-     "asof": "2026-12-28",
-     "data_stale": true,
-     "close": 55.48,
+     "ticker": "GIHD",
+     "name": "Gharbia Islamic Housing Development",
+     "bucket": "excluded",
+     "asof": "2026-12-29",
+     "data_stale": false,
+     "close": 52.2,
      "passed_filters": [
-      "liquidity_20d ≥ 5M (39.4M)",
-      "close_in_upper_half ≥ 0.50 (0.87)"
-     ],
-     "failed_filter": "flow",
-     "failed_filters": [
-      "flow"
-     ],
-     "reason_ar": "flow 0.79 أقل من ١ · الأرقام على شمعة ٢٨ ديسمبر ٢٠٢٦ (مش جلسة اليوم)"
-    },
-    {
-     "ticker": "ASCM",
-     "name": "ASEC Company For Mining - ASCOM",
-     "asof": "2026-12-28",
-     "data_stale": true,
-     "close": 47.82,
-     "passed_filters": [
-      "liquidity_20d ≥ 5M (28.3M)"
+      "liquidity_20d ≥ 5M (14.4M)"
      ],
      "failed_filter": "flow",
      "failed_filters": [
       "flow",
       "close_in_lower_half"
      ],
-     "reason_ar": "flow 0.58 أقل من ١ · الإغلاق في 25٪ من المدى أقل من ٥٠٪ · الأرقام على شمعة ٢٨ ديسمبر ٢٠٢٦ (مش جلسة اليوم)"
+     "exec_failed_filters": [
+      "flow",
+      "close_in_lower_half"
+     ],
+     "reason_ar": "flow 0.90 أقل من ١ · الإغلاق في 0٪ من المدى أقل من ٥٠٪"
+    },
+    {
+     "ticker": "ASCM",
+     "name": "ASEC Company For Mining - ASCOM",
+     "bucket": "excluded",
+     "asof": "2026-12-29",
+     "data_stale": false,
+     "close": 47.9,
+     "passed_filters": [
+      "liquidity_20d ≥ 5M (20.0M)"
+     ],
+     "failed_filter": "flow",
+     "failed_filters": [
+      "flow",
+      "close_in_lower_half"
+     ],
+     "exec_failed_filters": [
+      "flow",
+      "close_in_lower_half"
+     ],
+     "reason_ar": "flow 0.79 أقل من ١ · الإغلاق في 28٪ من المدى أقل من ٥٠٪"
     },
     {
      "ticker": "ADIB",
      "name": "Abu Dhabi Islamic Bank- Egypt",
+     "bucket": "excluded",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 45.65,
@@ -1093,11 +1247,15 @@
      "failed_filters": [
       "flow"
      ],
+     "exec_failed_filters": [
+      "flow"
+     ],
      "reason_ar": "flow 0.47 أقل من ١"
     },
     {
      "ticker": "MICH",
      "name": "Misr Chemical Industries",
+     "bucket": "excluded",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 42.2,
@@ -1109,27 +1267,35 @@
      "failed_filters": [
       "flow"
      ],
+     "exec_failed_filters": [
+      "flow"
+     ],
      "reason_ar": "flow 0.87 أقل من ١"
     },
     {
      "ticker": "GTWL",
      "name": "Golden Textiles & Clothes Wool",
-     "asof": "2026-12-28",
-     "data_stale": true,
-     "close": 38.38,
+     "bucket": "excluded",
+     "asof": "2026-12-29",
+     "data_stale": false,
+     "close": 39.91,
      "passed_filters": [
-      "liquidity_20d ≥ 5M (74.0M)"
+      "liquidity_20d ≥ 5M (80.6M)",
+      "close_in_upper_half ≥ 0.50 (0.52)"
      ],
      "failed_filter": "flow",
      "failed_filters": [
-      "flow",
-      "close_in_lower_half"
+      "flow"
      ],
-     "reason_ar": "flow 0.34 أقل من ١ · الإغلاق في 24٪ من المدى أقل من ٥٠٪ · الأرقام على شمعة ٢٨ ديسمبر ٢٠٢٦ (مش جلسة اليوم)"
+     "exec_failed_filters": [
+      "flow"
+     ],
+     "reason_ar": "flow 0.72 أقل من ١"
     },
     {
      "ticker": "MFPC",
      "name": "Misr Fertilizers Production Company - Mopco",
+     "bucket": "excluded",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 35.8,
@@ -1141,11 +1307,16 @@
       "flow",
       "close_in_lower_half"
      ],
+     "exec_failed_filters": [
+      "flow",
+      "close_in_lower_half"
+     ],
      "reason_ar": "flow 0.65 أقل من ١ · الإغلاق في 20٪ من المدى أقل من ٥٠٪"
     },
     {
      "ticker": "CSAG",
      "name": "Canal Shipping Agencies",
+     "bucket": "excluded",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 34.49,
@@ -1157,11 +1328,16 @@
       "flow",
       "close_in_lower_half"
      ],
+     "exec_failed_filters": [
+      "flow",
+      "close_in_lower_half"
+     ],
      "reason_ar": "flow 0.68 أقل من ١ · الإغلاق في 12٪ من المدى أقل من ٥٠٪"
     },
     {
      "ticker": "AMES",
      "name": "Alexandria New Medical Center",
+     "bucket": "excluded",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 32.7,
@@ -1173,11 +1349,15 @@
      "failed_filters": [
       "flow"
      ],
+     "exec_failed_filters": [
+      "flow"
+     ],
      "reason_ar": "flow 0.69 أقل من ١"
     },
     {
      "ticker": "EAST",
      "name": "Eastern Company",
+     "bucket": "excluded",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 32.36,
@@ -1189,11 +1369,16 @@
       "flow",
       "close_in_lower_half"
      ],
+     "exec_failed_filters": [
+      "flow",
+      "close_in_lower_half"
+     ],
      "reason_ar": "flow 0.75 أقل من ١ · الإغلاق في 26٪ من المدى أقل من ٥٠٪"
     },
     {
      "ticker": "CANA",
      "name": "Suez Canal Bank S.A.E",
+     "bucket": "excluded",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 30.4,
@@ -1205,11 +1390,16 @@
       "flow",
       "close_in_lower_half"
      ],
+     "exec_failed_filters": [
+      "flow",
+      "close_in_lower_half"
+     ],
      "reason_ar": "flow 0.11 أقل من ١ · الإغلاق في 11٪ من المدى أقل من ٥٠٪"
     },
     {
      "ticker": "LCSW",
      "name": "Lecico Egypt",
+     "bucket": "excluded",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 29.5,
@@ -1221,27 +1411,37 @@
       "flow",
       "close_in_lower_half"
      ],
+     "exec_failed_filters": [
+      "flow",
+      "close_in_lower_half"
+     ],
      "reason_ar": "flow 0.91 أقل من ١ · الإغلاق في 43٪ من المدى أقل من ٥٠٪"
     },
     {
-     "ticker": "SAUD",
-     "name": "Al Baraka Bank Egypt",
-     "asof": "2026-12-28",
-     "data_stale": true,
-     "close": 23.08,
+     "ticker": "HRHO",
+     "name": "EFG Holding",
+     "bucket": "excluded",
+     "asof": "2026-12-29",
+     "data_stale": false,
+     "close": 24.6,
      "passed_filters": [
-      "liquidity_20d ≥ 5M (64.8M)",
-      "close_in_upper_half ≥ 0.50 (0.94)"
+      "liquidity_20d ≥ 5M (86.5M)"
      ],
      "failed_filter": "flow",
      "failed_filters": [
-      "flow"
+      "flow",
+      "close_in_lower_half"
      ],
-     "reason_ar": "flow 0.96 أقل من ١ · الأرقام على شمعة ٢٨ ديسمبر ٢٠٢٦ (مش جلسة اليوم)"
+     "exec_failed_filters": [
+      "flow",
+      "close_in_lower_half"
+     ],
+     "reason_ar": "flow 0.81 أقل من ١ · الإغلاق في 12٪ من المدى أقل من ٥٠٪"
     },
     {
      "ticker": "CIEB",
      "name": "Credit Agricole Egypt",
+     "bucket": "excluded",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 23.0,
@@ -1253,11 +1453,36 @@
      "failed_filters": [
       "flow"
      ],
+     "exec_failed_filters": [
+      "flow"
+     ],
      "reason_ar": "flow 0.07 أقل من ١"
+    },
+    {
+     "ticker": "SAUD",
+     "name": "Al Baraka Bank Egypt",
+     "bucket": "excluded",
+     "asof": "2026-12-29",
+     "data_stale": false,
+     "close": 22.96,
+     "passed_filters": [
+      "liquidity_20d ≥ 5M (65.0M)"
+     ],
+     "failed_filter": "flow",
+     "failed_filters": [
+      "flow",
+      "close_in_lower_half"
+     ],
+     "exec_failed_filters": [
+      "flow",
+      "close_in_lower_half"
+     ],
+     "reason_ar": "flow 0.87 أقل من ١ · الإغلاق في 14٪ من المدى أقل من ٥٠٪"
     },
     {
      "ticker": "EFID",
      "name": "Edita Food Industries S.A.E",
+     "bucket": "excluded",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 22.57,
@@ -1269,27 +1494,16 @@
       "flow",
       "close_in_lower_half"
      ],
-     "reason_ar": "flow 0.91 أقل من ١ · الإغلاق في 4٪ من المدى أقل من ٥٠٪"
-    },
-    {
-     "ticker": "JUFO",
-     "name": "Juhayna Food Industries",
-     "asof": "2026-12-28",
-     "data_stale": true,
-     "close": 20.45,
-     "passed_filters": [
-      "liquidity_20d ≥ 5M (16.9M)"
-     ],
-     "failed_filter": "flow",
-     "failed_filters": [
+     "exec_failed_filters": [
       "flow",
       "close_in_lower_half"
      ],
-     "reason_ar": "flow 0.87 أقل من ١ · الإغلاق في 12٪ من المدى أقل من ٥٠٪ · الأرقام على شمعة ٢٨ ديسمبر ٢٠٢٦ (مش جلسة اليوم)"
+     "reason_ar": "flow 0.91 أقل من ١ · الإغلاق في 4٪ من المدى أقل من ٥٠٪"
     },
     {
      "ticker": "AMIA",
      "name": "Arab Moltaka Investments Co",
+     "bucket": "excluded",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 14.22,
@@ -1301,27 +1515,56 @@
      "failed_filters": [
       "flow"
      ],
+     "exec_failed_filters": [
+      "flow"
+     ],
      "reason_ar": "flow 0.23 أقل من ١"
+    },
+    {
+     "ticker": "SKPC",
+     "name": "Sidi Kerir Petrochemicals - SIDPEC",
+     "bucket": "excluded",
+     "asof": "2026-12-29",
+     "data_stale": false,
+     "close": 14.21,
+     "passed_filters": [
+      "liquidity_20d ≥ 5M (26.3M)"
+     ],
+     "failed_filter": "flow",
+     "failed_filters": [
+      "flow",
+      "close_in_lower_half"
+     ],
+     "exec_failed_filters": [
+      "flow",
+      "close_in_lower_half"
+     ],
+     "reason_ar": "flow 0.44 أقل من ١ · الإغلاق في 14٪ من المدى أقل من ٥٠٪"
     },
     {
      "ticker": "EMFD",
      "name": "Emaar Misr for Development",
-     "asof": "2026-12-28",
-     "data_stale": true,
-     "close": 11.88,
+     "bucket": "excluded",
+     "asof": "2026-12-29",
+     "data_stale": false,
+     "close": 11.9,
      "passed_filters": [
-      "liquidity_20d ≥ 5M (24.7M)",
-      "close_in_upper_half ≥ 0.50 (0.53)"
+      "liquidity_20d ≥ 5M (19.1M)",
+      "close_in_upper_half ≥ 0.50 (0.79)"
      ],
      "failed_filter": "flow",
      "failed_filters": [
       "flow"
      ],
-     "reason_ar": "flow 0.25 أقل من ١ · الأرقام على شمعة ٢٨ ديسمبر ٢٠٢٦ (مش جلسة اليوم)"
+     "exec_failed_filters": [
+      "flow"
+     ],
+     "reason_ar": "flow 0.46 أقل من ١"
     },
     {
      "ticker": "AMOC",
      "name": "Alexandria Mineral Oils Company",
+     "bucket": "excluded",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 11.22,
@@ -1333,27 +1576,36 @@
       "flow",
       "close_in_lower_half"
      ],
+     "exec_failed_filters": [
+      "flow",
+      "close_in_lower_half"
+     ],
      "reason_ar": "flow 0.97 أقل من ١ · الإغلاق في 9٪ من المدى أقل من ٥٠٪"
     },
     {
      "ticker": "PHDC",
      "name": "Palm Hills Development Company",
-     "asof": "2026-12-28",
-     "data_stale": true,
-     "close": 11.02,
+     "bucket": "excluded",
+     "asof": "2026-12-29",
+     "data_stale": false,
+     "close": 11.1,
      "passed_filters": [
-      "liquidity_20d ≥ 5M (71.3M)"
+      "liquidity_20d ≥ 5M (65.2M)",
+      "close_in_upper_half ≥ 0.50 (0.67)"
      ],
      "failed_filter": "flow",
      "failed_filters": [
-      "flow",
-      "close_in_lower_half"
+      "flow"
      ],
-     "reason_ar": "flow 0.52 أقل من ١ · الإغلاق في 21٪ من المدى أقل من ٥٠٪ · الأرقام على شمعة ٢٨ ديسمبر ٢٠٢٦ (مش جلسة اليوم)"
+     "exec_failed_filters": [
+      "flow"
+     ],
+     "reason_ar": "flow 0.74 أقل من ١"
     },
     {
      "ticker": "ELSH",
      "name": "El Shams Housing & Urbanization",
+     "bucket": "excluded",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 10.4,
@@ -1365,75 +1617,78 @@
       "flow",
       "close_in_lower_half"
      ],
+     "exec_failed_filters": [
+      "flow",
+      "close_in_lower_half"
+     ],
      "reason_ar": "flow 0.77 أقل من ١ · الإغلاق في 33٪ من المدى أقل من ٥٠٪"
     },
     {
      "ticker": "ATQA",
      "name": "Misr National Steel - Ataqa",
-     "asof": "2026-12-28",
-     "data_stale": true,
-     "close": 9.21,
+     "bucket": "excluded",
+     "asof": "2026-12-29",
+     "data_stale": false,
+     "close": 9.2,
      "passed_filters": [
-      "liquidity_20d ≥ 5M (26.8M)"
+      "liquidity_20d ≥ 5M (25.0M)"
      ],
      "failed_filter": "flow",
      "failed_filters": [
       "flow",
       "close_in_lower_half"
      ],
-     "reason_ar": "flow 0.88 أقل من ١ · الإغلاق في 20٪ من المدى أقل من ٥٠٪ · الأرقام على شمعة ٢٨ ديسمبر ٢٠٢٦ (مش جلسة اليوم)"
+     "exec_failed_filters": [
+      "flow",
+      "close_in_lower_half"
+     ],
+     "reason_ar": "flow 0.59 أقل من ١ · الإغلاق في 29٪ من المدى أقل من ٥٠٪"
     },
     {
      "ticker": "AMII",
      "name": "Arabian Metal Industries And Industrial Investments",
-     "asof": "2026-12-28",
-     "data_stale": true,
-     "close": 8.14,
+     "bucket": "excluded",
+     "asof": "2026-12-29",
+     "data_stale": false,
+     "close": 8.18,
      "passed_filters": [
-      "liquidity_20d ≥ 5M (32.5M)"
+      "liquidity_20d ≥ 5M (36.6M)"
      ],
      "failed_filter": "flow",
      "failed_filters": [
       "flow",
       "close_in_lower_half"
      ],
-     "reason_ar": "flow 0.44 أقل من ١ · الإغلاق في 30٪ من المدى أقل من ٥٠٪ · الأرقام على شمعة ٢٨ ديسمبر ٢٠٢٦ (مش جلسة اليوم)"
-    },
-    {
-     "ticker": "RUBX",
-     "name": "Rubex International for Plastic and Acrylic Manufacturing",
-     "asof": "2026-12-28",
-     "data_stale": true,
-     "close": 7.26,
-     "passed_filters": [
-      "liquidity_20d ≥ 5M (41.4M)",
-      "close_in_upper_half ≥ 0.50 (0.74)"
+     "exec_failed_filters": [
+      "flow",
+      "close_in_lower_half"
      ],
-     "failed_filter": "flow",
-     "failed_filters": [
-      "flow"
-     ],
-     "reason_ar": "flow 0.72 أقل من ١ · الأرقام على شمعة ٢٨ ديسمبر ٢٠٢٦ (مش جلسة اليوم)"
+     "reason_ar": "flow 0.87 أقل من ١ · الإغلاق في 38٪ من المدى أقل من ٥٠٪"
     },
     {
      "ticker": "MTIE",
      "name": "MM Group For Industry And International Trade",
-     "asof": "2026-12-28",
-     "data_stale": true,
-     "close": 6.46,
+     "bucket": "excluded",
+     "asof": "2026-12-29",
+     "data_stale": false,
+     "close": 6.61,
      "passed_filters": [
-      "liquidity_20d ≥ 5M (20.5M)",
-      "close_in_upper_half ≥ 0.50 (0.50)"
+      "liquidity_20d ≥ 5M (20.6M)",
+      "close_in_upper_half ≥ 0.50 (0.79)"
      ],
      "failed_filter": "flow",
      "failed_filters": [
       "flow"
      ],
-     "reason_ar": "flow 0.53 أقل من ١ · الأرقام على شمعة ٢٨ ديسمبر ٢٠٢٦ (مش جلسة اليوم)"
+     "exec_failed_filters": [
+      "flow"
+     ],
+     "reason_ar": "flow 0.48 أقل من ١"
     },
     {
      "ticker": "ZMID",
      "name": "Zahraa Maadi Investment & Development",
+     "bucket": "excluded",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 6.23,
@@ -1445,11 +1700,16 @@
       "flow",
       "close_in_lower_half"
      ],
+     "exec_failed_filters": [
+      "flow",
+      "close_in_lower_half"
+     ],
      "reason_ar": "flow 0.90 أقل من ١ · الإغلاق في 0٪ من المدى أقل من ٥٠٪"
     },
     {
      "ticker": "MASR",
      "name": "Madinet Masr For Housing and Development",
+     "bucket": "excluded",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 6.05,
@@ -1461,11 +1721,16 @@
       "flow",
       "close_in_lower_half"
      ],
+     "exec_failed_filters": [
+      "flow",
+      "close_in_lower_half"
+     ],
      "reason_ar": "flow 0.86 أقل من ١ · الإغلاق في 12٪ من المدى أقل من ٥٠٪"
     },
     {
      "ticker": "MAAL",
      "name": "Egyptian Gulf Marseilia For Real Estate Investment",
+     "bucket": "excluded",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 5.75,
@@ -1477,11 +1742,16 @@
       "flow",
       "close_in_lower_half"
      ],
+     "exec_failed_filters": [
+      "flow",
+      "close_in_lower_half"
+     ],
      "reason_ar": "flow 0.59 أقل من ١ · الإغلاق في 46٪ من المدى أقل من ٥٠٪"
     },
     {
      "ticker": "MBEG",
      "name": "M.B Engineering",
+     "bucket": "excluded",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 5.62,
@@ -1493,27 +1763,36 @@
      "failed_filters": [
       "flow"
      ],
+     "exec_failed_filters": [
+      "flow"
+     ],
      "reason_ar": "flow 0.45 أقل من ١"
     },
     {
      "ticker": "ATLC",
      "name": "Al Tawfeek Leasing Company-A.T.LEASE",
-     "asof": "2026-12-28",
-     "data_stale": true,
-     "close": 4.95,
+     "bucket": "excluded",
+     "asof": "2026-12-29",
+     "data_stale": false,
+     "close": 4.97,
      "passed_filters": [
-      "liquidity_20d ≥ 5M (8.9M)"
+      "liquidity_20d ≥ 5M (8.8M)"
      ],
      "failed_filter": "flow",
      "failed_filters": [
       "flow",
       "close_in_lower_half"
      ],
-     "reason_ar": "flow 0.81 أقل من ١ · الإغلاق في 7٪ من المدى أقل من ٥٠٪ · الأرقام على شمعة ٢٨ ديسمبر ٢٠٢٦ (مش جلسة اليوم)"
+     "exec_failed_filters": [
+      "flow",
+      "close_in_lower_half"
+     ],
+     "reason_ar": "flow 0.63 أقل من ١ · الإغلاق في 22٪ من المدى أقل من ٥٠٪"
     },
     {
      "ticker": "CCRS",
      "name": "Gulf Canadian Real Estate Investment Co.",
+     "bucket": "excluded",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 2.21,
@@ -1525,11 +1804,16 @@
       "flow",
       "close_in_lower_half"
      ],
+     "exec_failed_filters": [
+      "flow",
+      "close_in_lower_half"
+     ],
      "reason_ar": "flow 0.68 أقل من ١ · الإغلاق في 25٪ من المدى أقل من ٥٠٪"
     },
     {
      "ticker": "MPCO",
      "name": "Mansourah Poultry",
+     "bucket": "excluded",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 2.2,
@@ -1541,11 +1825,15 @@
      "failed_filters": [
       "flow"
      ],
+     "exec_failed_filters": [
+      "flow"
+     ],
      "reason_ar": "flow 0.63 أقل من ١"
     },
     {
      "ticker": "BTFH",
      "name": "Beltone Holding",
+     "bucket": "excluded",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 2.05,
@@ -1557,27 +1845,36 @@
       "flow",
       "close_in_lower_half"
      ],
+     "exec_failed_filters": [
+      "flow",
+      "close_in_lower_half"
+     ],
      "reason_ar": "flow 0.92 أقل من ١ · الإغلاق في 50٪ من المدى أقل من ٥٠٪"
     },
     {
      "ticker": "ACTF",
      "name": "Act Financial",
-     "asof": "2026-12-28",
-     "data_stale": true,
-     "close": 1.93,
+     "bucket": "excluded",
+     "asof": "2026-12-29",
+     "data_stale": false,
+     "close": 1.95,
      "passed_filters": [
-      "liquidity_20d ≥ 5M (8.2M)"
+      "liquidity_20d ≥ 5M (9.6M)",
+      "close_in_upper_half ≥ 0.50 (0.67)"
      ],
      "failed_filter": "flow",
      "failed_filters": [
-      "flow",
-      "close_in_lower_half"
+      "flow"
      ],
-     "reason_ar": "flow 0.84 أقل من ١ · الإغلاق في 0٪ من المدى أقل من ٥٠٪ · الأرقام على شمعة ٢٨ ديسمبر ٢٠٢٦ (مش جلسة اليوم)"
+     "exec_failed_filters": [
+      "flow"
+     ],
+     "reason_ar": "flow 0.65 أقل من ١"
     },
     {
      "ticker": "UEGC",
      "name": "Elsaeed Contracting& Real Estate Investment Company SCCD",
+     "bucket": "excluded",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 1.4,
@@ -1589,27 +1886,76 @@
       "flow",
       "close_in_lower_half"
      ],
+     "exec_failed_filters": [
+      "flow",
+      "close_in_lower_half"
+     ],
      "reason_ar": "flow 0.80 أقل من ١ · الإغلاق في 33٪ من المدى أقل من ٥٠٪"
     },
     {
-     "ticker": "AIDC",
-     "name": "Arabia for Investment and Development",
-     "asof": "2026-12-28",
-     "data_stale": true,
-     "close": 0.52,
+     "ticker": "ELKA",
+     "name": "El Kahera Housing",
+     "bucket": "excluded",
+     "asof": "2026-12-29",
+     "data_stale": false,
+     "close": 1.36,
      "passed_filters": [
-      "liquidity_20d ≥ 5M (17.0M)",
+      "liquidity_20d ≥ 5M (6.0M)",
       "close_in_upper_half ≥ 0.50 (0.50)"
      ],
      "failed_filter": "flow",
      "failed_filters": [
       "flow"
      ],
-     "reason_ar": "flow 0.70 أقل من ١ · الأرقام على شمعة ٢٨ ديسمبر ٢٠٢٦ (مش جلسة اليوم)"
+     "exec_failed_filters": [
+      "flow"
+     ],
+     "reason_ar": "flow 0.86 أقل من ١"
+    },
+    {
+     "ticker": "AIDC",
+     "name": "Arabia for Investment and Development",
+     "bucket": "excluded",
+     "asof": "2026-12-29",
+     "data_stale": false,
+     "close": 0.518,
+     "passed_filters": [
+      "liquidity_20d ≥ 5M (18.3M)",
+      "close_in_upper_half ≥ 0.50 (0.60)"
+     ],
+     "failed_filter": "flow",
+     "failed_filters": [
+      "flow"
+     ],
+     "exec_failed_filters": [
+      "flow"
+     ],
+     "reason_ar": "flow 0.87 أقل من ١"
+    },
+    {
+     "ticker": "ORAS",
+     "name": "Orascom Construction PLC",
+     "bucket": "excluded",
+     "asof": "2026-12-29",
+     "data_stale": false,
+     "close": 727.51,
+     "passed_filters": [
+      "liquidity_20d ≥ 5M (361.0M)",
+      "flow ≥ 1 (1.57)"
+     ],
+     "failed_filter": "close_in_lower_half",
+     "failed_filters": [
+      "close_in_lower_half"
+     ],
+     "exec_failed_filters": [
+      "close_in_lower_half"
+     ],
+     "reason_ar": "الإغلاق في 9٪ من المدى أقل من ٥٠٪"
     },
     {
      "ticker": "MBSC",
      "name": "Misr Beni Suef Cement",
+     "bucket": "excluded",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 316.98,
@@ -1621,27 +1967,15 @@
      "failed_filters": [
       "close_in_lower_half"
      ],
-     "reason_ar": "الإغلاق في 45٪ من المدى أقل من ٥٠٪"
-    },
-    {
-     "ticker": "BIOC",
-     "name": "Glaxo Smith Kline",
-     "asof": "2026-12-28",
-     "data_stale": true,
-     "close": 310.01,
-     "passed_filters": [
-      "liquidity_20d ≥ 5M (54.8M)",
-      "flow ≥ 1 (1.07)"
-     ],
-     "failed_filter": "close_in_lower_half",
-     "failed_filters": [
+     "exec_failed_filters": [
       "close_in_lower_half"
      ],
-     "reason_ar": "الإغلاق في 0٪ من المدى أقل من ٥٠٪ · الأرقام على شمعة ٢٨ ديسمبر ٢٠٢٦ (مش جلسة اليوم)"
+     "reason_ar": "الإغلاق في 45٪ من المدى أقل من ٥٠٪"
     },
     {
      "ticker": "AJWA",
      "name": "AJWA for Food Industries company Egypt",
+     "bucket": "excluded",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 307.01,
@@ -1653,11 +1987,35 @@
      "failed_filters": [
       "close_in_lower_half"
      ],
+     "exec_failed_filters": [
+      "close_in_lower_half"
+     ],
      "reason_ar": "الإغلاق في 21٪ من المدى أقل من ٥٠٪"
+    },
+    {
+     "ticker": "EGAL",
+     "name": "Egypt Aluminum",
+     "bucket": "excluded",
+     "asof": "2026-12-29",
+     "data_stale": false,
+     "close": 279.04,
+     "passed_filters": [
+      "liquidity_20d ≥ 5M (28.8M)",
+      "flow ≥ 1 (1.93)"
+     ],
+     "failed_filter": "close_in_lower_half",
+     "failed_filters": [
+      "close_in_lower_half"
+     ],
+     "exec_failed_filters": [
+      "close_in_lower_half"
+     ],
+     "reason_ar": "الإغلاق في 12٪ من المدى أقل من ٥٠٪"
     },
     {
      "ticker": "MCQE",
      "name": "Misr Cement (Qena)",
+     "bucket": "excluded",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 170.18,
@@ -1669,59 +2027,75 @@
      "failed_filters": [
       "close_in_lower_half"
      ],
+     "exec_failed_filters": [
+      "close_in_lower_half"
+     ],
      "reason_ar": "الإغلاق في 48٪ من المدى أقل من ٥٠٪"
     },
     {
      "ticker": "ETEL",
      "name": "Telecom Egypt",
-     "asof": "2026-12-28",
-     "data_stale": true,
-     "close": 143.51,
+     "bucket": "excluded",
+     "asof": "2026-12-29",
+     "data_stale": false,
+     "close": 144.02,
      "passed_filters": [
-      "liquidity_20d ≥ 5M (225.2M)",
-      "flow ≥ 1 (6.07)"
+      "liquidity_20d ≥ 5M (207.9M)",
+      "flow ≥ 1 (5.72)"
      ],
      "failed_filter": "close_in_lower_half",
      "failed_filters": [
       "close_in_lower_half"
      ],
-     "reason_ar": "الإغلاق في 42٪ من المدى أقل من ٥٠٪ · الأرقام على شمعة ٢٨ ديسمبر ٢٠٢٦ (مش جلسة اليوم)"
+     "exec_failed_filters": [
+      "close_in_lower_half"
+     ],
+     "reason_ar": "الإغلاق في 40٪ من المدى أقل من ٥٠٪"
     },
     {
-     "ticker": "COMI",
-     "name": "Commercial International Bank-Egypt (CIB)",
-     "asof": "2026-12-28",
-     "data_stale": true,
-     "close": 126.5,
+     "ticker": "INFI",
+     "name": "Ismailia National Food Industries",
+     "bucket": "excluded",
+     "asof": "2026-12-29",
+     "data_stale": false,
+     "close": 140.0,
      "passed_filters": [
-      "liquidity_20d ≥ 5M (251.1M)",
-      "flow ≥ 1 (1.64)"
+      "liquidity_20d ≥ 5M (40.5M)",
+      "flow ≥ 1 (2.66)"
      ],
      "failed_filter": "close_in_lower_half",
      "failed_filters": [
       "close_in_lower_half"
      ],
-     "reason_ar": "الإغلاق في 0٪ من المدى أقل من ٥٠٪ · الأرقام على شمعة ٢٨ ديسمبر ٢٠٢٦ (مش جلسة اليوم)"
+     "exec_failed_filters": [
+      "close_in_lower_half"
+     ],
+     "reason_ar": "الإغلاق في 48٪ من المدى أقل من ٥٠٪"
     },
     {
      "ticker": "SWDY",
      "name": "ELSWEDY ELECTRIC",
-     "asof": "2026-12-28",
-     "data_stale": true,
-     "close": 110.37,
+     "bucket": "excluded",
+     "asof": "2026-12-29",
+     "data_stale": false,
+     "close": 110.5,
      "passed_filters": [
-      "liquidity_20d ≥ 5M (325.6M)",
-      "flow ≥ 1 (42.33)"
+      "liquidity_20d ≥ 5M (322.2M)",
+      "flow ≥ 1 (53.37)"
      ],
      "failed_filter": "close_in_lower_half",
      "failed_filters": [
       "close_in_lower_half"
      ],
-     "reason_ar": "الإغلاق في 22٪ من المدى أقل من ٥٠٪ · الأرقام على شمعة ٢٨ ديسمبر ٢٠٢٦ (مش جلسة اليوم)"
+     "exec_failed_filters": [
+      "close_in_lower_half"
+     ],
+     "reason_ar": "الإغلاق في 44٪ من المدى أقل من ٥٠٪"
     },
     {
      "ticker": "HDBK",
      "name": "Housing & Development Bank",
+     "bucket": "excluded",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 97.02,
@@ -1733,11 +2107,15 @@
      "failed_filters": [
       "close_in_lower_half"
      ],
+     "exec_failed_filters": [
+      "close_in_lower_half"
+     ],
      "reason_ar": "الإغلاق في 0٪ من المدى أقل من ٥٠٪"
     },
     {
      "ticker": "PHAR",
      "name": "Egyptian International Pharmaceuticals (EIPICO)",
+     "bucket": "excluded",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 96.47,
@@ -1749,11 +2127,55 @@
      "failed_filters": [
       "close_in_lower_half"
      ],
+     "exec_failed_filters": [
+      "close_in_lower_half"
+     ],
      "reason_ar": "الإغلاق في 21٪ من المدى أقل من ٥٠٪"
+    },
+    {
+     "ticker": "SDTI",
+     "name": "Sharm Dreams Co. for Tourism Investment",
+     "bucket": "excluded",
+     "asof": "2026-12-29",
+     "data_stale": false,
+     "close": 86.07,
+     "passed_filters": [
+      "liquidity_20d ≥ 5M (18.2M)",
+      "flow ≥ 1 (1.20)"
+     ],
+     "failed_filter": "close_in_lower_half",
+     "failed_filters": [
+      "close_in_lower_half"
+     ],
+     "exec_failed_filters": [
+      "close_in_lower_half"
+     ],
+     "reason_ar": "الإغلاق في 5٪ من المدى أقل من ٥٠٪"
+    },
+    {
+     "ticker": "TMGH",
+     "name": "T M G Holding",
+     "bucket": "excluded",
+     "asof": "2026-12-29",
+     "data_stale": false,
+     "close": 85.51,
+     "passed_filters": [
+      "liquidity_20d ≥ 5M (189.3M)",
+      "flow ≥ 1 (1.01)"
+     ],
+     "failed_filter": "close_in_lower_half",
+     "failed_filters": [
+      "close_in_lower_half"
+     ],
+     "exec_failed_filters": [
+      "close_in_lower_half"
+     ],
+     "reason_ar": "الإغلاق في 6٪ من المدى أقل من ٥٠٪"
     },
     {
      "ticker": "DAPH",
      "name": "Development & Engineering Consultants",
+     "bucket": "excluded",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 77.4,
@@ -1765,11 +2187,15 @@
      "failed_filters": [
       "close_in_lower_half"
      ],
+     "exec_failed_filters": [
+      "close_in_lower_half"
+     ],
      "reason_ar": "الإغلاق في 21٪ من المدى أقل من ٥٠٪"
     },
     {
      "ticker": "ABUK",
      "name": "Abou Kir Fertilizers",
+     "bucket": "excluded",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 69.9,
@@ -1781,11 +2207,15 @@
      "failed_filters": [
       "close_in_lower_half"
      ],
+     "exec_failed_filters": [
+      "close_in_lower_half"
+     ],
      "reason_ar": "الإغلاق في 27٪ من المدى أقل من ٥٠٪"
     },
     {
      "ticker": "SUGR",
      "name": "Delta Sugar",
+     "bucket": "excluded",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 58.01,
@@ -1797,43 +2227,35 @@
      "failed_filters": [
       "close_in_lower_half"
      ],
+     "exec_failed_filters": [
+      "close_in_lower_half"
+     ],
      "reason_ar": "الإغلاق في 15٪ من المدى أقل من ٥٠٪"
     },
     {
      "ticker": "DTPP",
      "name": "Delta For Printing & Packaging",
-     "asof": "2026-12-28",
-     "data_stale": true,
-     "close": 53.37,
+     "bucket": "excluded",
+     "asof": "2026-12-29",
+     "data_stale": false,
+     "close": 52.81,
      "passed_filters": [
-      "liquidity_20d ≥ 5M (13.9M)",
-      "flow ≥ 1 (3.97)"
+      "liquidity_20d ≥ 5M (13.6M)",
+      "flow ≥ 1 (2.20)"
      ],
      "failed_filter": "close_in_lower_half",
      "failed_filters": [
       "close_in_lower_half"
      ],
-     "reason_ar": "الإغلاق في 36٪ من المدى أقل من ٥٠٪ · الأرقام على شمعة ٢٨ ديسمبر ٢٠٢٦ (مش جلسة اليوم)"
-    },
-    {
-     "ticker": "HRHO",
-     "name": "EFG Holding",
-     "asof": "2026-12-28",
-     "data_stale": true,
-     "close": 24.77,
-     "passed_filters": [
-      "liquidity_20d ≥ 5M (86.2M)",
-      "flow ≥ 1 (2.73)"
-     ],
-     "failed_filter": "close_in_lower_half",
-     "failed_filters": [
+     "exec_failed_filters": [
       "close_in_lower_half"
      ],
-     "reason_ar": "الإغلاق في 36٪ من المدى أقل من ٥٠٪ · الأرقام على شمعة ٢٨ ديسمبر ٢٠٢٦ (مش جلسة اليوم)"
+     "reason_ar": "الإغلاق في 40٪ من المدى أقل من ٥٠٪"
     },
     {
      "ticker": "EFIH",
      "name": "E-finance For Digital and Financial Investments",
+     "bucket": "excluded",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 24.65,
@@ -1845,27 +2267,15 @@
      "failed_filters": [
       "close_in_lower_half"
      ],
-     "reason_ar": "الإغلاق في 28٪ من المدى أقل من ٥٠٪"
-    },
-    {
-     "ticker": "VLMRA",
-     "name": "Valmore Holding-EGP",
-     "asof": "2026-12-28",
-     "data_stale": true,
-     "close": 24.3,
-     "passed_filters": [
-      "liquidity_20d ≥ 5M (35.6M)",
-      "flow ≥ 1 (3.64)"
-     ],
-     "failed_filter": "close_in_lower_half",
-     "failed_filters": [
+     "exec_failed_filters": [
       "close_in_lower_half"
      ],
-     "reason_ar": "الإغلاق في 29٪ من المدى أقل من ٥٠٪ · الأرقام على شمعة ٢٨ ديسمبر ٢٠٢٦ (مش جلسة اليوم)"
+     "reason_ar": "الإغلاق في 28٪ من المدى أقل من ٥٠٪"
     },
     {
      "ticker": "ORWE",
      "name": "Oriental Weavers",
+     "bucket": "excluded",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 23.28,
@@ -1877,11 +2287,15 @@
      "failed_filters": [
       "close_in_lower_half"
      ],
+     "exec_failed_filters": [
+      "close_in_lower_half"
+     ],
      "reason_ar": "الإغلاق في 48٪ من المدى أقل من ٥٠٪"
     },
     {
      "ticker": "OCDI",
      "name": "Six of October Development & Investment (SODIC)",
+     "bucket": "excluded",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 23.15,
@@ -1893,27 +2307,35 @@
      "failed_filters": [
       "close_in_lower_half"
      ],
+     "exec_failed_filters": [
+      "close_in_lower_half"
+     ],
      "reason_ar": "الإغلاق في 50٪ من المدى أقل من ٥٠٪"
     },
     {
      "ticker": "OBRI",
      "name": "El Obour Real Estate Investment",
-     "asof": "2026-12-28",
-     "data_stale": true,
-     "close": 22.16,
+     "bucket": "excluded",
+     "asof": "2026-12-29",
+     "data_stale": false,
+     "close": 22.17,
      "passed_filters": [
-      "liquidity_20d ≥ 5M (5.1M)",
-      "flow ≥ 1 (1.64)"
+      "liquidity_20d ≥ 5M (5.0M)",
+      "flow ≥ 1 (1.51)"
      ],
      "failed_filter": "close_in_lower_half",
      "failed_filters": [
       "close_in_lower_half"
      ],
-     "reason_ar": "الإغلاق في 24٪ من المدى أقل من ٥٠٪ · الأرقام على شمعة ٢٨ ديسمبر ٢٠٢٦ (مش جلسة اليوم)"
+     "exec_failed_filters": [
+      "close_in_lower_half"
+     ],
+     "reason_ar": "الإغلاق في 44٪ من المدى أقل من ٥٠٪"
     },
     {
      "ticker": "PRCL",
      "name": "Ceramic & Porcelain",
+     "bucket": "excluded",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 17.26,
@@ -1925,27 +2347,35 @@
      "failed_filters": [
       "close_in_lower_half"
      ],
+     "exec_failed_filters": [
+      "close_in_lower_half"
+     ],
      "reason_ar": "الإغلاق في 33٪ من المدى أقل من ٥٠٪"
     },
     {
-     "ticker": "SKPC",
-     "name": "Sidi Kerir Petrochemicals - SIDPEC",
-     "asof": "2026-12-28",
-     "data_stale": true,
-     "close": 14.59,
+     "ticker": "SNFC",
+     "name": "Sharkia National Food",
+     "bucket": "excluded",
+     "asof": "2026-12-29",
+     "data_stale": false,
+     "close": 12.98,
      "passed_filters": [
-      "liquidity_20d ≥ 5M (28.0M)",
-      "flow ≥ 1 (1.03)"
+      "liquidity_20d ≥ 5M (18.6M)",
+      "flow ≥ 1 (2.59)"
      ],
      "failed_filter": "close_in_lower_half",
      "failed_filters": [
       "close_in_lower_half"
      ],
-     "reason_ar": "الإغلاق في 36٪ من المدى أقل من ٥٠٪ · الأرقام على شمعة ٢٨ ديسمبر ٢٠٢٦ (مش جلسة اليوم)"
+     "exec_failed_filters": [
+      "close_in_lower_half"
+     ],
+     "reason_ar": "الإغلاق في 24٪ من المدى أقل من ٥٠٪"
     },
     {
      "ticker": "ZEOT",
      "name": "Extracted Oils",
+     "bucket": "excluded",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 12.9,
@@ -1957,27 +2387,35 @@
      "failed_filters": [
       "close_in_lower_half"
      ],
+     "exec_failed_filters": [
+      "close_in_lower_half"
+     ],
      "reason_ar": "الإغلاق في 17٪ من المدى أقل من ٥٠٪"
     },
     {
      "ticker": "GOUR",
      "name": "Gourmet Egypt.Com Foods",
-     "asof": "2026-12-28",
-     "data_stale": true,
-     "close": 12.51,
+     "bucket": "excluded",
+     "asof": "2026-12-29",
+     "data_stale": false,
+     "close": 12.6,
      "passed_filters": [
-      "liquidity_20d ≥ 5M (7.8M)",
-      "flow ≥ 1 (1.72)"
+      "liquidity_20d ≥ 5M (8.6M)",
+      "flow ≥ 1 (2.48)"
      ],
      "failed_filter": "close_in_lower_half",
      "failed_filters": [
       "close_in_lower_half"
      ],
-     "reason_ar": "الإغلاق في 0٪ من المدى أقل من ٥٠٪ · الأرقام على شمعة ٢٨ ديسمبر ٢٠٢٦ (مش جلسة اليوم)"
+     "exec_failed_filters": [
+      "close_in_lower_half"
+     ],
+     "reason_ar": "الإغلاق في 39٪ من المدى أقل من ٥٠٪"
     },
     {
      "ticker": "EGTS",
      "name": "Egyptian for Tourism Resorts",
+     "bucket": "excluded",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 12.37,
@@ -1989,59 +2427,55 @@
      "failed_filters": [
       "close_in_lower_half"
      ],
+     "exec_failed_filters": [
+      "close_in_lower_half"
+     ],
      "reason_ar": "الإغلاق في 15٪ من المدى أقل من ٥٠٪"
+    },
+    {
+     "ticker": "ETRS",
+     "name": "Egyptian Transport & Commercial Services Co. -EGYTRANS NOSCO",
+     "bucket": "excluded",
+     "asof": "2026-12-29",
+     "data_stale": false,
+     "close": 11.47,
+     "passed_filters": [
+      "liquidity_20d ≥ 5M (24.9M)",
+      "flow ≥ 1 (7.63)"
+     ],
+     "failed_filter": "close_in_lower_half",
+     "failed_filters": [
+      "close_in_lower_half"
+     ],
+     "exec_failed_filters": [
+      "close_in_lower_half"
+     ],
+     "reason_ar": "الإغلاق في 10٪ من المدى أقل من ٥٠٪"
     },
     {
      "ticker": "KZPC",
      "name": "Kafr El Zayat Pesticides",
-     "asof": "2026-12-28",
-     "data_stale": true,
-     "close": 9.65,
+     "bucket": "excluded",
+     "asof": "2026-12-29",
+     "data_stale": false,
+     "close": 9.57,
      "passed_filters": [
-      "liquidity_20d ≥ 5M (11.8M)",
-      "flow ≥ 1 (2.55)"
+      "liquidity_20d ≥ 5M (9.1M)",
+      "flow ≥ 1 (1.89)"
      ],
      "failed_filter": "close_in_lower_half",
      "failed_filters": [
       "close_in_lower_half"
      ],
-     "reason_ar": "الإغلاق في 47٪ من المدى أقل من ٥٠٪ · الأرقام على شمعة ٢٨ ديسمبر ٢٠٢٦ (مش جلسة اليوم)"
-    },
-    {
-     "ticker": "ISPH",
-     "name": "Ibnsina Pharma",
-     "asof": "2026-12-28",
-     "data_stale": true,
-     "close": 9.55,
-     "passed_filters": [
-      "liquidity_20d ≥ 5M (30.0M)",
-      "flow ≥ 1 (1.92)"
-     ],
-     "failed_filter": "close_in_lower_half",
-     "failed_filters": [
+     "exec_failed_filters": [
       "close_in_lower_half"
      ],
-     "reason_ar": "الإغلاق في 33٪ من المدى أقل من ٥٠٪ · الأرقام على شمعة ٢٨ ديسمبر ٢٠٢٦ (مش جلسة اليوم)"
-    },
-    {
-     "ticker": "EGCH",
-     "name": "Egyptian Chemical Industries (Kima)",
-     "asof": "2026-12-28",
-     "data_stale": true,
-     "close": 9.51,
-     "passed_filters": [
-      "liquidity_20d ≥ 5M (15.8M)",
-      "flow ≥ 1 (2.06)"
-     ],
-     "failed_filter": "close_in_lower_half",
-     "failed_filters": [
-      "close_in_lower_half"
-     ],
-     "reason_ar": "الإغلاق في 30٪ من المدى أقل من ٥٠٪ · الأرقام على شمعة ٢٨ ديسمبر ٢٠٢٦ (مش جلسة اليوم)"
+     "reason_ar": "الإغلاق في 35٪ من المدى أقل من ٥٠٪"
     },
     {
      "ticker": "TWSA",
      "name": "TAWASOA For Factoring",
+     "bucket": "excluded",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 8.68,
@@ -2053,11 +2487,15 @@
      "failed_filters": [
       "close_in_lower_half"
      ],
+     "exec_failed_filters": [
+      "close_in_lower_half"
+     ],
      "reason_ar": "الإغلاق في 46٪ من المدى أقل من ٥٠٪"
     },
     {
      "ticker": "FCMD",
      "name": "Future Care for Medical Industries - FCMI",
+     "bucket": "excluded",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 8.51,
@@ -2069,27 +2507,55 @@
      "failed_filters": [
       "close_in_lower_half"
      ],
+     "exec_failed_filters": [
+      "close_in_lower_half"
+     ],
      "reason_ar": "الإغلاق في 46٪ من المدى أقل من ٥٠٪"
     },
     {
-     "ticker": "ISMQ",
-     "name": "Iron And Steel for Mines and Quarries",
-     "asof": "2026-12-28",
-     "data_stale": true,
-     "close": 6.56,
+     "ticker": "RUBX",
+     "name": "Rubex International for Plastic and Acrylic Manufacturing",
+     "bucket": "excluded",
+     "asof": "2026-12-29",
+     "data_stale": false,
+     "close": 7.1,
      "passed_filters": [
-      "liquidity_20d ≥ 5M (7.5M)",
-      "flow ≥ 1 (1.14)"
+      "liquidity_20d ≥ 5M (36.8M)",
+      "flow ≥ 1 (1.55)"
      ],
      "failed_filter": "close_in_lower_half",
      "failed_filters": [
       "close_in_lower_half"
      ],
-     "reason_ar": "الإغلاق في 44٪ من المدى أقل من ٥٠٪ · الأرقام على شمعة ٢٨ ديسمبر ٢٠٢٦ (مش جلسة اليوم)"
+     "exec_failed_filters": [
+      "close_in_lower_half"
+     ],
+     "reason_ar": "الإغلاق في 10٪ من المدى أقل من ٥٠٪"
+    },
+    {
+     "ticker": "ISMQ",
+     "name": "Iron And Steel for Mines and Quarries",
+     "bucket": "excluded",
+     "asof": "2026-12-29",
+     "data_stale": false,
+     "close": 6.55,
+     "passed_filters": [
+      "liquidity_20d ≥ 5M (7.1M)",
+      "flow ≥ 1 (1.34)"
+     ],
+     "failed_filter": "close_in_lower_half",
+     "failed_filters": [
+      "close_in_lower_half"
+     ],
+     "exec_failed_filters": [
+      "close_in_lower_half"
+     ],
+     "reason_ar": "الإغلاق في 25٪ من المدى أقل من ٥٠٪"
     },
     {
      "ticker": "HELI",
      "name": "Heliopolis Housing",
+     "bucket": "excluded",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 6.4,
@@ -2101,27 +2567,15 @@
      "failed_filters": [
       "close_in_lower_half"
      ],
-     "reason_ar": "الإغلاق في 15٪ من المدى أقل من ٥٠٪"
-    },
-    {
-     "ticker": "PRDC",
-     "name": "Pioneers Properties For Urban Development - PRE Group",
-     "asof": "2026-12-28",
-     "data_stale": true,
-     "close": 6.37,
-     "passed_filters": [
-      "liquidity_20d ≥ 5M (7.4M)",
-      "flow ≥ 1 (2.93)"
-     ],
-     "failed_filter": "close_in_lower_half",
-     "failed_filters": [
+     "exec_failed_filters": [
       "close_in_lower_half"
      ],
-     "reason_ar": "الإغلاق في 42٪ من المدى أقل من ٥٠٪ · الأرقام على شمعة ٢٨ ديسمبر ٢٠٢٦ (مش جلسة اليوم)"
+     "reason_ar": "الإغلاق في 15٪ من المدى أقل من ٥٠٪"
     },
     {
      "ticker": "TANM",
      "name": "Tanmiya for Real Estate Investment",
+     "bucket": "excluded",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 6.09,
@@ -2133,11 +2587,15 @@
      "failed_filters": [
       "close_in_lower_half"
      ],
+     "exec_failed_filters": [
+      "close_in_lower_half"
+     ],
      "reason_ar": "الإغلاق في 33٪ من المدى أقل من ٥٠٪"
     },
     {
      "ticker": "CCAP",
      "name": "QALAA For Financial Investments",
+     "bucket": "excluded",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 5.77,
@@ -2149,11 +2607,15 @@
      "failed_filters": [
       "close_in_lower_half"
      ],
+     "exec_failed_filters": [
+      "close_in_lower_half"
+     ],
      "reason_ar": "الإغلاق في 20٪ من المدى أقل من ٥٠٪"
     },
     {
      "ticker": "BONY",
      "name": "Bonyan for Development and Trade",
+     "bucket": "excluded",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 4.04,
@@ -2165,11 +2627,15 @@
      "failed_filters": [
       "close_in_lower_half"
      ],
+     "exec_failed_filters": [
+      "close_in_lower_half"
+     ],
      "reason_ar": "الإغلاق في 29٪ من المدى أقل من ٥٠٪"
     },
     {
      "ticker": "MEPA",
      "name": "Medical Packaging Company",
+     "bucket": "excluded",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 1.32,
@@ -2181,11 +2647,15 @@
      "failed_filters": [
       "close_in_lower_half"
      ],
+     "exec_failed_filters": [
+      "close_in_lower_half"
+     ],
      "reason_ar": "الإغلاق في 0٪ من المدى أقل من ٥٠٪"
     },
     {
      "ticker": "CERA",
      "name": "The Arab Ceramic CO.- Ceramica Remas",
+     "bucket": "excluded",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 0.937,
@@ -2197,27 +2667,35 @@
      "failed_filters": [
       "close_in_lower_half"
      ],
+     "exec_failed_filters": [
+      "close_in_lower_half"
+     ],
      "reason_ar": "الإغلاق في 33٪ من المدى أقل من ٥٠٪"
     },
     {
      "ticker": "AIHC",
      "name": "Arabia Investments Holding",
-     "asof": "2026-12-28",
-     "data_stale": true,
-     "close": 0.8,
+     "bucket": "excluded",
+     "asof": "2026-12-29",
+     "data_stale": false,
+     "close": 0.795,
      "passed_filters": [
-      "liquidity_20d ≥ 5M (24.6M)",
-      "flow ≥ 1 (2.07)"
+      "liquidity_20d ≥ 5M (27.9M)",
+      "flow ≥ 1 (1.48)"
      ],
      "failed_filter": "close_in_lower_half",
      "failed_filters": [
       "close_in_lower_half"
      ],
-     "reason_ar": "الإغلاق في 0٪ من المدى أقل من ٥٠٪ · الأرقام على شمعة ٢٨ ديسمبر ٢٠٢٦ (مش جلسة اليوم)"
+     "exec_failed_filters": [
+      "close_in_lower_half"
+     ],
+     "reason_ar": "الإغلاق في 42٪ من المدى أقل من ٥٠٪"
     },
     {
      "ticker": "OFH",
      "name": "O B Financial Holding",
+     "bucket": "excluded",
      "asof": "2026-12-29",
      "data_stale": false,
      "close": 0.725,
@@ -2229,23 +2707,10 @@
      "failed_filters": [
       "close_in_lower_half"
      ],
-     "reason_ar": "الإغلاق في 14٪ من المدى أقل من ٥٠٪"
-    },
-    {
-     "ticker": "ASPI",
-     "name": "Aspire Capital Holding For Financial Investments",
-     "asof": "2026-12-28",
-     "data_stale": true,
-     "close": 0.31,
-     "passed_filters": [
-      "liquidity_20d ≥ 5M (23.3M)",
-      "flow ≥ 1 (1.13)"
-     ],
-     "failed_filter": "close_in_lower_half",
-     "failed_filters": [
+     "exec_failed_filters": [
       "close_in_lower_half"
      ],
-     "reason_ar": "الإغلاق في 0٪ من المدى أقل من ٥٠٪ · الأرقام على شمعة ٢٨ ديسمبر ٢٠٢٦ (مش جلسة اليوم)"
+     "reason_ar": "الإغلاق في 14٪ من المدى أقل من ٥٠٪"
     }
    ]
   },
@@ -2269,24 +2734,24 @@
    "stop_pct": 5.0,
    "stats": {
     "win_pct": 45.9,
-    "expectancy_R": 0.279,
-    "t": 9.74,
-    "signals": 2573,
-    "per_year": 286,
+    "expectancy_R": 0.28,
+    "t": 9.71,
+    "signals": 2537,
+    "per_year": 282,
     "periods": {
      "2018-21": 0.34,
-     "2022-24": 0.2,
+     "2022-24": 0.21,
      "2025-26": 0.32
     },
     "build": {
-     "signals": 488,
-     "win_pct": 47.5,
-     "expectancy_R": 0.327
+     "signals": 481,
+     "win_pct": 47.4,
+     "expectancy_R": 0.326
     },
     "test": {
-     "signals": 2085,
+     "signals": 2056,
      "win_pct": 45.5,
-     "expectancy_R": 0.268
+     "expectancy_R": 0.269
     },
     "avg_win": 9.13,
     "avg_loss": -5.16,
@@ -2304,8 +2769,12 @@
      "target": 33.54,
      "why": "كسر 29.980 (+١٫٧٪) · فوليوم ٢٫٤٣× المتوسط · متوسط ٢٠ صاعد +١٫١٪ · سيولة ٢٧٫٢ مليون · ٢,٨١٧ جلسة",
      "verified": true,
-     "legacy": true,
-     "legacy_note": "كان على كارت 2026-12-29 بأرقام النسخة القديمة (دخول بكسر مستوى التأكيد)"
+     "resistance": 31.0,
+     "resistance_pct": 1.67,
+     "invalidation_level": 29.98,
+     "invalidation_rule_ar": "يقفل تحت 29.980 (مستوى الاختراق) — الشرط اللي بقى مش متحقق",
+     "level": 29.98,
+     "above_level_pct": 1.7
     },
     {
      "ticker": "AIFI",
@@ -2316,8 +2785,12 @@
      "target": 3.157,
      "why": "كسر 2.840 (+١٫١٪) · فوليوم ٢٫٠٥× المتوسط · متوسط ٢٠ صاعد +٢٫٤٪ · سيولة ٢٤٫٤ مليون · ٣,٣٦١ جلسة",
      "verified": true,
-     "legacy": true,
-     "legacy_note": "كان على كارت 2026-12-29 بأرقام النسخة القديمة (دخول بكسر مستوى التأكيد)"
+     "resistance": 2.9,
+     "resistance_pct": 1.05,
+     "invalidation_level": 2.84,
+     "invalidation_rule_ar": "يقفل تحت 2.840 (مستوى الاختراق) — الشرط اللي بقى مش متحقق",
+     "level": 2.84,
+     "above_level_pct": 1.06
     }
    ],
    "count": 2,
@@ -2334,22 +2807,22 @@
     "win_pct": 58.8,
     "expectancy_R": 0.116,
     "t": 5.99,
-    "signals": 2573,
-    "per_year": 286,
+    "signals": 2537,
+    "per_year": 282,
     "periods": {
-     "2018-21": 0.2,
+     "2018-21": 0.19,
      "2022-24": 0.04,
      "2025-26": 0.15
     },
     "build": {
-     "signals": 488,
-     "win_pct": 61.7,
-     "expectancy_R": 0.176
+     "signals": 481,
+     "win_pct": 61.5,
+     "expectancy_R": 0.173
     },
     "test": {
-     "signals": 2085,
-     "win_pct": 58.1,
-     "expectancy_R": 0.101
+     "signals": 2056,
+     "win_pct": 58.2,
+     "expectancy_R": 0.103
     },
     "avg_win": 4.66,
     "avg_loss": -5.25,
@@ -2368,8 +2841,12 @@
      "target": 32.01,
      "why": "كسر 29.980 (+١٫٧٪) · فوليوم ٢٫٤٣× المتوسط · متوسط ٢٠ صاعد +١٫١٪ · سيولة ٢٧٫٢ مليون · ٢,٨١٧ جلسة",
      "verified": true,
-     "legacy": true,
-     "legacy_note": "كان على كارت 2026-12-29 بأرقام النسخة القديمة (دخول بكسر مستوى التأكيد)"
+     "resistance": 31.0,
+     "resistance_pct": 1.67,
+     "invalidation_level": 29.98,
+     "invalidation_rule_ar": "يقفل تحت 29.980 (مستوى الاختراق) — الشرط اللي بقى مش متحقق",
+     "level": 29.98,
+     "above_level_pct": 1.7
     },
     {
      "ticker": "AIFI",
@@ -2380,8 +2857,12 @@
      "target": 3.014,
      "why": "كسر 2.840 (+١٫١٪) · فوليوم ٢٫٠٥× المتوسط · متوسط ٢٠ صاعد +٢٫٤٪ · سيولة ٢٤٫٤ مليون · ٣,٣٦١ جلسة",
      "verified": true,
-     "legacy": true,
-     "legacy_note": "كان على كارت 2026-12-29 بأرقام النسخة القديمة (دخول بكسر مستوى التأكيد)"
+     "resistance": 2.9,
+     "resistance_pct": 1.05,
+     "invalidation_level": 2.84,
+     "invalidation_rule_ar": "يقفل تحت 2.840 (مستوى الاختراق) — الشرط اللي بقى مش متحقق",
+     "level": 2.84,
+     "above_level_pct": 1.06
     }
    ],
    "count": 2,
@@ -2395,15 +2876,15 @@
    "target_R": 0.5,
    "stop_pct": 5.0,
    "stats": {
-    "win_pct": 77.5,
-    "expectancy_R": 0.103,
-    "t": 1.45,
-    "signals": 80,
+    "win_pct": 79.7,
+    "expectancy_R": 0.136,
+    "t": 2.0,
+    "signals": 79,
     "per_year": 9,
     "periods": {
      "2018-21": 0.07,
-     "2022-24": 0.1,
-     "2025-26": 0.11
+     "2022-24": 0.17,
+     "2025-26": 0.13
     },
     "build": {
      "signals": 14,
@@ -2411,9 +2892,9 @@
      "expectancy_R": 0.226
     },
     "test": {
-     "signals": 66,
-     "win_pct": 75.8,
-     "expectancy_R": 0.076
+     "signals": 65,
+     "win_pct": 78.5,
+     "expectancy_R": 0.117
     },
     "avg_win": 2.2,
     "avg_loss": -5.3,
@@ -2428,6 +2909,49 @@
    "caveat_ar": "٧٧.٥٪ على ٨٠ صفقة في ٩ سنين — ثقة إحصائية ضعيفة (t=1.45). ٩ إشارات في السنة، وبيفضل فاضي أسابيع (آخر إشارة ١١ أكتوبر)."
   }
  ],
+ "analysis": {
+  "date": "2026-12-29",
+  "session": "2026-12-30",
+  "engine": "v9.7",
+  "notes": "الدخول على إغلاق الإشارة (قاعدة موحّدة ٢٩ ديسمبر). مفيش أرقام غير مقاسة.",
+  "field_notes": {
+   "level": "أعلى إغلاق في آخر ٢٥٢ جلسة قبل اليوم — نفس الرقم اللي الفلتر بيقارن بيه",
+   "above_level_pct": "(الإغلاق ÷ level − ١) × ١٠٠ — شرط النمط ≥ ٠",
+   "vol_ratio": "فوليوم اليوم ÷ متوسط ٢٠ جلسة — شرط النمط ≥ ١.٥",
+   "to52_pct": "للمراقبة: المسافة تحت القمة (سالبة) · need_pct = الحركة المطلوبة للوصول",
+   "why": "نص جاهز للعرض مبني على نفس الحقول — مش حساب تاني"
+  }
+ },
+ "counts": {
+  "دخول": 27,
+  "مراقبة": 7,
+  "لا نمط": 1,
+  "ممنوع": 93
+ },
+ "scan": {
+  "universe": 129,
+  "evaluated": 128,
+  "excluded": [
+   "CRST"
+  ],
+  "verified_count": 56
+ },
+ "history": {
+  "sessions": 1,
+  "signals": 2,
+  "closed": 0,
+  "open": 2,
+  "target": 0,
+  "stop": 0,
+  "timeout": 0,
+  "avg_ret_pct": null,
+  "win_pct": null
+ },
+ "last_good": null,
+ "attempts": [],
+ "data_stamp_cairo": "2026-12-29 14:29:59",
+ "source": "eac-finance.com",
+ "source_note": "مصدر مجاني غير رسمي · تأخير معلن ١٥ دقيقة",
  "review": {
   "last_session": "2026-12-29",
   "positions": [
@@ -2705,7 +3229,7 @@
     {
      "ticker": "ETEL",
      "name": "Telecom Egypt",
-     "data_stale": true,
+     "data_stale": false,
      "entry": 132.0,
      "stop": 125.4,
      "target": 145.2,
@@ -2741,8 +3265,8 @@
     {
      "ticker": "ORAS",
      "name": "Orascom Construction PLC",
-     "data_stale": true,
-     "entry": 879,
+     "data_stale": false,
+     "entry": 879.0,
      "stop": 835.05,
      "target": 966.9,
      "level": 874.99,
@@ -2756,7 +3280,7 @@
     {
      "ticker": "ETEL",
      "name": "Telecom Egypt",
-     "data_stale": true,
+     "data_stale": false,
      "entry": 133.0,
      "stop": 126.35,
      "target": 146.3,
@@ -2771,7 +3295,7 @@
     {
      "ticker": "SDTI",
      "name": "Sharm Dreams Co. for Tourism Investment",
-     "data_stale": true,
+     "data_stale": false,
      "entry": 77.01,
      "stop": 73.16,
      "target": 84.711,
@@ -2832,12 +3356,12 @@
   },
   {
    "date": "2026-09-20",
-   "count": 5,
+   "count": 4,
    "signals": [
     {
      "ticker": "SDTI",
      "name": "Sharm Dreams Co. for Tourism Investment",
-     "data_stale": true,
+     "data_stale": false,
      "entry": 77.98,
      "stop": 74.081,
      "target": 85.778,
@@ -2865,24 +3389,9 @@
      "outcome_r": -1.06
     },
     {
-     "ticker": "RUBX",
-     "name": "Rubex International for Plastic and Acrylic Manufacturing",
-     "data_stale": true,
-     "entry": 16.27,
-     "stop": 15.456,
-     "target": 17.897,
-     "level": 14.26,
-     "close_now": 15.456,
-     "pnl_pct": -5.3,
-     "days_held": 1,
-     "status": "وقف",
-     "exit_reason_ar": "ضرب الوقف 15.456 بعد 1 جلسة · -5.30٪ صافي",
-     "outcome_r": -1.06
-    },
-    {
      "ticker": "ACTF",
      "name": "Act Financial",
-     "data_stale": true,
+     "data_stale": false,
      "entry": 3.13,
      "stop": 2.973,
      "target": 3.443,
@@ -2918,7 +3427,7 @@
     {
      "ticker": "SAUD",
      "name": "Al Baraka Bank Egypt",
-     "data_stale": true,
+     "data_stale": false,
      "entry": 25.5,
      "stop": 24.225,
      "target": 28.05,
@@ -2933,7 +3442,7 @@
     {
      "ticker": "ATQA",
      "name": "Misr National Steel - Ataqa",
-     "data_stale": true,
+     "data_stale": false,
      "entry": 13.57,
      "stop": 12.891,
      "target": 14.927,
@@ -2954,7 +3463,7 @@
     {
      "ticker": "ETEL",
      "name": "Telecom Egypt",
-     "data_stale": true,
+     "data_stale": false,
      "entry": 137.5,
      "stop": 130.625,
      "target": 151.25,
@@ -2991,23 +3500,8 @@
   },
   {
    "date": "2026-09-24",
-   "count": 2,
+   "count": 1,
    "signals": [
-    {
-     "ticker": "RUBX",
-     "name": "Rubex International for Plastic and Acrylic Manufacturing",
-     "data_stale": true,
-     "entry": 17.65,
-     "stop": 16.767,
-     "target": 19.415,
-     "level": 16.94,
-     "close_now": 16.767,
-     "pnl_pct": -5.3,
-     "days_held": 1,
-     "status": "وقف",
-     "exit_reason_ar": "ضرب الوقف 16.767 بعد 1 جلسة · -5.30٪ صافي",
-     "outcome_r": -1.06
-    },
     {
      "ticker": "MAAL",
      "name": "Egyptian Gulf Marseilia For Real Estate Investment",
@@ -3032,9 +3526,9 @@
     {
      "ticker": "SDTI",
      "name": "Sharm Dreams Co. for Tourism Investment",
-     "data_stale": true,
+     "data_stale": false,
      "entry": 86.05,
-     "stop": 81.748,
+     "stop": 81.747,
      "target": 94.655,
      "level": 79.99,
      "close_now": 94.655,
@@ -3053,7 +3547,7 @@
     {
      "ticker": "GPIM",
      "name": "GPI For Urban Growth",
-     "data_stale": true,
+     "data_stale": false,
      "entry": 1.66,
      "stop": 1.577,
      "target": 1.826,
@@ -3074,7 +3568,7 @@
     {
      "ticker": "GPIM",
      "name": "GPI For Urban Growth",
-     "data_stale": true,
+     "data_stale": false,
      "entry": 1.83,
      "stop": 1.738,
      "target": 2.013,
@@ -3494,7 +3988,7 @@
     {
      "ticker": "SDTI",
      "name": "Sharm Dreams Co. for Tourism Investment",
-     "data_stale": true,
+     "data_stale": false,
      "entry": 95.0,
      "stop": 90.25,
      "target": 104.5,
@@ -3557,16 +4051,16 @@
     {
      "ticker": "ETRS",
      "name": "Egyptian Transport & Commercial Services Co. -EGYTRANS NOSCO",
-     "data_stale": true,
+     "data_stale": false,
      "entry": 11.64,
      "stop": 11.058,
      "target": 12.804,
      "level": 11.61,
-     "close_now": 11.56,
-     "pnl_pct": -0.99,
-     "days_held": 5,
+     "close_now": 11.47,
+     "pnl_pct": -1.76,
+     "days_held": 6,
      "status": "مفتوح",
-     "exit_reason_ar": "مفتوح — آخر قفل 11.560 بعد 5 جلسة · -0.99٪",
+     "exit_reason_ar": "مفتوح — آخر قفل 11.470 بعد 6 جلسة · -1.76٪",
      "outcome_r": null
     },
     {
@@ -3593,7 +4087,7 @@
     {
      "ticker": "SNFC",
      "name": "Sharkia National Food",
-     "data_stale": true,
+     "data_stale": false,
      "entry": 13.57,
      "stop": 12.891,
      "target": 14.927,
@@ -3671,8 +4165,8 @@
    "filled": 2,
    "target": 0,
    "stop": 0,
-   "not_filled": 2,
-   "no_data": 1
+   "not_filled": 3,
+   "no_data": 0
   },
   "net": {
    "r_gross": -0.119,
@@ -3691,25 +4185,25 @@
    },
    "log_30": {
     "sessions": 30,
-    "signals": 51,
+    "signals": 49,
     "target": 12,
-    "stop": 33,
+    "stop": 31,
     "open": 4,
     "time": 2
    },
    "full": {
-    "signals": 2573,
+    "signals": 2537,
     "win_pct": 45.9,
-    "expectancy_R": 0.279,
-    "t": 9.74,
-    "per_year": 286,
+    "expectancy_R": 0.28,
+    "t": 9.71,
+    "per_year": 282,
     "periods": {
      "2018-21": 0.34,
-     "2022-24": 0.2,
+     "2022-24": 0.21,
      "2025-26": 0.32
     }
    },
-   "context_ar": "آخر ١٢ مقفولة ١ فوز/١١ خسارة بمتوسط −0.901R · السجل الكامل ٢,٥٧٣ إشارة بفوز ٤٥٫٩٪ و+0.279R (t=9.74)"
+   "context_ar": "آخر ١٢ مقفولة ١ فوز/١١ خسارة بمتوسط −0.901R · السجل الكامل ٢,٥٣٧ إشارة بفوز ٤٥٫٩٪ و+0.280R (t=9.71)"
   },
   "feedback": [
    {
@@ -3738,8 +4232,8 @@
   "source_kind": "seed",
   "count": 5,
   "filled": 2,
-  "not_filled": 2,
-  "no_data": 1,
+  "not_filled": 3,
+  "no_data": 0,
   "names": [
    {
     "ticker": "MBSC",
@@ -3765,17 +4259,17 @@
     "entry": 13.59,
     "stop": 12.08,
     "target": 16.61,
-    "status": "no_data",
+    "status": "not_filled",
     "risk_pct": null,
     "fill_kind": null,
     "fill_price": null,
-    "close": null,
+    "close": 13.56,
     "pnl_pct": null,
     "pnl_net_pct": null,
     "hit_stop": false,
     "hit_target": false,
-    "gap_pct": null,
-    "comment_ar": "مفيش شمعة ٢٩ ديسمبر ٢٠٢٦ — البيانات لسه على ٢٨ ديسمبر ٢٠٢٦"
+    "gap_pct": -0.07,
+    "comment_ar": "ما اتنفذش — أعلى 13.580 أقل من الدخول 13.590 بـ٠٫١٪"
    },
    {
     "ticker": "OIH",
@@ -3839,7 +4333,7 @@
    "quote_time": "14:30",
    "kind": "close",
    "label_ar": "إغلاق ٢٩ ديسمبر ٢٠٢٦ · ١٤:٣٠",
-   "generated_at": "2026-12-29T18:39:08",
+   "generated_at": "2026-12-29T18:49:05",
    "in_session": false,
    "rule_ar": "وقت السعر هو وقته هو (١٤:٣٠ إغلاق الجلسة) — مش وقت ما الشغل شاف الرقم"
   }
@@ -3850,51 +4344,8 @@
   "quote_time": "14:30",
   "kind": "close",
   "label_ar": "إغلاق ٢٩ ديسمبر ٢٠٢٦ · ١٤:٣٠",
-  "generated_at": "2026-12-29T18:39:08",
+  "generated_at": "2026-12-29T18:49:05",
   "in_session": false,
   "rule_ar": "وقت السعر هو وقته هو (١٤:٣٠ إغلاق الجلسة) — مش وقت ما الشغل شاف الرقم"
- },
- "analysis": {
-  "date": "2026-12-29",
-  "session": "2026-12-30",
-  "engine": "v9.9",
-  "notes": "الدخول على إغلاق الإشارة (قاعدة موحّدة ٢٩ ديسمبر). مفيش أرقام غير مقاسة.",
-  "field_notes": {
-   "level": "أعلى إغلاق في آخر ٢٥٢ جلسة قبل اليوم — نفس الرقم اللي الفلتر بيقارن بيه",
-   "above_level_pct": "(الإغلاق ÷ level − ١) × ١٠٠ — شرط النمط ≥ ٠",
-   "vol_ratio": "فوليوم اليوم ÷ متوسط ٢٠ جلسة — شرط النمط ≥ ١.٥",
-   "to52_pct": "للمراقبة: المسافة تحت القمة (سالبة) · need_pct = الحركة المطلوبة للوصول",
-   "why": "نص جاهز للعرض مبني على نفس الحقول — مش حساب تاني"
-  }
- },
- "counts": {
-  "دخول": 27,
-  "مراقبة": 7,
-  "لا نمط": 1,
-  "ممنوع": 93
- },
- "scan": {
-  "universe": 129,
-  "evaluated": 128,
-  "excluded": [
-   "CRST"
-  ],
-  "verified_count": 56
- },
- "history": {
-  "sessions": 1,
-  "signals": 2,
-  "closed": 0,
-  "open": 2,
-  "target": 0,
-  "stop": 0,
-  "timeout": 0,
-  "avg_ret_pct": null,
-  "win_pct": null
- },
- "last_good": null,
- "attempts": [],
- "data_stamp_cairo": "2026-12-29 14:29:59",
- "source": "eac-finance.com",
- "source_note": "مصدر مجاني غير رسمي · تأخير معلن ١٥ دقيقة"
+ }
 }
