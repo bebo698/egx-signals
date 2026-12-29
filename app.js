@@ -585,6 +585,41 @@
     });
   }
 
+
+  /* ---------- الهيدر الثابت + تعلّم السكشن النشط ---------- */
+  function initTopNav() {
+    var nav = $('topnav');
+    if (!nav) return;
+    var links = [].slice.call(nav.querySelectorAll('a'));
+    links.forEach(function (a) {
+      a.addEventListener('click', function (ev) {
+        var id = a.getAttribute('data-target');
+        var sec = document.getElementById(id);
+        if (!sec) return;
+        ev.preventDefault();
+        if (sec.hidden) sec.hidden = false;
+        var panel = sec.querySelector('[hidden]');
+        sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        try { history.replaceState(null, '', '#' + id); } catch (e) {}
+      });
+    });
+    function mark(id) {
+      links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-target') === id); });
+    }
+    if (!('IntersectionObserver' in window)) return;
+    var seen = {};
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { seen[e.target.id] = e.isIntersecting ? e.intersectionRatio : 0; });
+      var best = null, bestV = 0;
+      Object.keys(seen).forEach(function (k) { if (seen[k] > bestV) { bestV = seen[k]; best = k; } });
+      if (best) mark(best);
+    }, { rootMargin: '-45% 0px -45% 0px', threshold: [0, .25, .5, 1] });
+    links.forEach(function (a) {
+      var sec = document.getElementById(a.getAttribute('data-target'));
+      if (sec) io.observe(sec);
+    });
+  }
+
   function renderFoot(sig) {
     var cfg = (sig.engine && sig.engine.config) || {};
     rich($('disclaimer'), cfg.disclaimer || '');
@@ -615,5 +650,6 @@
       safe(renderStats, sig);
       safe(function () { bindCalc(sig); });
       safe(renderFoot, sig);
+      safe(initTopNav);
     });
 })();

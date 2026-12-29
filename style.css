@@ -294,3 +294,30 @@ footer p { font-size: 12.5px; line-height: 1.9; color: var(--muted2); margin: 0 
 .prof-stats .ps span { display:block; font-size:11px; color:var(--muted2); margin-top:2px; }
 .notice.caveat { margin:0 0 14px; }
 @media (max-width:760px){ .prof-stats { grid-template-columns:repeat(3,1fr); } }
+
+/* هيدر ثابت بتبويبات الأقسام */
+.topnav {
+  position: sticky; top: 0; z-index: 30;
+  display: flex; gap: 6px; margin: 0 0 18px; padding: 9px 4px;
+  background: rgba(10, 20, 32, .84);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.topnav::-webkit-scrollbar { display: none; }
+.topnav a {
+  flex: 0 0 auto; white-space: nowrap;
+  font-size: 13px; font-weight: 600; text-decoration: none;
+  color: var(--muted); padding: 7px 13px; border-radius: 9px;
+  border: 1px solid transparent;
+}
+.topnav a:hover { color: var(--ink); }
+.topnav a.on {
+  color: var(--green-b); border-color: rgba(46, 232, 138, .35);
+  background: rgba(46, 232, 138, .1);
+  box-shadow: 0 0 16px rgba(0, 255, 136, .18);
+}
+html { scroll-behavior: smooth; }
+section[id] { scroll-margin-top: 64px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
