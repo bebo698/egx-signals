@@ -182,14 +182,15 @@
       ];
     }
     var total = 0, box = $('buckets');
+    var kinds = ['entry', 'other', 'watch', 'none', 'ban'];
     box.innerHTML = '';
-    defs.forEach(function (d) {
+    defs.forEach(function (d, idx) {
       var v = d[1] || 0;
       total += v;
-      var b = el('div', 'bucket' + (v ? '' : ' zero'));
+      var b = el('div', 'bucket ' + (kinds[idx] || 'other'));
       b.appendChild(el('div', 'k', d[0]));
-      b.appendChild(el('b', null, String(v)));
-      b.appendChild(el('div', 'm', d[2]));
+      b.appendChild(el('span', 'n', String(v)));
+      b.appendChild(el('span', 'd', d[2]));
       box.appendChild(b);
     });
     var note = 'المجموع ' + total + ' سهم';
@@ -432,6 +433,31 @@
       tb.appendChild(tr);
     });
     t.appendChild(tb);
+
+    var bars = $('stats-bars');
+    if (bars) {
+      bars.innerHTML = '';
+      var maxP = Math.max(Math.abs(pd['2018-21'] || 0), Math.abs(pd['2022-24'] || 0), Math.abs(pd['2025-26'] || 0)) || 1;
+      var defsBars = [
+        ['أفضلية 2018–2021', pd['2018-21'], false],
+        ['أفضلية 2022–2024', pd['2022-24'], false],
+        ['أفضلية 2025–2026', pd['2025-26'], false],
+        ['نسبة الوصول للهدف', st.win_pct, true]
+      ];
+      defsBars.forEach(function (b) {
+        if (b[1] == null) return;
+        var row = el('div', 'bar-row');
+        row.appendChild(el('span', 'lbl', b[0]));
+        var track = el('div', 'bar-track');
+        var fill = el('div', 'bar-fill' + (b[2] ? ' amber' : ''));
+        var pctW = b[2] ? Math.max(0, Math.min(100, b[1])) : Math.max(0, Math.min(100, (b[1] / maxP) * 100));
+        fill.style.width = pctW.toFixed(1) + '%';
+        track.appendChild(fill);
+        row.appendChild(track);
+        row.appendChild(el('span', 'val', b[2] ? n(b[1], 1) + '%' : n(b[1], 2) + 'R'));
+        bars.appendChild(row);
+      });
+    }
     rich($('update-rule'), cfg.update_rule || '');
   }
 
