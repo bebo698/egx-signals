@@ -96,7 +96,14 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python3 scripts/session_summary.py 2>&1 | tee -a /tmp/run.log
+        run: |
+          if [ -f data/summary_test.flag ]; then
+            echo "ملخص: علم التجربة موجود — رسالة تجربة واحدة والعلم بيتشال"
+            python3 scripts/session_summary.py --test 2>&1 | tee -a /tmp/run.log
+            rm -f data/summary_test.flag
+          else
+            python3 scripts/session_summary.py 2>&1 | tee -a /tmp/run.log
+          fi
 
       - name: تسجيل حالة التشغيل (بتتكتب حتى لو المحرك فشل)
         if: always() && steps.gate.outputs.mode != 'skip'
