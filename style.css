@@ -590,3 +590,10 @@ details.more > *:not(summary) { padding-bottom: 6px; }
 }
 main.wrap > section { margin: 0 0 18px; }
 main.wrap > section.card { display: block; }
+
+/* ---------- مفيش سكرول للصفحة: التبويب بياكل مساحة الشاشة ---------- */
+html, body { height: 100%; }
+body { overflow: hidden; }
+main.wrap { height: 100%; max-height: 100%; display: flex; flex-direction: column; }
+main.wrap > section { flex: 1 1 auto; min-height: 0; overflow: auto; margin: 0 0 10px; }
+main.wrap > header, main.wrap > .topbar, main.wrap > .coverage, main.wrap > .banner, main.wrap > .topnav, main.wrap > footer { flex: 0 0 auto; }
