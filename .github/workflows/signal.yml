@@ -8,8 +8,6 @@ on:
     - cron: '*/15 7-14 * * 0-4'      # الأحد–الخميس · 07:00–14:59 UTC
   push:
     branches: [main]          # أي push على main = تشغيل يومي يدوي (للاختبار والتحديث)
-    # الـbot بيكتب commit اسمه "signal: ..." — من غير الشرط ده كل commit بتاعه بيعيد تشغيل الوركفلو
-    # ويدخل في حلقة لا نهائية (وكل لفة بتنادي مصدر الأسعار من جديد)
   workflow_dispatch:
     inputs:
       mode:
@@ -67,8 +65,6 @@ jobs:
           echo "run: mode=${{ steps.gate.outputs.mode }} $EXTRA"
           python3 scripts/run_signal.py --mode ${{ steps.gate.outputs.mode }} $EXTRA 2>&1 | tee /tmp/run.log
 
-      # لما مولّد card_rows.json يتحط في الريبو: بيولّد النسخة بتاعته هنا، ومقارنة حقل بحقل
-      # قبل النشر. أي اختلاف = الوركفلو يفشل بصوت عالي بدل ما ينشر رقمين لنفس السهم.
       - name: مطابقة card_rows.json المولّد مع المرجع
         if: steps.gate.outputs.mode != 'skip'
         run: |
@@ -91,13 +87,11 @@ jobs:
             exit 0
           fi
           rm -rf /tmp/datarepo /tmp/prevdata
-          git clone -q "https://x-access-token:${DATA_REPO_TOKEN}@github.com/bebo698/egx-signals-data.git" /tmp/datarepo
+          git clone -q "https://x-access-token:${DATA_REPO_TOKEN}@github.com/bebo698/egx-signals-data.git" /tmp/datarepo 2>&1 | tee -a /tmp/run.log
           mkdir -p /tmp/prevdata
           cp /tmp/datarepo/live.json /tmp/prevdata/live.json 2>/dev/null || true
-          echo "ريبو الداتا جاهز"
+          echo "ريبو الداتا جاهز" | tee -a /tmp/run.log
 
-      # تنبيه تليجرام عند لمس سعر التأكيد — بيشتغل بس لما الـsecrets موجودين،
-      # وبيبعت في نفس الرن اللي لمس فيه السعر، مش على شيدول تاني.
       - name: تنبيه تليجرام عند لمس التأكيد
         if: always() && steps.gate.outputs.mode != 'skip'
         continue-on-error: true
@@ -107,7 +101,6 @@ jobs:
           PREV_LIVE: /tmp/prevdata/live.json
         run: python3 scripts/notify_telegram.py 2>&1 | tee -a /tmp/run.log
 
-      # ملخص ما بعد الإغلاق — رسالة واحدة بعد ١٤:٣٠ القاهرة، من نفس الرن، من نفس الملف
       - name: ملخص ما بعد إغلاق الجلسة
         if: always() && steps.gate.outputs.mode != 'skip'
         continue-on-error: true
@@ -124,58 +117,22 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           RUN_ID: ${{ github.run_id }}
           SHA: ${{ github.sha }}
-        run: |
-          python3 - <<'PY'
-          import json, os, datetime, pathlib
-          log = ''
-          try:
-              log = pathlib.Path('/tmp/run.log').read_text(encoding='utf-8', errors='ignore')[-2500:]
-          except Exception:
-              pass
-          out = dict(
-              event=os.environ.get('EVENT_NAME'),
-              mode=os.environ.get('MODE'),
-              engine_outcome=os.environ.get('ENGINE_OUTCOME'),
-              run_id=os.environ.get('RUN_ID'),
-              sha=(os.environ.get('SHA') or '')[:7],
-              finished_utc=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
-              log_tail=log.strip().splitlines()[-25:],
-          )
-          p = pathlib.Path('data/last_run.json')
-          p.parent.mkdir(parents=True, exist_ok=True)
-          p.write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-          print('wrote', p)
-          PY
+        run: python3 scripts/write_last_run.py
 
-      # مفيش commit على ريبو الموقع — أي push هنا بيعمل build على Vercel،
-      # والداتا بتروح ريبو الداتا. لو الملف اتغير بيتبعت هناك بس.
       # نشر الداتا على ريبو الداتا العام — commit الداتا مش بيعمل build على Vercel
       - name: نشر الداتا على ريبو الداتا
         if: always() && steps.gate.outputs.mode != 'skip'
         continue-on-error: true
         run: |
           if [ ! -d /tmp/datarepo ]; then
-            echo "مفيش ريبو داتا — تخطي النشر"
+            echo "مفيش ريبو داتا — تخطي النشر" | tee -a /tmp/run.log
             exit 0
           fi
           mkdir -p /tmp/datarepo/lessons
           for f in live.json last_run.json signal.json history.json review_v7.json spike_research.json spike_candidates.json lessons.json; do
-            [ -f "data/$f" ] && cp "data/$f" /tmp/datarepo/$f
+            if [ -f "data/$f" ]; then cp "data/$f" "/tmp/datarepo/$f"; fi
           done
-          if [ -f data/lessons.json ]; then
-            python3 - <<'Z7QM'
-import json, pathlib, shutil
-root = pathlib.Path('/tmp/datarepo')
-try:
-    lessons = json.loads(pathlib.Path('data/lessons.json').read_text(encoding='utf-8'))
-except Exception:
-    lessons = []
-for L in lessons:
-    src = pathlib.Path(L.get('img') or '')
-    if src.exists():
-        shutil.copy(src, root / 'lessons' / src.name)
-Z7QM
-          fi
+          if [ -d data/lessons ]; then cp data/lessons/*.png /tmp/datarepo/lessons/ 2>/dev/null || true; fi
           cd /tmp/datarepo
           git config user.name "bebo698"
           git config user.email "bebo698@users.noreply.github.com"
@@ -185,8 +142,7 @@ Z7QM
             exit 0
           fi
           git commit -q -m "data: $(date -u +%Y-%m-%dT%H:%MZ)"
-          git push -q origin main
-          echo "الداتا اتنشرت"
+          git push -q origin main && echo "الداتا اتنشرت"
 
       - name: فشل الـjob لو المحرك فشل
         if: steps.engine.outcome == 'failure'
