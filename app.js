@@ -230,15 +230,10 @@
       tdd.appendChild(el('span', 'pill ver', s.verified ? 'بيانات متحققة' : 'بيانات غير متحققة'));
       tr.appendChild(tdd);
       tb.appendChild(tr);
-      if (s.why || (s.position && s.position.shares)) {
+      if (s.why) {
         var sr = el('tr', 'whyrow');
         var cell = el('td'); cell.colSpan = 8;
         if (s.why) { var w = el('div', 'why'); rich(w, s.why); cell.appendChild(w); }
-        if (s.position && s.position.shares) {
-          var pos = el('div', 'why pos');
-          rich(pos, 'حجم المركز لكل 100 ألف جنيه بمخاطرة 1%: ' + i(s.position.shares) + ' سهم (' + i(s.position.value_egp) + ' جنيه)');
-          cell.appendChild(pos);
-        }
         sr.appendChild(cell); tb.appendChild(sr);
       }
     });
@@ -400,6 +395,78 @@
     rich($('update-rule'), cfg.update_rule || '');
   }
 
+
+  /* ---------- حاسبة الدخول: كل الحساب في المتصفح ---------- */
+  var AMOUNT_KEY = 'egx_amount';
+  var RISK_PCT = 1;                 // مخاطرة ١٪ من المبلغ المتاح
+
+  function calcRows(sig, amount) {
+    var risk = (amount > 0 ? amount : 0) * RISK_PCT / 100;
+    return ((sig && sig.signals) || []).map(function (s) {
+      var per = Number(s.entry) - Number(s.stop);
+      var row = { s: s, per: per, shares: 0, value: 0, loss: 0, profit: 0, rr: null };
+      if (!(per > 0)) return row;
+      row.shares = Math.floor(risk / per);
+      row.value = row.shares * Number(s.entry);
+      row.loss = row.shares * per;
+      row.profit = row.shares * (Number(s.target) - Number(s.entry));
+      row.rr = (Number(s.target) - Number(s.entry)) / per;
+      return row;
+    });
+  }
+
+  function renderCalc(sig) {
+    var box = $('calc-body'); if (!box) return;
+    box.innerHTML = '';
+    var inp = $('amount');
+    var amount = inp ? Number(inp.value) : 100000;
+    if (!isFinite(amount) || amount < 0) amount = 0;
+    var rows = calcRows(sig, amount);
+    if (!rows.length) {
+      box.appendChild(el('div', 'empty', 'مفيش إشارات في الجلسة دي — الحاسبة بتشتغل أول ما يكون فيه سهم مؤهل.'));
+      return;
+    }
+    var t = el('table', 'tbl calc-tbl');
+    t.innerHTML = '<thead><tr><th>السهم</th><th>عدد الأسهم</th><th>قيمة المركز</th>' +
+      '<th>الخسارة لو ضرب الوقف</th><th>الربح لو وصل الهدف</th><th>الربح : المخاطرة</th></tr></thead>';
+    var tb = el('tbody');
+    rows.forEach(function (r) {
+      var tr = el('tr');
+      tr.appendChild(el('td', 'num', r.s.ticker));
+      tr.appendChild(el('td', 'num', i(r.shares)));
+      tr.appendChild(el('td', 'num', i(Math.round(r.value)) + ' ج'));
+      tr.appendChild(el('td', 'num down', '−' + i(Math.round(r.loss)) + ' ج'));
+      tr.appendChild(el('td', 'num up', '+' + i(Math.round(r.profit)) + ' ج'));
+      tr.appendChild(el('td', 'num', r.rr == null ? '—' : '1 : ' + n(r.rr, 2)));
+      tb.appendChild(tr);
+      if (r.shares === 0) {
+        var sr = el('tr', 'whyrow');
+        var c = el('td'); c.colSpan = 6;
+        var w = el('div', 'why');
+        rich(w, 'المبلغ ده مش كفاية لسهم واحد بمخاطرة ١٪ على السهم ده — المخاطرة للسهم الواحد ' + n(r.per, 3) + ' جنيه.');
+        c.appendChild(w); sr.appendChild(c); tb.appendChild(sr);
+      }
+    });
+    t.appendChild(tb);
+    box.appendChild(t);
+    var rp = el('p', 'fine');
+    rich(rp, 'مخاطرة الصفقة الواحدة: ' + i(Math.round(amount * RISK_PCT / 100)) + ' جنيه (' + RISK_PCT + '٪ من ' + i(amount) + ' ج).');
+    box.appendChild(rp);
+  }
+
+  function bindCalc(sig) {
+    var inp = $('amount');
+    if (!inp) return;
+    var saved = null;
+    try { saved = window.localStorage.getItem(AMOUNT_KEY); } catch (e) {}
+    if (saved && isFinite(Number(saved)) && Number(saved) > 0) inp.value = String(Number(saved));
+    renderCalc(sig);
+    inp.addEventListener('input', function () {
+      try { window.localStorage.setItem(AMOUNT_KEY, String(inp.value || '')); } catch (e) {}
+      renderCalc(sig);
+    });
+  }
+
   function renderFoot(sig) {
     var cfg = (sig.engine && sig.engine.config) || {};
     rich($('disclaimer'), cfg.disclaimer || '');
@@ -428,6 +495,7 @@
       safe(renderWatch, sig);
       safe(function () { renderHistory(hist, sig); });
       safe(renderStats, sig);
+      safe(function () { bindCalc(sig); });
       safe(renderFoot, sig);
     });
 })();

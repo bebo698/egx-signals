@@ -108,3 +108,13 @@ footer p{margin:0 0 8px}
   #stats .tbl { min-width: 0; }
   .tbl tr.whyrow .why, .tbl tr.whyrow .pos { font-size: 12px; }
 }
+
+/* حاسبة الدخول */
+.calc-in { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:4px 0 14px; }
+.calc-in label { font-size:14px; font-weight:600; color:#1f2a37; }
+.calc-in input { width:170px; padding:9px 12px; font-size:16px; font-weight:700; text-align:center;
+  border:1px solid #cfd6e0; border-radius:10px; background:#fff; color:#111827; font-variant-numeric:tabular-nums; }
+.calc-in input:focus { outline:2px solid #1f6f43; outline-offset:1px; border-color:#1f6f43; }
+.calc-tbl td.num.down { color:#b42318; }
+.calc-tbl td.num.up { color:#1f6f43; }
+#calc-note { margin-top:10px; }
