@@ -272,7 +272,7 @@ def daily(now, today):
     cfg = load_json(P_CONFIG, {})
     payload.update(state='ok', stale_reason=None, data_date=today, signals=signals,
                    watch=card.get('watch'), stats=card.get('stats'), funnel=card.get('funnel'),
-                   classification=card.get('classification'),
+                   classification=card.get('classification'), profiles=card.get('profiles'),
                    analysis=dict(date=card.get('date'), session=card.get('session'),
                                  engine=card.get('engine'), notes=card.get('notes'),
                                  field_notes=card.get('field_notes')), counts=counts,

@@ -28,19 +28,187 @@
   "note": "«قرب» و«لم يطابق» مش موجودين في الكود — مش بنعرضهم. القرب من متوسط ٢٠ اللي في states.py مش معروض للمستخدم: النموذج قاسه −0.25R بـt=−6.71."
  },
  "stats": {
-  "signals": 2573,
-  "years": 9,
-  "per_year": 286,
   "win_pct": 45.9,
   "expectancy_R": 0.279,
   "t": 9.74,
+  "signals": 2573,
+  "per_year": 286,
   "periods": {
    "2018-21": 0.34,
    "2022-24": 0.2,
    "2025-26": 0.32
   },
-  "basis": "عائد خام بعد تكلفة 0.3٪ · R = 5٪ من سعر الدخول · دخول على إغلاق الإشارة"
+  "build": {
+   "signals": 488,
+   "win_pct": 47.5,
+   "expectancy_R": 0.327
+  },
+  "test": {
+   "signals": 2085,
+   "win_pct": 45.5,
+   "expectancy_R": 0.268
+  },
+  "avg_win": 9.13,
+  "avg_loss": -5.16,
+  "worst_trade": -5.3,
+  "last_signal": "2026-12-07",
+  "basis": "عائد خام بعد تكلفة 0.3٪ · R = 5٪ من سعر الدخول · دخول على إغلاق الإشارة",
+  "years": 9
  },
+ "profiles": [
+  {
+   "id": "base_2r",
+   "name_ar": "النموذج الأساسي",
+   "filter": "فوليوم ≥1.5× متوسط ٢٠ · سيولة ٢٠ج ≥5M · flow ≥1 · إغلاق في أعلى نصف المدى",
+   "target_R": 2.0,
+   "stop_pct": 5.0,
+   "stats": {
+    "win_pct": 45.9,
+    "expectancy_R": 0.279,
+    "t": 9.74,
+    "signals": 2573,
+    "per_year": 286,
+    "periods": {
+     "2018-21": 0.34,
+     "2022-24": 0.2,
+     "2025-26": 0.32
+    },
+    "build": {
+     "signals": 488,
+     "win_pct": 47.5,
+     "expectancy_R": 0.327
+    },
+    "test": {
+     "signals": 2085,
+     "win_pct": 45.5,
+     "expectancy_R": 0.268
+    },
+    "avg_win": 9.13,
+    "avg_loss": -5.16,
+    "worst_trade": -5.3,
+    "last_signal": "2026-12-07",
+    "basis": "عائد خام بعد تكلفة 0.3٪ · R = 5٪ من الدخول · دخول إغلاق الإشارة"
+   },
+   "signals": [
+    {
+     "ticker": "ICFC",
+     "name": "International Company For Fertilizers & Chemicals",
+     "close": 30.49,
+     "entry": 30.49,
+     "stop": 28.97,
+     "target": 33.54,
+     "why": "كسر 29.980 (+١٫٧٪) · فوليوم ٢٫٤٣× المتوسط · متوسط ٢٠ صاعد +١٫١٪ · سيولة ٢٧٫٢ مليون · ٢,٨١٧ جلسة"
+    },
+    {
+     "ticker": "AIFI",
+     "name": "Atlas For Investment and Food Industries",
+     "close": 2.87,
+     "entry": 2.87,
+     "stop": 2.727,
+     "target": 3.157,
+     "why": "كسر 2.840 (+١٫١٪) · فوليوم ٢٫٠٥× المتوسط · متوسط ٢٠ صاعد +٢٫٤٪ · سيولة ٢٤٫٤ مليون · ٣,٣٦١ جلسة"
+    }
+   ],
+   "count": 2,
+   "last_signal": "2026-12-07",
+   "caveat_ar": "أعلى محصلة، أقل دقة. ٤٥.٩٪ من الصفقات بتوصل الهدف بس كل واحدة بتاخد 2R."
+  },
+  {
+   "id": "base_1r",
+   "name_ar": "هدف أقرب",
+   "filter": "نفس فلتر الأساسي — الهدف 1R بدل 2R",
+   "target_R": 1.0,
+   "stop_pct": 5.0,
+   "stats": {
+    "win_pct": 58.8,
+    "expectancy_R": 0.116,
+    "t": 5.99,
+    "signals": 2573,
+    "per_year": 286,
+    "periods": {
+     "2018-21": 0.2,
+     "2022-24": 0.04,
+     "2025-26": 0.15
+    },
+    "build": {
+     "signals": 488,
+     "win_pct": 61.7,
+     "expectancy_R": 0.176
+    },
+    "test": {
+     "signals": 2085,
+     "win_pct": 58.1,
+     "expectancy_R": 0.101
+    },
+    "avg_win": 4.66,
+    "avg_loss": -5.25,
+    "worst_trade": -5.3,
+    "last_signal": "2026-12-07",
+    "basis": "عائد خام بعد تكلفة 0.3٪ · R = 5٪ من الدخول · دخول إغلاق الإشارة"
+   },
+   "signals": [
+    {
+     "ticker": "ICFC",
+     "name": "International Company For Fertilizers & Chemicals",
+     "close": 30.49,
+     "entry": 30.49,
+     "stop": 28.97,
+     "target": 32.01,
+     "why": "كسر 29.980 (+١٫٧٪) · فوليوم ٢٫٤٣× المتوسط · متوسط ٢٠ صاعد +١٫١٪ · سيولة ٢٧٫٢ مليون · ٢,٨١٧ جلسة"
+    },
+    {
+     "ticker": "AIFI",
+     "name": "Atlas For Investment and Food Industries",
+     "close": 2.87,
+     "entry": 2.87,
+     "stop": 2.727,
+     "target": 3.014,
+     "why": "كسر 2.840 (+١٫١٪) · فوليوم ٢٫٠٥× المتوسط · متوسط ٢٠ صاعد +٢٫٤٪ · سيولة ٢٤٫٤ مليون · ٣,٣٦١ جلسة"
+    }
+   ],
+   "count": 2,
+   "last_signal": "2026-12-07",
+   "caveat_ar": "نفس الإشارات، هدف أقرب. دقة أعلى ومكسب أقل للصفقة."
+  },
+  {
+   "id": "high_acc",
+   "name_ar": "دقة عالية",
+   "filter": "فوليوم ≥2.5× متوسط ٢٠ · ≤1٪ فوق قمة 52 · سيولة ٢٠ج ≥10M",
+   "target_R": 0.5,
+   "stop_pct": 5.0,
+   "stats": {
+    "win_pct": 77.5,
+    "expectancy_R": 0.103,
+    "t": 1.45,
+    "signals": 80,
+    "per_year": 9,
+    "periods": {
+     "2018-21": 0.07,
+     "2022-24": 0.1,
+     "2025-26": 0.11
+    },
+    "build": {
+     "signals": 14,
+     "win_pct": 85.7,
+     "expectancy_R": 0.226
+    },
+    "test": {
+     "signals": 66,
+     "win_pct": 75.8,
+     "expectancy_R": 0.076
+    },
+    "avg_win": 2.2,
+    "avg_loss": -5.3,
+    "worst_trade": -5.3,
+    "last_signal": "2026-10-11",
+    "basis": "عائد خام بعد تكلفة 0.3٪ · R = 5٪ من الدخول · دخول إغلاق الإشارة"
+   },
+   "signals": [],
+   "count": 0,
+   "last_signal": "2026-10-11",
+   "caveat_ar": "٧٧.٥٪ على ٨٠ صفقة في ٩ سنين — ثقة إحصائية ضعيفة (t=1.45). ٩ إشارات في السنة، وبيفضل فاضي أسابيع (آخر إشارة ١١ أكتوبر)."
+  }
+ ],
  "qualified": [
   {
    "ticker": "ICFC",
@@ -174,16 +342,14 @@
   "why": "نص جاهز للعرض مبني على نفس الحقول — مش حساب تاني"
  },
  "inputs": {
-  "prices": "prices7.json",
+  "prices": "prices6.json",
   "official_files": [
-   "official19.json",
-   "official25.json",
-   "official28.json",
-   "official8.json",
+   "official42.json",
+   "official56.json",
    "officialN.json"
   ],
-  "official_covered": 168,
-  "longer_series_used": 80,
+  "official_covered": 186,
+  "longer_series_used": 171,
   "universe_file": 129,
   "eac": true
  },

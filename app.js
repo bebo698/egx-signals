@@ -192,16 +192,72 @@
     rich(note, parts.join(' · '));
   }
 
-  function renderSignals(sig) {
-    var box = $('signals'); box.innerHTML = '';
-    var lg = sig.last_good;
-    var sigs = (sig.state !== 'ok' && lg && lg.signals) ? lg.signals : (sig.signals || []);
+  var ACTIVE_PROFILE = 'base_2r';
+
+  function profileList(sig) { return (sig && sig.profiles) || []; }
+
+  function activeProfile(sig) {
+    var l = profileList(sig);
+    for (var i = 0; i < l.length; i++) if (l[i].id === ACTIVE_PROFILE) return l[i];
+    return l[0] || null;
+  }
+
+  function renderProfiles(sig) {
+    var tabs = $('profile-tabs'), body = $('profile-body');
+    if (!tabs || !body) return;
+    tabs.innerHTML = ''; body.innerHTML = '';
+    var list = profileList(sig);
     $('sig-date').textContent = sig.data_date ? '— جلسة ' + arabicDate(sig.data_date) : '';
-    if (!sigs.length) {
+    if (!list.length) {
       var e = el('div', 'empty');
-      e.appendChild(el('b', null, 'مفيش سهم حقق الشرط في الجلسة دي.'));
-      e.appendChild(document.createTextNode(' ده طبيعي — النمط مش بيتكرر كل يوم، وغياب الإشارة نتيجة في حد ذاتها.'));
-      box.appendChild(e);
+      e.appendChild(el('b', null, 'ملف التحليل لسه مافيهوش إعدادات.'));
+      e.appendChild(document.createTextNode(' أول ما تنزل، السكشنات هتظهر هنا — الموقع مش بيبني إعداد من عنده.'));
+      body.appendChild(e);
+      return;
+    }
+    var act = activeProfile(sig);
+    list.forEach(function (p) {
+      var b = el('button', 'tab' + (act && p.id === act.id ? ' on' : ''), p.name_ar || p.id);
+      b.type = 'button';
+      b.addEventListener('click', function () {
+        ACTIVE_PROFILE = p.id;
+        renderProfiles(sig);
+        renderCalc(sig);
+      });
+      tabs.appendChild(b);
+    });
+    if (!act) return;
+
+    // التحذير فوق الأسهم — مش في هامش
+    if (act.caveat_ar) {
+      var cav = el('div', 'notice caveat');
+      rich(cav, act.caveat_ar);
+      body.appendChild(cav);
+    }
+
+    var st = act.stats || {};
+    var line = el('div', 'prof-stats');
+    function stat(k, v) {
+      var c = el('div', 'ps');
+      c.appendChild(el('b', null, v));
+      c.appendChild(el('span', null, k));
+      line.appendChild(c);
+    }
+    stat('نسبة الوصول للهدف', st.win_pct == null ? '—' : n(st.win_pct, 1) + '%');
+    stat('عدد الصفقات المقاسة', st.signals == null ? '—' : i(st.signals));
+    stat('التوقع المقيس', st.expectancy_R == null ? '—' : n(st.expectancy_R, 3) + 'R');
+    stat('إشارات في السنة', st.per_year == null ? '—' : i(st.per_year));
+    stat('قيمة t', st.t == null ? '—' : n(st.t, 2));
+    stat('الهدف', act.target_R == null ? '—' : n(act.target_R, 1) + 'R');
+    body.appendChild(line);
+
+    var sigs = act.signals || [];
+    if (!sigs.length) {
+      var emp = el('div', 'empty');
+      emp.appendChild(el('b', null, 'مفيش سهم في الإعداد ده في الجلسة دي.'));
+      if (st.last_signal) emp.appendChild(document.createTextNode(' آخر إشارة: ' + arabicDate(st.last_signal) + '.'));
+      emp.appendChild(document.createTextNode(' ده طبيعي — الإعداد ده بيفضل فاضي فترات.'));
+      body.appendChild(emp);
       return;
     }
     var t = el('table', 'tbl');
@@ -225,13 +281,13 @@
       if (s.why) {
         var sr = el('tr', 'whyrow');
         var cell = el('td'); cell.colSpan = 8;
-        if (s.why) { var w = el('div', 'why'); rich(w, s.why); cell.appendChild(w); }
-        sr.appendChild(cell); tb.appendChild(sr);
+        var w = el('div', 'why'); rich(w, s.why);
+        cell.appendChild(w); sr.appendChild(cell); tb.appendChild(sr);
       }
     });
     t.appendChild(tb);
-    box.appendChild(t);
-    rich($('sig-note'), 'كل الأرقام فوق منقولة زي ما هي من ملف التحليل (card_rows.json) — الموقع مش بيحسب دخول ولا وقف ولا هدف. الدخول على إغلاق جلسة الاختراق · المخاطرة 5٪ من سعر الدخول · الهدف ضِعفها · أقصى مدة 15 جلسة. «أولية» معناها إن الجلسة لسه مفتوحة؛ «بيانات متحققة» معناها إن سلسلة السهم اتراجعت من الملفات الرسمية.');
+    body.appendChild(t);
+    rich($('sig-note'), 'كل الأرقام فوق منقولة زي ما هي من ملف التحليل (card_rows.json) — الموقع مش بيحسب دخول ولا وقف ولا هدف. الأرقام جنب كل نسبة هي عدد الصفقات اللي اتقاست عليها.');
   }
 
   function renderLiveCard(live, sig) {
@@ -459,7 +515,9 @@
 
   function calcRows(sig, amount) {
     var risk = (amount > 0 ? amount : 0) * RISK_PCT / 100;
-    return ((sig && sig.signals) || []).map(function (s) {
+    var act = activeProfile(sig);
+    var src = (act && act.signals) || (sig && sig.signals) || [];
+    return src.map(function (s) {
       var per = Number(s.entry) - Number(s.stop);
       var row = { s: s, per: per, shares: 0, value: 0, loss: 0, profit: 0, rr: null };
       if (!(per > 0)) return row;
@@ -548,7 +606,7 @@
       safe(renderClass, sig);
       safe(function () { renderRule(sig.engine && sig.engine.config); });
       safe(function () { startLivePolling(sig); });
-      safe(renderSignals, sig);
+      safe(renderProfiles, sig);
       safe(renderWatch, sig);
       safe(function () { renderHistory(hist, sig); });
       safe(renderStats, sig);

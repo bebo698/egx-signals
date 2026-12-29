@@ -100,6 +100,22 @@ chk(cw.get('rule') == sw.get('rule') and cw.get('rule_note') == sw.get('rule_not
 chk(cw.get('excluded') == sw.get('excluded'), 'المستثنى من المراقبة منقول زي ما هو')
 
 
+
+print('٣-د) الإعدادات (profiles): كل سكشن وعدده وأرقامه من الملف')
+profs = card.get('profiles') or []
+chk(bool(profs), 'الملف فيه profiles (%d)' % len(profs))
+sp = {p.get('id'): p for p in (sig.get('profiles') or [])}
+chk(sorted(sp) == sorted([p.get('id') for p in profs]), 'نفس الإعدادات: الملف %s · الموقع %s' % (sorted([p.get('id') for p in profs]), sorted(sp)))
+for p in profs:
+    pid = p.get('id')
+    q = sp.get(pid) or {}
+    chk((p.get('count') if p.get('count') is not None else len(p.get('signals') or [])) == len(p.get('signals') or []),
+        '%s: count = طول signals (%d)' % (pid, len(p.get('signals') or [])))
+    chk(q == p, '%s: منقول حرفيًا للموقع' % pid)
+    if not (p.get('signals') or []):
+        chk(bool(p.get('caveat_ar')) and bool((p.get('stats') or {}).get('last_signal')),
+            '%s: فاضي — عنده caveat_ar و last_signal' % pid)
+
 print('٤) ملفات الموقع سليمة')
 for f in ('data/signal.json', 'data/history.json', 'data/live.json'):
     p = os.path.join(ROOT, f)

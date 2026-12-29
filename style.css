@@ -272,3 +272,25 @@ footer p { font-size: 12.5px; line-height: 1.9; color: var(--muted2); margin: 0 
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+/* تابات الإعدادات */
+.tabs { display:flex; gap:8px; flex-wrap:wrap; margin:0 0 16px; }
+.tab {
+  font-family:inherit; font-size:13.5px; font-weight:600; cursor:pointer;
+  padding:9px 18px; border-radius:10px;
+  background:rgba(255,255,255,.03); color:var(--muted);
+  border:1px solid var(--line2);
+}
+.tab:hover { color:var(--ink); border-color:rgba(46,232,138,.35); }
+.tab.on {
+  color:#04150c; background:linear-gradient(180deg,#4dffa6,#23d97e);
+  border-color:transparent; box-shadow:0 0 20px rgba(0,255,136,.4);
+}
+.prof-stats { display:grid; grid-template-columns:repeat(6,1fr); gap:9px; margin:0 0 14px; }
+.prof-stats .ps {
+  background:var(--row); border:1px solid var(--line2); border-radius:11px; padding:9px 10px; text-align:center;
+}
+.prof-stats .ps b { display:block; font-size:16px; color:var(--green); font-variant-numeric:tabular-nums; text-shadow:0 0 12px rgba(46,232,138,.35); }
+.prof-stats .ps span { display:block; font-size:11px; color:var(--muted2); margin-top:2px; }
+.notice.caveat { margin:0 0 14px; }
+@media (max-width:760px){ .prof-stats { grid-template-columns:repeat(3,1fr); } }
