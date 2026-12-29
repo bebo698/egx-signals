@@ -17,6 +17,12 @@ try:
 except Exception:
     pass
 
+publish_lines = []
+try:
+    publish_lines = pathlib.Path('/tmp/publish_status.txt').read_text(encoding='utf-8').splitlines()
+except Exception:
+    pass
+
 out = dict(
     event=os.environ.get('EVENT_NAME'),
     mode=os.environ.get('MODE'),
@@ -24,7 +30,7 @@ out = dict(
     run_id=os.environ.get('RUN_ID'),
     sha=(os.environ.get('SHA') or '')[:7],
     finished_utc=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
-    log_tail=log.strip().splitlines()[-25:],
+    log_tail=(log.strip().splitlines()[-25:] + publish_lines)[-30:],
 )
 
 p = ROOT / 'data' / 'last_run.json'

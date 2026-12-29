@@ -110,6 +110,20 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python3 scripts/session_summary.py 2>&1 | tee -a /tmp/run.log
 
+      # نشر الداتا على ريبو الداتا العام — commit الداتا مش بيعمل build على Vercel
+      - name: نشر الداتا على ريبو الداتا
+        id: publish
+        if: always() && steps.gate.outputs.mode != 'skip'
+        continue-on-error: true
+        env:
+          DATA_REPO_TOKEN: ${{ secrets.DATA_REPO_TOKEN }}
+          MODE: ${{ steps.gate.outputs.mode }}
+        run: |
+          bash scripts/publish_data.sh > /tmp/publish.log 2>&1
+          code=$?
+          cat /tmp/publish.log
+          exit $code
+
       - name: تسجيل حالة التشغيل (بتتكتب حتى لو المحرك فشل)
         if: always() && steps.gate.outputs.mode != 'skip'
         env:
@@ -119,19 +133,6 @@ jobs:
           RUN_ID: ${{ github.run_id }}
           SHA: ${{ github.sha }}
         run: python3 scripts/write_last_run.py
-
-      # نشر الداتا على ريبو الداتا العام — commit الداتا مش بيعمل build على Vercel
-      - name: نشر الداتا على ريبو الداتا
-        id: publish
-        if: always() && steps.gate.outputs.mode != 'skip'
-        continue-on-error: true
-        env:
-          DATA_REPO_TOKEN: ${{ secrets.DATA_REPO_TOKEN }}
-        run: |
-          bash scripts/publish_data.sh > /tmp/publish.log 2>&1
-          code=$?
-          cat /tmp/publish.log
-          exit $code
 
       - name: إبلاغ لو نشر الداتا فشل
         if: always() && steps.publish.outcome == 'failure'
