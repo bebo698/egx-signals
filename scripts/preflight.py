@@ -210,6 +210,18 @@ if _fac:
     print('    عوامل: %s' % {v: sum(1 for r in rows if r.get('verdict') == v) for v in ('consistent', 'weak', 'noise', 'below_average')})
 chk(bool(_sp.get('sources')), 'المصادر موجودة (%d)' % len(_sp.get('sources') or []))
 
+# ٤-ج) مرشحي الانفجار: عدّادات الملف = صفوفه، وكل صف ليه نسبته
+_sc = _j.load(open(os.path.join(ROOT, 'data', 'spike_candidates.json'), encoding='utf-8'))
+_rows = _sc.get('rows') or []
+_c = _sc.get('counts') or {}
+chk(len(_rows) == (_c.get('score4', 0) + _c.get('score3', 0)), 'مرشحي الانفجار: صفوف %d = درجة٤+درجة٣ (%d)' % (len(_rows), _c.get('score4', 0) + _c.get('score3', 0)))
+chk(all(r.get('rate_all_pct') is not None and r.get('rate_2022_2026_pct') is not None for r in _rows),
+    'كل صف فيه نسبته (rate_all_pct و rate_2022_2026_pct)')
+_sref = {r.get('score'): r for r in (_sc.get('score_reference') or [])}
+chk(all(r.get('score') in _sref for r in _rows), 'كل درجة في الليستة ليها صف في score_reference')
+chk(bool(_sc.get('caveat_ar')), 'التحذير موجود في الملف')
+print('    مرشحي الانفجار: %d صف · عدادات %s · متعلّمين «اجتهاد» %d' % (len(_rows), _c, sum(1 for r in _rows if r.get('ambiguous'))))
+
 print()
 if fails:
     print('فشل %d فحص:' % len(fails))

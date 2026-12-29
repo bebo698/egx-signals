@@ -1024,7 +1024,7 @@
 
   /* ---------- سكشنات قابلة للطي ---------- */
   var COLLAPSE_KEY = 'egx_secs_v1';
-  var COLLAPSE_IDS = ['prof-card', 'eval-card', 'review-card', 'watch-card', 'calc-card', 'stats-card', 'spike-card', 'hist-card'];
+  var COLLAPSE_IDS = ['prof-card', 'eval-card', 'review-card', 'watch-card', 'calc-card', 'stats-card', 'spike-card', 'spikec-card', 'hist-card'];
   function collapseState() {
     var s = null;
     try { s = JSON.parse(window.localStorage.getItem(COLLAPSE_KEY) || 'null'); } catch (e) {}
@@ -1326,6 +1326,128 @@
     }
   }
 
+  /* ---------- مرشحي الانفجار (spike_candidates) ---------- */
+  function renderSpikeCand(sc) {
+    var box = $('spikec'); if (!box) return;
+    box.innerHTML = '';
+    if (!sc || !(sc.rows || []).length) {
+      var e0 = el('div', 'empty');
+      e0.appendChild(el('b', null, 'مفيش مرشحين انفجار في الملف.'));
+      e0.appendChild(document.createTextNode(' القسم بيظهر أول ما spike_candidates.json ينزل.'));
+      box.appendChild(e0);
+      return;
+    }
+    var lab = $('spikec-label');
+    if (lab) lab.textContent = sc.label_ar || '';
+
+    // التحذير تحت العنوان مباشرة — مش في الهامش
+    if (sc.caveat_ar) {
+      var cav = el('div', 'notice caveat');
+      rich(cav, sc.caveat_ar);
+      box.appendChild(cav);
+    }
+
+    // عدّاد الدرجات فوق الليستة
+    var c = sc.counts || {};
+    var line = el('div', 'prof-stats spk-counts');
+    function cnt(k, v, cls) {
+      var d = el('div', 'ps' + (cls ? ' ' + cls : ''));
+      d.appendChild(el('b', null, i(v)));
+      d.appendChild(el('span', null, k));
+      line.appendChild(d);
+    }
+    cnt('درجة ٦', c.score6, 'dim');
+    cnt('درجة ٥', c.score5, 'dim');
+    cnt('درجة ٤', c.score4);
+    cnt('درجة ٣', c.score3);
+    cnt('أقل من ٣', c.score_below3, 'dim');
+    box.appendChild(line);
+
+    var head = el('p', 'spk-strong');
+    var bits = [];
+    if (sc.universe_scored != null) bits.push('اتقيّم ' + i(sc.universe_scored) + ' سهم');
+    if (sc.threshold_ar) bits.push(sc.threshold_ar);
+    if (sc.as_of_bar) bits.push('شمعة ' + sc.as_of_bar);
+    if (sc.for_session) bits.push('لجلسة ' + sc.for_session);
+    rich(head, bits.join(' · '));
+    box.appendChild(head);
+
+    // جدول الليستة: أعمدة الملف + عمودين الاحتمال والرفع من score_columns_ar
+    var cols = (sc.columns_ar || []).slice();
+    var ref = {};
+    (sc.score_reference || []).forEach(function (r) { ref[r.score] = r; });
+    var sCols = sc.score_columns_ar || [];
+    if (sCols.length >= 3) { cols.push(sCols[1]); cols.push(sCols[2]); }
+
+    var t = el('table', 'tbl spk-tbl cand-tbl');
+    t.innerHTML = '<thead><tr>' + cols.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr></thead>';
+    var tb = el('tbody');
+    (sc.rows || []).forEach(function (r) {
+      var tr = el('tr', r.ambiguous ? 'ambig' : '');
+      tr.appendChild(el('td', 'num', i(r.rank)));
+      var tc = el('td', 'num');
+      tc.appendChild(el('b', null, r.ticker || ''));
+      tr.appendChild(tc);
+      var nd = el('td', 'name');
+      nd.appendChild(document.createTextNode(r.name || ''));
+      if (r.ambiguous) {
+        var ap = el('span', 'pill amb', 'اجتهاد');
+        if (sc.ambiguous_note_ar) ap.title = sc.ambiguous_note_ar;
+        nd.appendChild(document.createTextNode(' '));
+        nd.appendChild(ap);
+      }
+      tr.appendChild(nd);
+      tr.appendChild(el('td', 'num', i(r.score)));
+      var fc = el('td', 'flags');
+      var fl = el('div', 'flags-txt');
+      fl.appendChild(el('b', null, i(r.flags_count) + ' × '));
+      fl.appendChild(document.createTextNode((r.flags_ar || []).join(' · ')));
+      fc.appendChild(fl);
+      tr.appendChild(fc);
+      tr.appendChild(el('td', r.move_pct > 0 ? 'num up' : (r.move_pct < 0 ? 'num down' : 'num'), pct(r.move_pct)));
+      tr.appendChild(el('td', 'num', r.value_multiple == null ? '—' : n(r.value_multiple, 1) + '×'));
+      tr.appendChild(el('td', 'num', r.vs_60d_high_pct == null ? '—' : n(r.vs_60d_high_pct, 1) + '٪'));
+      tr.appendChild(el('td', 'num', r.vs_ma20_pct == null ? '—' : n(r.vs_ma20_pct, 1) + '٪'));
+      tr.appendChild(el('td', 'num rate', r.rate_2022_2026_pct == null ? '—' : n(r.rate_2022_2026_pct, 2) + '٪'));
+      tr.appendChild(el('td', 'num', r.rate_all_pct == null ? '—' : n(r.rate_all_pct, 2) + '٪'));
+      var rf = ref[r.score] || {};
+      tr.appendChild(el('td', 'num', rf.lift_2022_2026 == null ? '—' : n(rf.lift_2022_2026, 2) + '×'));
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb);
+    box.appendChild(t);
+
+    if (sc.ambiguous_note_ar) {
+      var an = el('p', 'fine ambnote');
+      rich(an, sc.ambiguous_note_ar);
+      box.appendChild(an);
+    }
+
+    if ((sc.score_reference || []).length) {
+      var sh = el('h4', 'spk-group', 'الاحتمال حسب الدرجة');
+      box.appendChild(sh);
+      var st = el('table', 'tbl spk-tbl');
+      st.innerHTML = '<thead><tr>' + sCols.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr></thead>';
+      var sb = el('tbody');
+      sc.score_reference.forEach(function (r) {
+        var tr = el('tr');
+        tr.appendChild(el('td', 'num', i(r.score)));
+        tr.appendChild(el('td', 'num', r.rate_all_pct == null ? '—' : n(r.rate_all_pct, 2) + '٪'));
+        tr.appendChild(el('td', 'num', r.lift_all == null ? '—' : n(r.lift_all, 2) + '×'));
+        tr.appendChild(el('td', 'num', r.rate_2022_2026_pct == null ? '—' : n(r.rate_2022_2026_pct, 2) + '٪'));
+        tr.appendChild(el('td', 'num', r.lift_2022_2026 == null ? '—' : n(r.lift_2022_2026, 2) + '×'));
+        sb.appendChild(tr);
+      });
+      st.appendChild(sb);
+      box.appendChild(st);
+    }
+    var br = el('p', 'fine');
+    var bb = [];
+    if (sc.base_rate_all_pct != null) bb.push('المعدل الطبيعي لكل السنين ' + n(sc.base_rate_all_pct, 2) + '٪');
+    if (sc.base_rate_2022_2026_pct != null) bb.push('وفي ٢٠٢٢–٢٠٢٦ ' + n(sc.base_rate_2022_2026_pct, 2) + '٪');
+    if (bb.length) { rich(br, bb.join(' · ') + ' — الرقم جنب كل سهم هو احتمال انفجار الجلسة اللي بعده، مش احتمال مكسب.'); box.appendChild(br); }
+  }
+
   function renderStats(sig) {
     var cfg = (sig.engine && sig.engine.config) || {};
     var m = cfg.measured || {};
@@ -1504,10 +1626,10 @@
   }
 
   /* ---------- التشغيل ---------- */
-  Promise.all([getJSON('data/signal.json'), getJSON('data/history.json'), getJSON('data/live.json'), getJSON('data/review_v7.json'), getJSON('data/spike_research.json')])
+  Promise.all([getJSON('data/signal.json'), getJSON('data/history.json'), getJSON('data/live.json'), getJSON('data/review_v7.json'), getJSON('data/spike_research.json'), getJSON('data/spike_candidates.json')])
     .then(function (r) {
       var sig = r[0] || { state: 'no_data', signals: [], watch: [], engine: {} };
-      var hist = r[1], live = r[2], v7 = r[3], spike = r[4];
+      var hist = r[1], live = r[2], v7 = r[3], spike = r[4], spikec = r[5];
       V7 = v7;
       window.__live = live;
       function safe(fn, arg) { try { fn(arg); } catch (e) { if (window.console) console.error(e); } }
@@ -1524,6 +1646,7 @@
       safe(function () { renderHistory(hist, sig); });
       safe(renderStats, sig);
       safe(function () { renderSpike(spike); });
+      safe(function () { renderSpikeCand(spikec); });
       safe(function () { bindCalc(sig); });
       safe(renderFoot, sig);
       safe(initCollapse);
