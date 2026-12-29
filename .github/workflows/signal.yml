@@ -67,6 +67,18 @@ jobs:
           echo "run: mode=${{ steps.gate.outputs.mode }} $EXTRA"
           python3 scripts/run_signal.py --mode ${{ steps.gate.outputs.mode }} $EXTRA 2>&1 | tee /tmp/run.log
 
+      # لما مولّد card_rows.json يتحط في الريبو: بيولّد النسخة بتاعته هنا، ومقارنة حقل بحقل
+      # قبل النشر. أي اختلاف = الوركفلو يفشل بصوت عالي بدل ما ينشر رقمين لنفس السهم.
+      - name: مطابقة card_rows.json المولّد مع المرجع
+        if: steps.gate.outputs.mode != 'skip'
+        run: |
+          if [ -f scripts/gen_card_rows.py ]; then
+            python3 scripts/gen_card_rows.py --out card_rows_generated.json
+            python3 scripts/verify_card_rows.py card_rows.json card_rows_generated.json
+          else
+            echo "مفيش مولّد في الريبو (scripts/gen_card_rows.py) — المطابقة مش متاحة، المرجع المنشور هو card_rows.json"
+          fi
+
       - name: تسجيل حالة التشغيل (بتتكتب حتى لو المحرك فشل)
         if: always() && steps.gate.outputs.mode != 'skip'
         env:

@@ -18,7 +18,7 @@ REQUIRED = [
     'VERSION', 'states.py', 'filters.py', 'patterns.py', 'names.py', 'dict.py',
     'prices6.json', 'qualify_v9.json', 'exclude.json', 'bibo/__init__.py', 'bibo/fetch.py',
     'bibo/exits.py', 'bibo/horizons.py', 'scripts/run_signal.py', 'scripts/session_gate.py',
-    'scripts/engine_lib.py', 'scripts/fetch_sources.py', 'card_rows.json', 'index.html', 'app.js', 'style.css', 'vercel.json', 'site_config.json', '.github/workflows/signal.yml',
+    'scripts/engine_lib.py', 'scripts/fetch_sources.py', 'card_rows.json', 'scripts/verify_card_rows.py', 'index.html', 'app.js', 'style.css', 'vercel.json', 'site_config.json', '.github/workflows/signal.yml',
 ]
 fails = []
 
