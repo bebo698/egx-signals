@@ -391,6 +391,35 @@ def intraday(now, today):
                 # وقت اللمسة = وقت الاقتباس نفسه، مش وقت ما الجوب شافه
                 crossings[t] = dict(date=sess_key, time=(stamp_time or stamp_text(now).split(' ')[1]),
                                     px=px, level=lvl, name=w.get('name') or t)
+    # كل أسهم الكون اللي في ملف التحليل — القايمة من الملف نفسه مش مكتوبة هنا
+    card_now = load_json(os.path.join(ROOT, 'card_rows.json'), None) or {}
+    uni = []
+    for bucket in ((card_now.get('classification') or {}).get('lists') or {}).values():
+        for x in bucket or []:
+            t = x.get('ticker')
+            if t:
+                uni.append((t, x.get('name')))
+    for x in (card_now.get('qualified') or []):
+        if x.get('ticker'):
+            uni.append((x['ticker'], x.get('name')))
+    for t, nm in uni:
+        if t in seen:
+            continue
+        d = table.get(t) or {}
+        px = d.get('last')
+        if not px:
+            continue
+        seen.add(t)
+        items.append(dict(ticker=t, name=nm or d.get('name') or t, px=px, kind='universe', level=None))
+    # سهم واحد لكل كود — الأولوية للترتيب: إشارة · جلسة · مراقبة · كون
+    _dedup, _seen_t = [], set()
+    for i in items:
+        t = i.get('ticker')
+        if t in _seen_t:
+            continue
+        _seen_t.add(t)
+        _dedup.append(i)
+    items = _dedup
     for i in items:
         i.setdefault('kind', 'candidate')
     # عقد حقول السعر: وقت الاقتباس اللي المصدر قاله — مش وقت ما الجوب قرأ السعر
