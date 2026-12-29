@@ -643,3 +643,15 @@ main.wrap > section.card > h2 { position: static; flex: 0 0 auto; }
   main.wrap > .coverage, main.wrap > footer { display: none; }
   .topnav { margin-top: 4px; }
 }
+
+/* ---------- محتوى السكشن ما يعديش عرض البانل ---------- */
+main.wrap > section > * { max-width: 100%; min-width: 0; }
+main.wrap > section .hero,
+main.wrap > section .buckets,
+main.wrap > section .exec {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+}
+main.wrap > section .tbl, main.wrap > section table { max-width: 100%; }
+main.wrap > section .card { max-width: 100%; }
