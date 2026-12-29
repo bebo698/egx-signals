@@ -1750,6 +1750,19 @@
     return card;
   }
 
+  /* الدرس بيتقسم صفحتين: (شارت + أوامر) و(النص) — عشان يدخل في الشاشة من غير سكرول */
+  function lessonParts(L) {
+    var full = lessonCard(L);
+    var top = el('article', 'lesson');
+    var body = el('article', 'lesson lesson-text');
+    [].slice.call(full.children).forEach(function (c) {
+      if (c.className.indexOf('lesson-body') >= 0) body.appendChild(c);
+      else top.appendChild(c);
+    });
+    if (!top.children.length) return [body];
+    return [top, body];
+  }
+
   function initLessons() {
     var sec = $('lessons-card'), host = $('lessons');
     if (!sec || !host) return Promise.resolve();
@@ -1760,7 +1773,9 @@
       host.textContent = '';
       var newest = list.slice().reverse();
       var grid = el('div', 'lessons-grid');
-      newest.forEach(function (L) { grid.appendChild(lessonCard(L)); });
+      newest.forEach(function (L) {
+        lessonParts(L).forEach(function (part) { grid.appendChild(part); });
+      });
       host.appendChild(grid);
       if ($('lessons-count')) $('lessons-count').textContent = '· ' + list.length + ' درس';
       if ($('lessons-note')) rich($('lessons-note'), 'كل درس: شارت الحالة، أرقام القياس، والنص التحليلي. الأوامر — لما تكون موجودة — محسوبة بقاعدة النموذج، مش أوامر اتنفذت.');
@@ -1875,15 +1890,17 @@
 
   /* ---------- صفحات جوه التبويب: مفيش سكرول ---------- */
   var PAGERS = [
-    { host: 'live-body', per: 8 },
-    { host: 'profile-body', per: 2, mode: 'children' },
+    { host: 'live-body', per: 6 },
+    { host: 'profile-body', per: 1, mode: 'children' },
     { host: 'spikec', per: 6 },
     { host: 'watch', per: 3 },
     { host: 'history', per: 5 },
     { host: 'spike', per: 1 },
     { host: 'review', per: 5 },
     { host: 'lessons', per: 1 },
-    { host: 'eval', per: 4 }
+    { host: 'eval', per: 4 },
+    { host: 'buckets', per: 2 },
+    { host: 'rule-conditions', per: 3 }
   ];
 
   function pagerItems(host, mode) {

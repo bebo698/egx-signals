@@ -677,3 +677,8 @@ main.wrap > section { overflow: hidden; }
   main.wrap .hero .big { font-size: 30px; }
   main.wrap > section.card > h2 { font-size: 14px; padding: 5px 12px; }
 }
+
+/* الدروس: الشارت بياخد جزء من الشاشة والباقي نص */
+.lesson-chart img { max-height: 40vh; width: 100%; object-fit: contain; }
+.lesson-text .lesson-body p { font-size: 12px; line-height: 1.8; }
+main.wrap > section > .blk-head { margin: -4px 0 8px; }
