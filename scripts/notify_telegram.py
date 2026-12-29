@@ -93,11 +93,13 @@ def main():
         if saved.get('chat_id'):
             chat_id = str(saved['chat_id'])
             print('تليجرام: chat id محفوظ من قبل = %s' % chat_id)
-        chat_id, _ = resolve_chat_id(token)
-        if not chat_id:
-            print('تليجرام: chat id مش موجود — تخطي الإرسال (الموقع مش متأثر)')
-            return 0
-        resolved = True
+        else:
+            # getUpdates بيتنادى مرة واحدة بس (أول تشغيل) — بعد كده بنستخدم المحفوظ
+            chat_id, _ = resolve_chat_id(token)
+            if not chat_id:
+                print('تليجرام: chat id مش موجود — تخطي الإرسال (الموقع مش متأثر)')
+                return 0
+            resolved = True
         try:
             with open(os.path.join(ROOT, 'data', 'telegram_chat.json'), 'w', encoding='utf-8') as f:
                 json.dump({'chat_id': chat_id, 'bot': (me.get('result') or {}).get('username'),
