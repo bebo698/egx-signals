@@ -1,0 +1,11 @@
+{
+ "event": "push",
+ "mode": "daily",
+ "engine_outcome": "success",
+ "run_id": "52552202285",
+ "sha": "bea9ca0",
+ "finished_utc": "2026-12-29T15:26:28Z",
+ "log_tail": [
+  "SKIP: نتيجة النهاردة متسجلة بالفعل (2026-12-29)"
+ ]
+}
