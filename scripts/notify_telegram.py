@@ -31,6 +31,13 @@ def load(path):
 
 
 def head_live():
+    prev = (os.environ.get('PREV_LIVE') or '').strip()
+    if prev and os.path.exists(prev):
+        try:
+            with open(prev, encoding='utf-8') as f:
+                return json.load(f)
+        except Exception:
+            pass
     try:
         out = subprocess.run(['git', 'show', 'HEAD:data/live.json'], cwd=ROOT,
                              capture_output=True, text=True, timeout=30)

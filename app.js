@@ -54,10 +54,28 @@
     var g = function (k) { return (parts.find(function (p) { return p.type === k; }) || {}).value; };
     return { date: g('year') + '-' + g('month') + '-' + g('day'), hh: +g('hour'), mm: +g('minute'), wd: g('weekday') };
   }
+  /* كل الداتا بتيجي من ريبو الداتا العام — مش من ريبو الموقع.
+     عشان كده commit الداتا مش بيعمل build على Vercel. */
+  var DATA_BASE = 'https://raw.githubusercontent.com/bebo698/egx-signals-data/main/';
+  function assetUrl(path) {
+    if (!path) return path;
+    if (DATA_BASE && path.indexOf('data/') === 0) return DATA_BASE + path.slice(5);
+    return path;
+  }
   function getJSON(path) {
-    return fetch(path + '?t=' + Date.now(), { cache: 'no-store' })
+    var url = assetUrl(path);
+    var bust = function (u) { return u + (u.indexOf('?') >= 0 ? '&' : '?') + 't=' + Date.now(); };
+    return fetch(bust(url), { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .catch(function () { return null; });
+      .catch(function () { return null; })
+      .then(function (d) {
+        if (d != null) return d;
+        if (url === path) return null;
+        /* لو ريبو الداتا لسه مفيش، ارجع لنسخة الموقع */
+        return fetch(bust(path), { cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .catch(function () { return null; });
+      });
   }
 
   /* ---------- حالة البيانات ---------- */
@@ -1647,7 +1665,7 @@
     if (L.img) {
       var box = el('div', 'lesson-chart');
       var img = el('img');
-      img.src = L.img;
+      img.src = assetUrl(L.img);
       img.alt = (L.title || L.name || 'شارت') + ' — ' + (L.tk || '');
       img.loading = 'lazy';
       box.appendChild(img);

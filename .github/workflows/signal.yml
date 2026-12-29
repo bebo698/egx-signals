@@ -79,6 +79,51 @@ jobs:
             echo "مفيش مولّد في الريبو (scripts/gen_card_rows.py) — المطابقة مش متاحة، المرجع المنشور هو card_rows.json"
           fi
 
+      # نشر الداتا على ريبو الداتا العام (GitHub Pages/raw) — commit الداتا مش بيعمل build على Vercel
+      - name: نشر الداتا على ريبو الداتا
+        if: always() && steps.gate.outputs.mode != 'skip'
+        continue-on-error: true
+        env:
+          DATA_REPO_TOKEN: ${{ secrets.DATA_REPO_TOKEN }}
+        run: |
+          if [ -z "$DATA_REPO_TOKEN" ]; then
+            echo "مفيش DATA_REPO_TOKEN — الداتا مش هتتنشر"
+            exit 0
+          fi
+          rm -rf /tmp/datarepo /tmp/prevdata
+          git clone -q "https://x-access-token:${DATA_REPO_TOKEN}@github.com/bebo698/egx-signals-data.git" /tmp/datarepo
+          mkdir -p /tmp/prevdata
+          cp /tmp/datarepo/live.json /tmp/prevdata/live.json 2>/dev/null || true
+          mkdir -p /tmp/datarepo/lessons
+          for f in live.json last_run.json signal.json history.json review_v7.json spike_research.json spike_candidates.json lessons.json; do
+            [ -f "data/$f" ] && cp "data/$f" /tmp/datarepo/$f
+          done
+          if [ -f data/lessons.json ]; then
+            python3 - <<'Z7QM'
+import json, pathlib, shutil
+root = pathlib.Path('/tmp/datarepo')
+try:
+    lessons = json.loads(pathlib.Path('data/lessons.json').read_text(encoding='utf-8'))
+except Exception:
+    lessons = []
+for L in lessons:
+    src = pathlib.Path(L.get('img') or '')
+    if src.exists():
+        shutil.copy(src, root / 'lessons' / src.name)
+Z7QM
+          fi
+          cd /tmp/datarepo
+          git config user.name "bebo698"
+          git config user.email "bebo698@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "الداتا زي ما هي — مفيش نشر"
+            exit 0
+          fi
+          git commit -q -m "data: $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q origin main
+          echo "الداتا اتنشرت"
+
       # تنبيه تليجرام عند لمس سعر التأكيد — بيشتغل بس لما الـsecrets موجودين،
       # وبيبعت في نفس الرن اللي لمس فيه السعر، مش على شيدول تاني.
       - name: تنبيه تليجرام عند لمس التأكيد
@@ -87,6 +132,7 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PREV_LIVE: /tmp/prevdata/live.json
         run: python3 scripts/notify_telegram.py 2>&1 | tee -a /tmp/run.log
 
       # ملخص ما بعد الإغلاق — رسالة واحدة بعد ١٤:٣٠ القاهرة، من نفس الرن، من نفس الملف
@@ -129,19 +175,8 @@ jobs:
           print('wrote', p)
           PY
 
-      - name: تسجيل النتيجة في الريبو
-        if: always() && steps.gate.outputs.mode != 'skip'
-        run: |
-          git config user.name "bebo698"
-          git config user.email "bebo698@users.noreply.github.com"
-          git add -A
-          if git diff --cached --quiet; then
-            echo "مفيش تغيير — مش هعمل commit"
-            exit 0
-          fi
-          git commit -m "signal: $(date -u +%Y-%m-%dT%H:%MZ) [${{ steps.gate.outputs.mode }}]"
-          git push
-
+      # مفيش commit على ريبو الموقع — أي push هنا بيعمل build على Vercel،
+      # والداتا بتروح ريبو الداتا. لو الملف اتغير بيتبعت هناك بس.
       - name: فشل الـjob لو المحرك فشل
         if: steps.engine.outcome == 'failure'
         run: |

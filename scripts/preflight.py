@@ -228,6 +228,40 @@ print('    الرفع: ' + ', '.join('%s: %.2f× / %.2f×' % (r['ticker'], (_sre
 
 print('    مرشحي الانفجار: %d صف · عدادات %s · متعلّمين «اجتهاد» %d' % (len(_rows), _c, sum(1 for r in _rows if r.get('ambiguous'))))
 
+# ٥) الموقع بيقرا من ريبو الداتا — نطابق المنشور مع المحلي
+PUBLISHED_BASE = os.environ.get('PUBLISHED_BASE', 'https://raw.githubusercontent.com/bebo698/egx-signals-data/main/')
+print('٥) المطابقة مع الداتا المنشورة (%s)' % PUBLISHED_BASE)
+
+
+def _fetch_json(name):
+    import urllib.request
+    try:
+        with urllib.request.urlopen(PUBLISHED_BASE + name, timeout=20) as r:
+            return json.loads(r.read().decode('utf-8'))
+    except Exception as e:
+        print('    تعذّر قراءة %s من العنوان المنشور: %s' % (name, e))
+        return None
+
+
+_pub_sig = _fetch_json('signal.json')
+if _pub_sig is None:
+    chk(False, 'الداتا المنشورة متاحة على العنوان العام (signal.json)')
+else:
+    _loc_sig = _j.load(open(os.path.join(ROOT, 'data', 'signal.json'), encoding='utf-8'))
+    chk(_pub_sig.get('data_date') == _loc_sig.get('data_date'),
+        'تاريخ الجلسة المنشور = المحلي (%s / %s)' % (_pub_sig.get('data_date'), _loc_sig.get('data_date')))
+    chk(len(_pub_sig.get('signals') or []) == len(_loc_sig.get('signals') or []),
+        'عدد الإشارات المنشور = المحلي (%d / %d)' % (len(_pub_sig.get('signals') or []), len(_loc_sig.get('signals') or [])))
+    _pub_live = _fetch_json('live.json') or {}
+    chk(bool(_pub_live.get('price_stamp') or _pub_live.get('generated_at')),
+        'live.json المنشور فيه وقت سعر')
+    _loc_lessons_path = os.path.join(ROOT, 'data', 'lessons.json')
+    if os.path.exists(_loc_lessons_path):
+        _loc_lessons = _j.load(open(_loc_lessons_path, encoding='utf-8'))
+        _pub_lessons = _fetch_json('lessons.json')
+        chk(isinstance(_pub_lessons, list) and len(_pub_lessons) == len(_loc_lessons),
+            'عدد الدروس المنشور = المحلي (%s / %s)' % (len(_pub_lessons or []), len(_loc_lessons)))
+
 print()
 if fails:
     print('فشل %d فحص:' % len(fails))
