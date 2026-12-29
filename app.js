@@ -1063,7 +1063,7 @@
       if (!sec) return;
       var h = sec.querySelector('h2');
       if (!h || h.querySelector('.sec-toggle')) return;
-      var kids = [].slice.call(sec.children).filter(function (c) { return c !== h; });
+      var kids = [].slice.call(sec.children).filter(function (c) { return c !== h && c.className !== 'blk-head'; });
       if (!kids.length) return;
       var body = el('div', 'sec-body');
       kids.forEach(function (c) { body.appendChild(c); });
