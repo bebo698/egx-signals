@@ -48,11 +48,46 @@ jobs:
           cat "$GITHUB_OUTPUT"
 
       - name: تشغيل المحرك
+        id: engine
         if: steps.gate.outputs.mode != 'skip'
-        run: python3 scripts/run_signal.py --mode ${{ steps.gate.outputs.mode }}
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          python3 scripts/run_signal.py --mode ${{ steps.gate.outputs.mode }} 2>&1 | tee /tmp/run.log
+
+      - name: تسجيل حالة التشغيل (بتتكتب حتى لو المحرك فشل)
+        if: always() && steps.gate.outputs.mode != 'skip'
+        env:
+          MODE: ${{ steps.gate.outputs.mode }}
+          ENGINE_OUTCOME: ${{ steps.engine.outcome }}
+          EVENT_NAME: ${{ github.event_name }}
+          RUN_ID: ${{ github.run_id }}
+          SHA: ${{ github.sha }}
+        run: |
+          python3 - <<'PY'
+          import json, os, datetime, pathlib
+          log = ''
+          try:
+              log = pathlib.Path('/tmp/run.log').read_text(encoding='utf-8', errors='ignore')[-2500:]
+          except Exception:
+              pass
+          out = dict(
+              event=os.environ.get('EVENT_NAME'),
+              mode=os.environ.get('MODE'),
+              engine_outcome=os.environ.get('ENGINE_OUTCOME'),
+              run_id=os.environ.get('RUN_ID'),
+              sha=(os.environ.get('SHA') or '')[:7],
+              finished_utc=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+              log_tail=log.strip().splitlines()[-25:],
+          )
+          p = pathlib.Path('web/data/last_run.json')
+          p.parent.mkdir(parents=True, exist_ok=True)
+          p.write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+          print('wrote', p)
+          PY
 
       - name: تسجيل النتيجة في الريبو
-        if: steps.gate.outputs.mode != 'skip'
+        if: always() && steps.gate.outputs.mode != 'skip'
         run: |
           git config user.name "bebo698"
           git config user.email "bebo698@users.noreply.github.com"
@@ -63,3 +98,9 @@ jobs:
           fi
           git commit -m "signal: $(date -u +%Y-%m-%dT%H:%MZ) [${{ steps.gate.outputs.mode }}]"
           git push
+
+      - name: فشل الـjob لو المحرك فشل
+        if: steps.engine.outcome == 'failure'
+        run: |
+          echo "المحرك فشل — شوف web/data/last_run.json"
+          exit 1
