@@ -1760,17 +1760,8 @@
       host.textContent = '';
       var newest = list.slice().reverse();
       var grid = el('div', 'lessons-grid');
-      newest.slice(0, 3).forEach(function (L) { grid.appendChild(lessonCard(L)); });
+      newest.forEach(function (L) { grid.appendChild(lessonCard(L)); });
       host.appendChild(grid);
-      if (newest.length > 3) {
-        var more = el('details', 'more');
-        more.appendChild(el('summary', null, 'كل الدروس (' + newest.length + ')'));
-        var g2 = el('div', 'lessons-grid');
-        g2.style.marginTop = '12px';
-        newest.slice(3).forEach(function (L) { g2.appendChild(lessonCard(L)); });
-        more.appendChild(g2);
-        host.appendChild(more);
-      }
       if ($('lessons-count')) $('lessons-count').textContent = '· ' + list.length + ' درس';
       if ($('lessons-note')) rich($('lessons-note'), 'كل درس: شارت الحالة، أرقام القياس، والنص التحليلي. الأوامر — لما تكون موجودة — محسوبة بقاعدة النموذج، مش أوامر اتنفذت.');
       structureHeads();
@@ -1878,6 +1869,85 @@
     window.addEventListener('hashchange', function () {
       var h = (location.hash || '').replace(/^#/, '');
       if (h) showSection(h, true);
+    });
+  }
+
+  /* ---------- صفحات جوه التبويب: مفيش سكرول ---------- */
+  var PAGERS = [
+    { host: 'live-body', per: 8 },
+    { host: 'spikec', per: 6 },
+    { host: 'watch', per: 3 },
+    { host: 'history', per: 5 },
+    { host: 'spike', per: 1 },
+    { host: 'review', per: 5 },
+    { host: 'lessons', per: 1 }
+  ];
+
+  function pagerItems(host) {
+    var rows = host.querySelectorAll('tbody tr');
+    if (rows.length > 1) return [].slice.call(rows);
+    var kids = [].slice.call(host.children).filter(function (c) {
+      return !(c.className || '').toString().match(/pgbar/);
+    });
+    if (kids.length === 1 && kids[0].children.length > 1 && !kids[0].classList.contains('lesson')) {
+      return [].slice.call(kids[0].children);
+    }
+    return kids;
+  }
+
+  function applyPager(host, per) {
+    if (!host || host.getAttribute('data-paginated') === '1' && host.__items && host.__items.length) {
+      /* إعادة حساب على نفس العناصر */
+    }
+    var items = pagerItems(host);
+    if (!items.length) return;
+    var pages = Math.ceil(items.length / per);
+    var old = host.querySelector(':scope > .pgbar');
+    if (old) old.remove();
+    var cur = Math.min(host.__page || 0, pages - 1);
+
+    function show(p) {
+      cur = p;
+      host.__page = p;
+      items.forEach(function (it, i) {
+        it.style.display = (i >= p * per && i < (p + 1) * per) ? '' : 'none';
+      });
+      info.textContent = 'صفحة ' + (p + 1) + ' من ' + pages;
+      prev.disabled = (p === 0);
+      next.disabled = (p >= pages - 1);
+    }
+
+    var bar = el('div', 'pgbar');
+    var prev = el('button', 'pg-btn', '›');
+    var next = el('button', 'pg-btn', '‹');
+    var info = el('span', 'pg-info');
+    prev.type = 'button'; next.type = 'button';
+    prev.setAttribute('aria-label', 'الصفحة اللي قبلها');
+    next.setAttribute('aria-label', 'الصفحة اللي بعدها');
+    prev.addEventListener('click', function () { if (cur > 0) show(cur - 1); });
+    next.addEventListener('click', function () { if (cur < pages - 1) show(cur + 1); });
+    bar.appendChild(prev); bar.appendChild(info); bar.appendChild(next);
+    host.appendChild(bar);
+    show(cur);
+    host.setAttribute('data-paginated', '1');
+  }
+
+  function initPagers() {
+    PAGERS.forEach(function (p) {
+      var host = $(p.host);
+      if (!host) return;
+      applyPager(host, p.per);
+      if (host.__watcher) host.__watcher.disconnect();
+      var t = null;
+      host.__watcher = new MutationObserver(function (muts) {
+        var external = muts.some(function (m) {
+          return !(m.target && m.target.className && (m.target.className + '').match(/pgbar/));
+        });
+        if (!external) return;
+        clearTimeout(t);
+        t = setTimeout(function () { host.__page = 0; applyPager(host, p.per); }, 60);
+      });
+      host.__watcher.observe(host, { childList: true, subtree: false });
     });
   }
 
@@ -2031,5 +2101,6 @@
       safe(structureHeads);
       safe(initTabs);
       safe(initCollapse);
+      safe(initPagers);
     });
 })();
