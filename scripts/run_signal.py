@@ -272,7 +272,7 @@ def daily(now, today):
     cfg = load_json(P_CONFIG, {})
     payload.update(state='ok', stale_reason=None, data_date=today, signals=signals,
                    watch=card.get('watch'), stats=card.get('stats'), funnel=card.get('funnel'),
-                   classification=card.get('classification'), profiles=card.get('profiles'),
+                   classification=card.get('classification'), profiles=annotate_profiles(card.get('profiles'), verified),
                    analysis=dict(date=card.get('date'), session=card.get('session'),
                                  engine=card.get('engine'), notes=card.get('notes'),
                                  field_notes=card.get('field_notes')), counts=counts,
@@ -285,6 +285,17 @@ def daily(now, today):
     write_json(P_SIGNAL, payload)
     print('OK %s · إشارات النمط المؤهل: %d · الحالات: %s' % (today, len(signals), counts))
     return 0
+
+
+
+def annotate_profiles(profiles, verified):
+    """بيضيف لكل سهم في كل إعداد: هل سلسلته اتراجعت من الملفات الرسمية (حقيقة من official*.json)."""
+    out = []
+    for p in (profiles or []):
+        q = dict(p)
+        q['signals'] = [dict(x, verified=(x.get('ticker') in verified)) for x in (p.get('signals') or [])]
+        out.append(q)
+    return out
 
 
 def intraday(now, today):

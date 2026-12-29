@@ -111,7 +111,13 @@ for p in profs:
     q = sp.get(pid) or {}
     chk((p.get('count') if p.get('count') is not None else len(p.get('signals') or [])) == len(p.get('signals') or []),
         '%s: count = طول signals (%d)' % (pid, len(p.get('signals') or [])))
-    chk(q == p, '%s: منقول حرفيًا للموقع' % pid)
+    chk({k: v for k, v in q.items() if k != 'signals'} == {k: v for k, v in p.items() if k != 'signals'},
+        '%s: منقول حرفيًا للموقع (غير إشاراته)' % pid)
+    chk(len(q.get('signals') or []) == len(p.get('signals') or []), '%s: نفس عدد الإشارات' % pid)
+    off_keys = set((EL.official_overlay() or {}).keys())
+    badv = [x['ticker'] for x in (q.get('signals') or [])
+            if bool(x.get('verified')) != (x['ticker'] in off_keys)]
+    chk(not badv, '%s: شارة التحقق مطابقة للملفات الرسمية' % pid + ('' if not badv else ': ' + ', '.join(badv)))
     if not (p.get('signals') or []):
         chk(bool(p.get('caveat_ar')) and bool((p.get('stats') or {}).get('last_signal')),
             '%s: فاضي — عنده caveat_ar و last_signal' % pid)
