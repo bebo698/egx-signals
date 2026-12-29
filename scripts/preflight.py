@@ -61,8 +61,20 @@ cfg = json.load(open(os.path.join(ROOT, 'site_config.json'), encoding='utf-8'))
 chk(sig.get('engine', {}).get('config', {}).get('version') == cfg.get('version'),
     'نسخة الموقع في signal.json = نسخة site_config (%s)' % cfg.get('version'))
 chk(sig.get('data_date') == last, 'data_date في signal.json (%s) = آخر جلسة في البيانات' % sig.get('data_date'))
-chk(cfg['hero'].get('expectancy_r') is not None, 'رقم التوقع في الواجهة موجود (%sR)' % cfg['hero'].get('expectancy_r'))
+chk(cfg['measured'].get('planning_r') is not None, 'رقم التوقع للتخطيط موجود (%sR) — مصدر واحد للهيرو والجدول' % cfg['measured'].get('planning_r'))
 chk(cfg['measured'].get('signals_per_year') is not None, 'رقم إشارات/سنة موجود (%s)' % cfg['measured'].get('signals_per_year'))
+hist = json.load(open(os.path.join(ROOT, 'web/data/history.json'), encoding='utf-8'))
+hrows = {(h['date'], h['ticker']): h for h in (hist.get('entries') or [])}
+mismatch = []
+for srow in (sig.get('signals') or []):
+    h = hrows.get((sig.get('data_date'), srow['ticker']))
+    if not h:
+        mismatch.append('%s مش في السجل' % srow['ticker'])
+        continue
+    for k in ('entry', 'stop', 'target', 'risk'):
+        if abs(float(h[k]) - float(srow[k])) > 1e-9:
+            mismatch.append('%s %s: السجل %s ≠ الإشارة %s' % (srow['ticker'], k, h[k], srow[k]))
+chk(not mismatch, 'أرقام السجل = أرقام جدول الإشارات' + ('' if not mismatch else ': ' + ' · '.join(mismatch)))
 chk(len(sig.get('signals') or []) == sig.get('classification', {}).get('qualified_signals'),
     'عدد الإشارات في الجدول = عدّاد النمط المؤهل (%d)' % len(sig.get('signals') or []))
 

@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "mode": "daily",
- "generated_at_utc": "2026-12-29T15:23:57Z",
- "generated_at_cairo": "2026-12-29 17:23",
+ "generated_at_utc": "2026-12-29T15:31:17Z",
+ "generated_at_cairo": "2026-12-29 17:31",
  "engine": {
   "version": "v9.7",
   "pattern": "اختراق قمة 52 أسبوع بفوليوم 1.5×",
@@ -16,8 +16,6 @@
     "unverified": 73
    },
    "hero": {
-    "expectancy_r": 0.25,
-    "r_per_year": 69,
     "annual_at_1pct": "~50–70%",
     "annual_at_half_pct": null,
     "note": "0.25R تخطيط محافظ للصفقة الواحدة (المقيس 0.278R). الوقف ٥٪ ثابت · الهدف 2R · أقصى مدة ١٥ جلسة."

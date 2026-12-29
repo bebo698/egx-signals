@@ -99,9 +99,11 @@
   function renderHero(sig) {
     var cfg = (sig.engine && sig.engine.config) || {};
     var h = cfg.hero || {}, m = cfg.measured || {};
-    $('hero-r').textContent = h.expectancy_r != null ? n(h.expectancy_r, 2) + 'R' : '—';
-    if (h.r_per_year != null) {
-      rich($('hero-line'), n(h.r_per_year, 0) + 'R في السنة · ' + (h.annual_at_1pct || '—') + ' سنويًا بمخاطرة 1%');
+    var planR = m.planning_r;
+    var rYear = (planR != null && m.signals_per_year != null) ? planR * m.signals_per_year : null;
+    $('hero-r').textContent = planR != null ? n(planR, 2) + 'R' : '—';
+    if (rYear != null) {
+      rich($('hero-line'), n(rYear, 0) + 'R في السنة · ' + (h.annual_at_1pct || '—') + ' سنويًا بمخاطرة 1%');
     } else {
       rich($('hero-line'), 'التوقع المحافظ للصفقة الواحدة · عدد الإشارات في السنة تحت المراجعة');
     }

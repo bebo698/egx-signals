@@ -98,14 +98,30 @@ def run_states():
     return load_json(os.path.join(ROOT, 'states_today.json'), [])
 
 
+def signal_row(r, verified, provisional):
+    """الصف الواحد اللي بيتعرض — مصدر واحد للإشارة وللسجل. مفيش حساب موازي."""
+    return dict(ticker=r['t'], name=r['name'], close=r['px'], chg=r['chg'], entry=r['entry'],
+                stop=r['stop'], target=r['target'], risk=r['risk'],
+                verified=(r['t'] in verified), provisional=provisional)
+
+
 def update_history(entries, prices, date_iso, signals):
-    have = {(e['date'], e['ticker']) for e in entries}
+    """upsert: صف الإشارة في السجل بيتحدّث من نفس كائن الإشارة كل تشغيل.
+
+    أي تغيير في قاعدة الوقف/الهدف لازم يظهر في الجدولين مع بعض — عشان كده الأرقام
+    بتتنسخ من signal_row مش بتتحسب تاني، والنتيجة بتتعاد من الشمعة.
+    """
+    idx = {(e['date'], e['ticker']): e for e in entries}
     for s in signals:
-        if (date_iso, s['ticker']) in have:
-            continue
-        entries.append(dict(date=date_iso, ticker=s['ticker'], name=s['name'], entry=s['entry'],
-                            stop=s['stop'], target=s['target'], risk=s['risk'],
-                            outcome='مفتوح', exit_date='', exit_price=None, ret_pct=None, sessions=0))
+        key = (date_iso, s['ticker'])
+        row = idx.get(key)
+        if row is None:
+            row = dict(date=date_iso, ticker=s['ticker'])
+            entries.append(row)
+            idx[key] = row
+        row.update(name=s['name'], entry=s['entry'], stop=s['stop'], target=s['target'],
+                   risk=s['risk'], outcome='مفتوح', exit_date='', exit_price=None,
+                   ret_pct=None, sessions=0)
     for e in entries:
         if e['outcome'] != 'مفتوح':
             continue
@@ -216,9 +232,7 @@ def daily(now, today):
         d = load_json(fn, {}) or {}
         if isinstance(d, dict):
             verified |= set(d.keys())
-    signals = [dict(ticker=r['t'], name=r['name'], close=r['px'], chg=r['chg'], entry=r['entry'],
-                    stop=r['stop'], target=r['target'], risk=r['risk'],
-                    verified=(r['t'] in verified), provisional=(today == data_date))
+    signals = [signal_row(r, verified, today == data_date)
                for r in states if r['state'] == 'دخول' and r.get('pattern') == pattern]
     counts = {}
     for r in states:
