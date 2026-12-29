@@ -327,6 +327,48 @@
     }
   }
 
+  function renderHistory(hist, sig) {
+    var box = $('history'); box.innerHTML = '';
+    var rows = (hist && hist.entries) || [];
+    if (!rows.length) {
+      box.appendChild(el('div', 'empty', 'السجل بيبدأ من أول جلسة بعد التشغيل.'));
+      return;
+    }
+    var dates = rows.map(function (r) { return r.date; }).sort();
+    $('hist-range').textContent = '— ' + arabicDate(dates[0]) + ' إلى ' + arabicDate(dates[dates.length - 1]);
+    var t = el('table', 'tbl');
+    t.innerHTML = '<thead><tr><th>التاريخ</th><th>السهم</th><th>دخول</th><th>وقف</th><th>هدف</th><th>النتيجة</th><th>عائد</th><th>جلسات</th></tr></thead>';
+    var tb = el('tbody');
+    rows.slice(0, 40).forEach(function (r) {
+      var tr = el('tr');
+      tr.appendChild(el('td', 'num', r.date));
+      tr.appendChild(el('td', 'num', r.ticker));
+      tr.appendChild(el('td', 'num', px(r.entry)));
+      tr.appendChild(el('td', 'num', px(r.stop)));
+      tr.appendChild(el('td', 'num', px(r.target)));
+      var kind = r.outcome === 'هدف' ? 'tgt' : (r.outcome === 'وقف' ? 'stp' : (r.outcome === 'منتهي بالزمن' ? 'tmo' : 'wait'));
+      var td = el('td'); td.appendChild(el('span', 'pill ' + kind, r.outcome)); tr.appendChild(td);
+      tr.appendChild(el('td', r.ret_pct > 0 ? 'num up' : (r.ret_pct < 0 ? 'num down' : 'num'), r.ret_pct == null ? '—' : pct(r.ret_pct)));
+      tr.appendChild(el('td', 'num', r.sessions || '—'));
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb);
+    var hs = sig.history;
+    if (hs) {
+      var tot = el('tr', 'total');
+      tot.appendChild(el('td', null, ''));
+      tot.appendChild(el('td', null, 'الإجمالي'));
+      tot.appendChild(el('td', 'num', ''));
+      tot.appendChild(el('td', 'num', ''));
+      tot.appendChild(el('td', 'num', ''));
+      tot.appendChild(el('td', 'num', hs.closed + ' مقفول · ' + hs.open + ' مفتوح'));
+      tot.appendChild(el('td', 'num', hs.avg_ret_pct == null ? '—' : pct(hs.avg_ret_pct)));
+      tot.appendChild(el('td', 'num', hs.win_pct == null ? '—' : n(hs.win_pct, 1) + '%'));
+      t.appendChild(tot);
+    }
+    box.appendChild(t);
+  }
+
   function renderStats(sig) {
     var cfg = (sig.engine && sig.engine.config) || {};
     var m = cfg.measured || {};
@@ -376,15 +418,16 @@
       var sig = r[0] || { state: 'no_data', signals: [], watch: [], engine: {} };
       var hist = r[1], live = r[2];
       window.__live = live;
-      paintStatus(sig, live);
-      renderHero(sig);
-      renderClass(sig);
-      renderRule(sig.engine && sig.engine.config);
-      renderLive(live);
-      renderSignals(sig);
-      renderWatch(sig);
-      renderHistory(hist, sig);
-      renderStats(sig);
-      renderFoot(sig);
+      function safe(fn, arg) { try { fn(arg); } catch (e) { if (window.console) console.error(e); } }
+      safe(paintStatus, sig);
+      safe(renderHero, sig);
+      safe(renderClass, sig);
+      safe(function () { renderRule(sig.engine && sig.engine.config); });
+      safe(renderLive, live);
+      safe(renderSignals, sig);
+      safe(renderWatch, sig);
+      safe(function () { renderHistory(hist, sig); });
+      safe(renderStats, sig);
+      safe(renderFoot, sig);
     });
 })();
