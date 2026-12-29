@@ -371,3 +371,8 @@ td.pxcell .pxv { display: block; font-weight: 700; }
 td.pxcell .pxmeta { display: block; font-size: 10.5px; color: var(--muted); margin-top: 1px; }
 td.pxcell.stalepx .pxv { color: var(--amber); }
 td.pxcell.stalepx .pxmeta { color: var(--amber); }
+
+/* ---------- تحت المراقبة: لمس التأكيد ---------- */
+tr.hitrow td { background: rgba(0, 255, 136, .07); }
+tr.hitrow td:first-child { box-shadow: inset -3px 0 0 0 var(--neon, #00ff88); }
+.pill.hit { color: #04150c; background: linear-gradient(180deg, #4dffa6, #23d97e); box-shadow: 0 0 12px rgba(46, 232, 138, .5); font-weight: 800; }

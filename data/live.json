@@ -1,10 +1,11 @@
 {
- "generated_at_cairo": "2026-12-29 18:21",
+ "generated_at_cairo": "2026-12-29 18:24",
  "attempts": [],
  "session_open": false,
  "state": "ok",
  "source": "eac-finance.com",
  "data_stamp_cairo": "2026-12-29 14:29:59",
+ "crossings": {},
  "items": [
   {
    "ticker": "ICFC",
@@ -75,6 +76,46 @@
    "vs_entry_pct": -0.26,
    "to_stop_pct": 6.39,
    "to_target_pct": 12.85
+  },
+  {
+   "ticker": "ARAB",
+   "name": "Arab Developers Holding",
+   "px": 0.29,
+   "kind": "watch",
+   "level": 0.3,
+   "need_pct": 2.74,
+   "vs_level_pct": -3.33,
+   "above_level": false
+  },
+  {
+   "ticker": "COSG",
+   "name": "Cairo Oils & Soap",
+   "px": 1.83,
+   "kind": "watch",
+   "level": 1.94,
+   "need_pct": 6.01,
+   "vs_level_pct": -5.67,
+   "above_level": false
+  },
+  {
+   "ticker": "KABO",
+   "name": "El Nasr Clothes & Textiles (Kabo)",
+   "px": 9.29,
+   "kind": "watch",
+   "level": 10.0,
+   "need_pct": 7.64,
+   "vs_level_pct": -7.1,
+   "above_level": false
+  },
+  {
+   "ticker": "ALCN",
+   "name": "Alexandria Containers and goods",
+   "px": 30.25,
+   "kind": "watch",
+   "level": 35.07,
+   "need_pct": 15.93,
+   "vs_level_pct": -13.74,
+   "above_level": false
   }
  ]
 }

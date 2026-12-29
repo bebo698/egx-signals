@@ -407,6 +407,7 @@
         try { renderLiveCard(l, sig); } catch (e) {}
         try { renderProfiles(sig); } catch (e) {}
         try { renderReview(sig, V7); } catch (e) {}
+        try { renderWatch(sig); } catch (e) {}
       });
     }
     pull();
@@ -428,6 +429,12 @@
     return { code: code, name: x.name || code, px: px, to52: to52, volr: volr, level: level, need: need };
   }
 
+  function crossingFor(ticker) {
+    var l = window.__live;
+    if (!l || !l.crossings) return null;
+    return l.crossings[ticker] || null;
+  }
+
   function renderWatch(sig) {
     var box = $('watch'); box.innerHTML = '';
     var w = sig.watch;
@@ -441,8 +448,8 @@
     if (w.rule) { var r = el('div', 'rule'); rich(r, 'القاعدة: ' + w.rule); box.appendChild(r); }
     if (w.rule_note) { var rn = el('div', 'fine rulenote'); rich(rn, w.rule_note); box.appendChild(rn); }
     var t = el('table', 'tbl');
-    t.innerHTML = '<thead><tr><th>الاسم</th><th>الكود</th><th>القطاع</th><th>الإغلاق</th><th>المسافة من قمة ٥٢</th>' +
-      '<th>الفوليوم / متوسطه</th><th>مستوى الاختراق</th><th>بعيد عنه</th><th>سيولة ٢٠ ج</th></tr></thead>';
+    t.innerHTML = '<thead><tr><th>الاسم</th><th>الكود</th><th>القطاع</th><th>الإغلاق</th><th>آخر سعر</th>' +
+      '<th>المسافة من قمة ٥٢</th><th>الفوليوم / متوسطه</th><th>سعر التأكيد</th><th>بعيد عنه</th><th>سيولة ٢٠ ج</th><th>الحالة</th></tr></thead>';
     var tb = el('tbody');
     w.items.slice(0, 12).forEach(function (x) {
       var tr = el('tr');
@@ -450,11 +457,29 @@
       tr.appendChild(el('td', 'num', x.ticker));
       tr.appendChild(el('td', 'sector', x.sector || '—'));
       tr.appendChild(el('td', 'num', px(x.close)));
+      tr.appendChild(liveCell(x.ticker));
       tr.appendChild(el('td', 'num', x.to52_pct == null ? '—' : n(x.to52_pct, 2) + '%'));
       tr.appendChild(el('td', 'num', x.vol_ratio == null ? '—' : n(x.vol_ratio, 2) + '×'));
       tr.appendChild(el('td', 'num', x.level == null ? '—' : px(x.level)));
       tr.appendChild(el('td', 'num', x.need_pct == null ? '—' : n(x.need_pct, 2) + '%'));
       tr.appendChild(el('td', 'num', x.turnover20_m == null ? '—' : n(x.turnover20_m, 1) + 'M'));
+      var stt = el('td');
+      var cx = crossingFor(x.ticker);
+      var lit = liveItem(x.ticker);
+      if (cx) {
+        stt.appendChild(el('span', 'pill hit', 'لمس التأكيد'));
+        var ctime = el('span', 'pxmeta');
+        ctime.textContent = hhmm(cx.time) + (cx.px != null ? ' · ' + px(cx.px) : '');
+        stt.appendChild(ctime);
+        tr.className = 'hitrow';
+      } else if (!lit || lit.px == null) {
+        stt.appendChild(el('span', 'pill prov', 'مفيش سعر'));
+      } else if (x.level != null && lit.px >= x.level) {
+        stt.appendChild(el('span', 'pill wait', 'فوق التأكيد'));
+      } else {
+        stt.appendChild(el('span', 'pill tmo', 'لسه تحت التأكيد'));
+      }
+      tr.appendChild(stt);
       tb.appendChild(tr);
     });
     t.appendChild(tb);

@@ -365,8 +365,31 @@ def intraday(now, today):
                           vs_entry_pct=(round((px / e - 1) * 100, 2) if e else None),
                           to_stop_pct=(round((px / stp - 1) * 100, 2) if stp else None),
                           to_target_pct=(round((tgt / px - 1) * 100, 2) if tgt else None)))
+    # تحت المراقبة: نفس السعر، وسعر التأكيد اللي لازم يتكسر + تسجيل أول لمسة في الجلسة
+    prev_live = load_json(P_LIVE, None) or {}
+    crossings = dict(prev_live.get('crossings') or {})
+    sess_key = data_date or today
+    for w in ((prev or {}).get('watch') or {}).get('items') or []:
+        t = w.get('ticker')
+        if not t or t in seen:
+            continue
+        d = table.get(t) or {}
+        px = d.get('last')
+        if not px:
+            continue
+        lvl = w.get('level')
+        items.append(dict(ticker=t, name=w.get('name') or d.get('name') or t, px=px, kind='watch',
+                          level=lvl, need_pct=w.get('need_pct'),
+                          vs_level_pct=(round((px / lvl - 1) * 100, 2) if lvl else None),
+                          above_level=(px >= lvl) if lvl else None))
+        if lvl and px >= lvl:
+            c = crossings.get(t)
+            if not c or c.get('date') != sess_key:
+                crossings[t] = dict(date=sess_key, time=stamp_text(now).split(' ')[1],
+                                    px=px, level=lvl, name=w.get('name') or t)
     for i in items:
         i.setdefault('kind', 'candidate')
+    live['crossings'] = {k: v for k, v in crossings.items() if v.get('date') == sess_key}
     live['items'] = items
     write_json(P_LIVE, live)
     print('LIVE ok · %d سعر · مصدر %s' % (len(items), res['source']))
