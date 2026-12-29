@@ -281,13 +281,13 @@
     $('cls-total').textContent = '— ' + cls.total + ' سهم';
     var parts = [];
     var fn = sig.funnel || {};
-    if (fn.universe != null && fn.with_today_bar != null) {
+    if (fn.universe != null && fn.with_today_bar != null && !fn.reconciliation_ar) {
       parts.push('السوق ' + i(fn.universe) + ' سهم · مستثنى بقرارك ' + i(fn.outside_universe) +
         ' · داخل التصنيف ' + i(fn.classified) + ' = ' + i((cls.qualified || {}).count) + ' + ' +
         i((cls.watch || {}).count) + ' + ' + i((cls.no_pattern || {}).count) + ' + ' + i((cls.excluded || {}).count) +
         ' · شمعة النهاردة عند ' + i(fn.with_today_bar) + ' والباقي ' + i(fn.classified - fn.with_today_bar) + ' على شمعة ٢٨ ديسمبر');
     }
-    if (fn.reconciliation_ar) parts.push(fn.reconciliation_ar);
+    if (fn.reconciliation_ar) parts.push(fn.reconciliation_ar + ' · شمعة النهاردة عند ' + i(fn.with_today_bar) + ' من ' + i(fn.classified));
     if (cls.note) parts.push(cls.note);
     parts.push('المجموع ' + total + ' من ' + cls.total + '. الأرقام دي جاية من ملف التحليل زي أي رقم تاني على الموقع.');
     rich(note, parts.join(' · '));
