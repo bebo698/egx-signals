@@ -1,0 +1,21 @@
+{
+ "generated_at_cairo": "2026-12-29 17:17",
+ "attempts": [],
+ "session_open": false,
+ "state": "ok",
+ "source": "eac-finance.com",
+ "data_stamp_cairo": "2026-12-29 14:29:59",
+ "items": [
+  {
+   "ticker": "ICFC",
+   "name": "الدولية للأسمدة والكيماويات",
+   "px": 30.49,
+   "vs_entry_pct": 0.0,
+   "to_stop_pct": 8.58,
+   "to_target_pct": 15.81,
+   "above_entry": true,
+   "near_stop": false,
+   "hit_target": false
+  }
+ ]
+}

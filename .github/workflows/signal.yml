@@ -1,0 +1,60 @@
+name: signal
+
+# الـcron بـUTC. مصر بقت بتطبّق التوقيت الصيفي، فالفايرين بيغطوا الشتا (+2) والصيف (+3)
+# والقرار النهائي جوه scripts/session_gate.py بوقت القاهرة.
+#   10:00–14:30 القاهرة = 08:00–12:30 UTC شتا · 07:00–11:30 UTC صيف
+on:
+  schedule:
+    - cron: '*/15 7-14 * * 0-4'      # الأحد–الخميس · 07:00–14:59 UTC
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'daily أو intraday — سيبه فاضي والموديل يقرر لوحده'
+        required: false
+        default: ''
+
+concurrency:
+  group: signal
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: قرار الفاير (بوقت القاهرة)
+        id: gate
+        run: |
+          if [ -n "${{ inputs.mode }}" ]; then
+            echo "mode=${{ inputs.mode }}" >> "$GITHUB_OUTPUT"
+            echo "cairo_now=manual" >> "$GITHUB_OUTPUT"
+          else
+            python3 scripts/session_gate.py >> "$GITHUB_OUTPUT"
+          fi
+          cat "$GITHUB_OUTPUT"
+
+      - name: تشغيل المحرك
+        if: steps.gate.outputs.mode != 'skip'
+        run: python3 scripts/run_signal.py --mode ${{ steps.gate.outputs.mode }}
+
+      - name: تسجيل النتيجة في الريبو
+        if: steps.gate.outputs.mode != 'skip'
+        run: |
+          git config user.name "bebo698"
+          git config user.email "bebo698@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "مفيش تغيير — مش هعمل commit"
+            exit 0
+          fi
+          git commit -m "signal: $(date -u +%Y-%m-%dT%H:%MZ) [${{ steps.gate.outputs.mode }}]"
+          git push

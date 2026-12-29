@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+states_today.json
+states_126.json
+score_126.json
+score_v3.json
+daily_run.log
+*.tmp
+.keys/

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محرك البورصة المصرية — النمط المؤهل</title>
+<meta name="description" content="أداة تحليل إحصائي لنمط واحد مؤهل على البورصة المصرية. مش نصيحة استثمارية.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f3d2e'/%3E%3Cpath d='M6 22l6-8 5 5 9-11' stroke='%23b8873b' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<main class="wrap">
+
+  <header class="head">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="34" height="34"><rect width="32" height="32" rx="7" fill="#0f3d2e"/><path d="M6 22l6-8 5 5 9-11" stroke="#b8873b" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div>
+        <h1>محرك البورصة المصرية</h1>
+        <p class="sub">نمط واحد مؤهل · EGX · أداة تحليل إحصائي</p>
+      </div>
+    </div>
+    <div class="status" id="status" aria-live="polite"><span class="dot"></span><span id="status-text">…</span></div>
+  </header>
+
+  <p class="coverage" id="coverage">٤٢ من ١٢٩ سهم متحققين · ٢٩ ديسمبر ٢٠٢٦</p>
+
+  <div class="banner" id="banner" hidden></div>
+
+  <section class="hero">
+    <article class="card hero-main">
+      <p class="card-k">التوقع المحافظ</p>
+      <p class="big" id="hero-r">—</p>
+      <p class="hero-line" id="hero-line">—</p>
+      <p class="fine" id="hero-note"></p>
+    </article>
+    <article class="card">
+      <p class="card-k">آخر تحديث</p>
+      <p class="mid" id="upd-time">—</p>
+      <p class="fine" id="upd-meta">—</p>
+    </article>
+    <article class="card">
+      <p class="card-k">حالة الجلسة</p>
+      <p class="mid" id="sess-state">—</p>
+      <p class="fine" id="sess-meta">—</p>
+    </article>
+  </section>
+
+  <section class="card">
+    <h2>الشرط المؤهل</h2>
+    <p class="lead" id="rule-name">—</p>
+    <ol class="cond" id="rule-conditions"></ol>
+    <p class="fine">فلاتر تنفيذ بتتطبق كمان (بتشيل السهم من الإشارة لو وقع في واحدة):</p>
+    <ul class="chips" id="rule-filters"></ul>
+    <div class="exec" id="rule-exec"></div>
+  </section>
+
+  <section class="card">
+    <h2>إشارات آخر جلسة <span class="muted" id="sig-date"></span></h2>
+    <div id="live-strip" class="live" hidden></div>
+    <div id="signals"></div>
+    <p class="fine" id="sig-note"></p>
+  </section>
+
+  <section class="card">
+    <h2>قرب الاختراق <span class="muted">مراقبة — مش إشارة</span></h2>
+    <div id="watch"></div>
+  </section>
+
+  <section class="card">
+    <h2>السجل <span class="muted" id="hist-range"></span></h2>
+    <div id="history"></div>
+  </section>
+
+  <section class="card">
+    <h2>الأرقام المقيسة</h2>
+    <p class="fine" id="stats-note"></p>
+    <table class="tbl nums" id="stats"></table>
+    <p class="fine" id="update-rule"></p>
+  </section>
+
+  <footer>
+    <p id="disclaimer"></p>
+    <p class="fine" id="foot-meta"></p>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

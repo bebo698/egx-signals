@@ -1,0 +1,19 @@
+{
+ "updated": "2026-12-29 17:17",
+ "entries": [
+  {
+   "date": "2026-12-29",
+   "ticker": "ICFC",
+   "name": "الدولية للأسمدة والكيماويات",
+   "entry": 30.49,
+   "stop": 28.08,
+   "target": 35.31,
+   "risk": 7.9,
+   "outcome": "مفتوح",
+   "exit_date": "",
+   "exit_price": null,
+   "ret_pct": null,
+   "sessions": 0
+  }
+ ]
+}
