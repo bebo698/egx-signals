@@ -1630,7 +1630,16 @@
       return best;
     }
     pager.tabIndex = 0;
-    window.__pager = { goTo: goTo, cur: cur, secs: secs };
+    function fit() {
+      var foot = document.querySelector('main.wrap > footer');
+      var top = pager.getBoundingClientRect().top;
+      var fh = foot ? foot.getBoundingClientRect().height : 0;
+      var h = Math.max(360, window.innerHeight - top - fh - 14);
+      pager.style.height = h + 'px';
+    }
+    fit();
+    window.addEventListener('resize', fit);
+    window.__pager = { goTo: goTo, cur: cur, secs: secs, fit: fit };
   }
 
   function initTopNav() {
