@@ -192,66 +192,6 @@
     rich(note, parts.join(' · '));
   }
 
-  function renderRule(cfg) {
-    var r = (cfg && cfg.pattern_rule) || {};
-    $('rule-name').textContent = r.name || '—';
-    var ol = $('rule-conditions'); ol.innerHTML = '';
-    (r.conditions || []).forEach(function (c) { ol.appendChild(el('li', null, c)); });
-    var ul = $('rule-filters'); ul.innerHTML = '';
-    (r.exec_filters || []).forEach(function (c) { ul.appendChild(el('li', null, c)); });
-    var ex = $('rule-exec'); ex.innerHTML = '';
-    (r.execution || []).forEach(function (t) {
-      var k = t.split('،')[0].split(':')[0], v = t.slice(t.indexOf(':') + 1).trim();
-      var d = el('div');
-      d.appendChild(el('b', null, k));
-      d.appendChild(document.createTextNode(v || t));
-      ex.appendChild(d);
-    });
-  }
-
-  function renderClass(sig) {
-    var lg = sig.last_good;
-    var staleNow = sig.state !== 'ok';
-    var cls = sig.classification || null;
-    var counts = (staleNow && lg && lg.counts) ? lg.counts : (sig.counts || {});
-    var scan = sig.scan || {};
-    var defs;
-    if (cls) {
-      defs = [
-        ['دخول النمط المؤهل', cls.qualified_signals, 'النمط الوحيد المؤهل اتحقق وعدّى كل فلاتر التنفيذ — دي الإشارات اللي الموقع بيشتغل عليها'],
-        ['أنماط تانية — غير مؤهلة', cls.other_pattern_signals, 'أنماط المحرك التانية اللي اتحققت النهاردة. بتتسجل للمتابعة، ومش مؤهلة ومش بتدخل الكارت'],
-        ['مراقبة', cls.watch, 'قريب من مستوى (متوسط ٢٠ · قمة ٥٢ أسبوع · إعادة اختبار) من غير نمط كامل'],
-        ['لا نمط', cls.no_pattern, 'مفيش نمط ومفيش حاجة قريبة'],
-        ['ممنوع', cls.blocked, 'فيه نمط بس وقع في فلتر تنفيذ — مش معناه إن السهم وحش']
-      ];
-    } else {
-      defs = [
-        ['دخول', counts['دخول'] || 0, 'نمط اتحقق وعدّى فلاتر التنفيذ'],
-        ['مراقبة', counts['مراقبة'] || 0, 'قريب من مستوى من غير نمط كامل'],
-        ['لا نمط', counts['لا نمط'] || 0, 'مفيش نمط ولا حاجة قريبة'],
-        ['ممنوع', counts['ممنوع'] || 0, 'فيه نمط بس وقع في فلتر تنفيذ']
-      ];
-    }
-    var total = 0, box = $('buckets');
-    var kinds = ['entry', 'other', 'watch', 'none', 'ban'];
-    box.innerHTML = '';
-    defs.forEach(function (d, idx) {
-      var v = d[1] || 0;
-      total += v;
-      var b = el('div', 'bucket ' + (kinds[idx] || 'other'));
-      b.appendChild(el('div', 'k', d[0]));
-      b.appendChild(el('span', 'n', String(v)));
-      b.appendChild(el('span', 'd', d[2]));
-      box.appendChild(b);
-    });
-    var note = 'المجموع ' + total + ' سهم';
-    if (scan.universe) note += ' = الكون ' + scan.universe;
-    if (scan.excluded && scan.excluded.length) note += ' ناقص ' + scan.excluded.join(' · ') + ' (مستثنى بقرار صاحبه)';
-    note += '. الإشارات اللي الموقع بيعرضها هي خانة «دخول النمط المؤهل» بس.';
-    $('cls-total').textContent = scan.evaluated ? '— ' + scan.evaluated + ' سهم اتفحصوا' : '';
-    rich($('cls-note'), note);
-  }
-
   function renderSignals(sig) {
     var box = $('signals'); box.innerHTML = '';
     var lg = sig.last_good;
