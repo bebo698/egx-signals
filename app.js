@@ -446,6 +446,8 @@
         try { renderReview(sig, V7); } catch (e) {}
         try { renderEval(sig, V7); } catch (e) {}
         try { renderWatch(sig); } catch (e) {}
+        try { renderLog(sig); } catch (e) {}
+        try { renderEval(sig, V7); } catch (e) {}
       });
     }
     pull();
@@ -599,17 +601,17 @@
       ' · ' + i(sess.length) + ' جلسة · ' + i(total) + ' إشارة';
     var t = el('table', 'tbl log-tbl');
     t.innerHTML = '<thead><tr><th>التاريخ</th><th>السهم</th><th>دخول</th><th>وقف</th><th>هدف</th>' +
-      '<th>النتيجة</th><th>عائد</th><th>R</th><th>جلسات</th><th>سبب الخروج</th></tr></thead>';
+      '<th>آخر سعر</th><th>النتيجة</th><th>عائد</th><th>R</th><th>جلسات</th><th>سبب الخروج</th></tr></thead>';
     sess.forEach(function (s) {
       var tb = el('tbody', 'sess');
       var hr = el('tr', 'sesshead');
-      var hd = el('td'); hd.colSpan = 10;
+      var hd = el('td'); hd.colSpan = 11;
       hd.appendChild(el('b', null, arabicDate(s.date)));
       hd.appendChild(document.createTextNode(' · ' + ((s.signals || []).length ? i((s.signals || []).length) + ' إشارة' : 'مفيش إشارات')));
       hr.appendChild(hd); tb.appendChild(hr);
       if (!s.signals || !s.signals.length) {
         var er = el('tr', 'sessempty');
-        var ed = el('td', 'fine'); ed.colSpan = 10;
+        var ed = el('td', 'fine'); ed.colSpan = 11;
         ed.textContent = 'مفيش إشارات في الجلسة دي — النموذج مطلعش سهم مطابق للشرط.';
         er.appendChild(ed); tb.appendChild(er);
       }
@@ -634,6 +636,7 @@
         tr.appendChild(el('td', 'num', px(x.entry)));
         tr.appendChild(el('td', 'num', px(x.stop)));
         tr.appendChild(el('td', 'num', px(x.target)));
+        tr.appendChild(liveCell(x.ticker));
         var sd = el('td'); sd.appendChild(el('span', 'pill ' + statusKind(x.status), x.status || '—')); tr.appendChild(sd);
         tr.appendChild(el('td', x.pnl_pct > 0 ? 'num up' : (x.pnl_pct < 0 ? 'num down' : 'num'),
           x.pnl_pct == null ? '—' : pct(x.pnl_pct)));
@@ -646,7 +649,7 @@
         tb.appendChild(tr);
         if (x.legacy && x.legacy_numbers) {
           var lr = el('tr', 'legacyrow');
-          var ld = el('td', 'fine'); ld.colSpan = 10;
+          var ld = el('td', 'fine'); ld.colSpan = 11;
           var ln = x.legacy_numbers;
           rich(ld, (x.legacy_note ? x.legacy_note + ' — ' : '') +
             'الأرقام القديمة: دخول ' + n(ln.entry, 3) + ' · وقف ' + n(ln.stop, 3) + ' · هدف ' + n(ln.target, 3) +
@@ -856,7 +859,7 @@
       box.appendChild(el('h3', 'sub-h', 'مراكز مفتوحة'));
       var t1 = el('table', 'tbl');
       t1.innerHTML = '<thead><tr><th>السهم</th><th>تاريخ الإشارة</th><th>دخول</th><th>وقف</th><th>هدف</th>' +
-        '<th>آخر إغلاق</th><th>عائد</th><th>بعيد عن الوقف</th><th>بعيد عن الهدف</th><th>الحالة</th></tr></thead>';
+        '<th>آخر سعر</th><th>آخر إغلاق</th><th>عائد</th><th>بعيد عن الوقف</th><th>بعيد عن الهدف</th><th>الحالة</th></tr></thead>';
       var b1 = el('tbody');
       pos.forEach(function (x) {
         var tr = el('tr');
@@ -865,6 +868,7 @@
         tr.appendChild(el('td', 'num', px(x.entry)));
         tr.appendChild(el('td', 'num', px(x.stop)));
         tr.appendChild(el('td', 'num', px(x.target)));
+        tr.appendChild(liveCell(x.ticker));
         tr.appendChild(el('td', 'num', px(x.close_now)));
         tr.appendChild(el('td', x.pnl_pct > 0 ? 'num up' : (x.pnl_pct < 0 ? 'num down' : 'num'), pct(x.pnl_pct)));
         tr.appendChild(el('td', 'num', x.distance_to_stop_pct == null ? '—' : n(x.distance_to_stop_pct, 2) + '٪'));
@@ -872,7 +876,7 @@
         var td = el('td'); td.appendChild(el('span', 'pill ' + statusKind(x.status), x.status || '—')); tr.appendChild(td);
         b1.appendChild(tr);
         var rr = el('tr', 'whyrow');
-        var rd = el('td', 'reason'); rd.colSpan = 10;
+        var rd = el('td', 'reason'); rd.colSpan = 11;
         rich(rd, x.exit_reason_ar || '');
         rr.appendChild(rd); b1.appendChild(rr);
       });
@@ -887,7 +891,7 @@
       box.appendChild(el('h3', 'sub-h', 'آخر صفقات مقفولة'));
       var t2 = el('table', 'tbl');
       t2.innerHTML = '<thead><tr><th>السهم</th><th>إشارة</th><th>إغلاق</th><th>دخول</th><th>خروج</th>' +
-        '<th>النتيجة</th><th>عائد</th><th>R</th><th>جلسات</th><th>سبب الخروج</th></tr></thead>';
+        '<th>آخر سعر</th><th>النتيجة</th><th>عائد</th><th>R</th><th>جلسات</th><th>سبب الخروج</th></tr></thead>';
       var b2 = el('tbody');
       closed.forEach(function (x) {
         var tr = el('tr');
@@ -896,6 +900,7 @@
         tr.appendChild(el('td', 'num', x.close_date || '—'));
         tr.appendChild(el('td', 'num', px(x.entry)));
         tr.appendChild(el('td', 'num', px(x.close_now)));
+        tr.appendChild(liveCell(x.ticker));
         var td = el('td'); td.appendChild(el('span', 'pill ' + statusKind(x.status), x.status || '—')); tr.appendChild(td);
         tr.appendChild(el('td', x.pnl_pct > 0 ? 'num up' : (x.pnl_pct < 0 ? 'num down' : 'num'), pct(x.pnl_pct)));
         tr.appendChild(el('td', x.outcome_r > 0 ? 'num up' : (x.outcome_r < 0 ? 'num down' : 'num'),
