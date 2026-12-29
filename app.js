@@ -1817,12 +1817,13 @@
       }
       var pb = main ? (parseFloat(getComputedStyle(main).paddingBottom) || 0) : 0;
       var h = Math.max(280, vh - top - fh - pb - 2);
-      pager.style.height = h + 'px';
-      var over = document.documentElement.scrollHeight - vh;
-      if (over > 0) {
-        h = Math.max(260, h - over - 1);
+      for (var k = 0; k < 3; k++) {
         pager.style.height = h + 'px';
+        var diff = document.documentElement.scrollHeight - vh;
+        if (Math.abs(diff) <= 1) break;
+        h = Math.max(240, h - diff);
       }
+      pager.style.height = h + 'px';
     }
     fit();
     window.addEventListener('resize', fit);
