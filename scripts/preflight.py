@@ -47,29 +47,27 @@ print('٣) مطابقة الموقع للمحرك')
 rc = BH.verify(prices)
 chk(rc == 0, 'مخرج الجسر = مخرج states.py')
 
-print('٣-ب) مطابقة الموقع للكارت')
+print('٣-ب) تناقض داخلي: نفس السهم بنفس الأرقام في كل الجداول')
 sig = json.load(open(os.path.join(ROOT, 'data/signal.json'), encoding='utf-8'))
-card_path = os.path.join(ROOT, 'data/card_rows.json')
-card = None
-try:
-    card = json.load(open(card_path, encoding='utf-8'))
-except Exception:
-    card = None
-if card is None:
-    chk(False, 'data/card_rows.json موجود (مخرج mk_v8)')
-else:
-    sig_rows = sig.get('signals') or []
-    chk(len(card) == len(sig_rows), 'عدد مرشحي الكارت (%d) = عدد الإشارات في الموقع (%d)' % (len(card), len(sig_rows)))
-    cmap = {c['t']: c for c in card}
-    bad = []
-    for r in sig_rows:
-        c = cmap.get(r['ticker'])
-        if not c:
-            bad.append('%s مش في الكارت' % r['ticker']); continue
-        for k_site, k_card in (('entry', 'entry'), ('stop', 'stop'), ('target', 'target'), ('risk', 'risk')):
-            if abs(float(r[k_site]) - float(c[k_card])) > 1e-9:
-                bad.append('%s %s: موقع %s ≠ كارت %s' % (r['ticker'], k_site, r[k_site], c[k_card]))
-    chk(not bad, 'أرقام الموقع = أرقام الكارت حرفيًا' + ('' if not bad else ': ' + ' · '.join(bad)))
+hist = json.load(open(os.path.join(ROOT, 'data/history.json'), encoding='utf-8'))
+live = json.load(open(os.path.join(ROOT, 'data/live.json'), encoding='utf-8'))
+d = sig.get('data_date')
+seen = {}
+bad = []
+for r in (sig.get('signals') or []):
+    seen.setdefault(r['ticker'], []).append(('إشارات', r))
+for h in (hist.get('entries') or []):
+    if h['date'] == d:
+        seen.setdefault(h['ticker'], []).append(('سجل', h))
+for it in (live.get('items') or []):
+    if 'entry' in it:
+        seen.setdefault(it['ticker'], []).append(('لحظي', it))
+for t, rows in seen.items():
+    vals = {(round(float(r['entry']), 4), round(float(r['stop']), 4), round(float(r['target']), 4))
+            for _, r in rows if 'entry' in r and 'stop' in r and 'target' in r}
+    if len(vals) > 1:
+        bad.append('%s: %s' % (t, ' · '.join('%s=%s' % (src, (r['entry'], r['stop'], r['target'])) for src, r in rows)))
+chk(not bad, 'مفيش سهم برقمين مختلفين في أي جدول' + ('' if not bad else ': ' + ' | '.join(bad)))
 watch = sig.get('watch')
 chk(watch is None or isinstance(watch, list), 'قسم المراقبة (لو موجود) ليستة من ملف التحليل')
 

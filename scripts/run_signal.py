@@ -116,22 +116,6 @@ def signal_row(r, verified, provisional):
                 verified=(r['t'] in verified), provisional=provisional)
 
 
-def run_card(day_label):
-    """بينادي مولّد الكارت بتاع المحرك (mk_v8.py) — نفس المصدر اللي بيطلع صورة الكارت.
-
-    الموقع مش بيحسب دخول/وقف/هدف بنفسه: بياخد الأرقام من `_rows.json` اللي المحرك كتبه.
-    """
-    env = dict(os.environ, PRICES=os.path.basename(EL.write_work_prices()),
-               STATES='states_today.json', QUALIFY='qualify_v9.json',
-               DAY=day_label, OUT='data/card', VER='v9')
-    p = subprocess.run([sys.executable, 'mk_v8.py'], cwd=ROOT, env=env,
-                       capture_output=True, text=True, timeout=600)
-    rows = load_json(os.path.join(WEB, 'card_rows.json'), None)
-    if p.returncode != 0 or rows is None:
-        raise RuntimeError('mk_v8 فشل: %s' % ((p.stderr or p.stdout or '')[-400:]))
-    return rows
-
-
 def update_history(entries, prices, date_iso, signals):
     """upsert: صف الإشارة في السجل بيتحدّث من نفس كائن الإشارة كل تشغيل.
 
@@ -266,20 +250,9 @@ def daily(now, today):
                          if r['state'] == 'دخول' and r.get('pattern') != pattern)
 
     payload = base_payload(now, 'daily')
-    # أرقام الكارت هي المرجع: نفس الملف اللي صورة الكارت بتتولد منه
-    try:
-        card = run_card(AR_MONTHS_DAY(today))
-    except Exception as e:
-        write_stale(now, 'daily', 'مولّد الكارت فشل (%s) — مش هنعرض أرقام من مصدر تاني' % str(e)[:160],
-                    prev, extra=extra)
-        return 0
-    chg = {r['t']: r.get('chg') for r in states}
-    verified_map = {r['t']: (r['t'] in verified) for r in states}
-    signals = [dict(ticker=c['t'], name=c['name'], close=c['px'], chg=chg.get(c['t']),
-                    entry=c['entry'], stop=c['stop'], target=c['target'], risk=c['risk'],
-                    conf=c.get('conf'), gap=c.get('gap'), to52=c.get('to52'), volr=c.get('volr'),
-                    verified=verified_map.get(c['t'], False), provisional=(today == data_date))
-               for c in card]
+    # القاعدة المعتمدة: دخول على إغلاق جلسة الاختراق · وقف ٥٪ · هدف 2R — من states.py مباشرة
+    signals = [signal_row(r, verified, today == data_date)
+               for r in states if r['state'] == 'دخول' and r.get('pattern') == pattern]
     entries = update_history(load_json(P_HISTORY, {'entries': []}).get('entries') or [], prices, today, signals)
     write_json(P_HISTORY, dict(updated=stamp_text(now), entries=list(reversed(entries))))
 
