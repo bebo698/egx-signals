@@ -194,6 +194,8 @@
 
   var ACTIVE_PROFILE = 'base_2r';
 
+  var V7 = null;
+
   function profileList(sig) { return (sig && sig.profiles) || []; }
 
   function activeProfile(sig) {
@@ -261,13 +263,14 @@
       return;
     }
     var t = el('table', 'tbl');
-    t.innerHTML = '<thead><tr><th>السهم</th><th>الاسم</th><th>إغلاق</th><th>دخول</th><th>وقف</th><th>هدف</th><th>مخاطرة</th><th>البيانات</th></tr></thead>';
+    t.innerHTML = '<thead><tr><th>السهم</th><th>الاسم</th><th>إغلاق</th><th>آخر سعر</th><th>دخول</th><th>وقف</th><th>هدف</th><th>مخاطرة</th><th>البيانات</th></tr></thead>';
     var tb = el('tbody');
     sigs.forEach(function (s) {
       var tr = el('tr');
       tr.appendChild(el('td', 'num', s.ticker));
       tr.appendChild(el('td', 'name', s.name));
       tr.appendChild(el('td', 'num', px(s.close)));
+      tr.appendChild(liveCell(s.ticker));
       tr.appendChild(el('td', 'num', px(s.entry)));
       tr.appendChild(el('td', 'num', px(s.stop)));
       tr.appendChild(el('td', 'num', px(s.target)));
@@ -289,7 +292,7 @@
       tb.appendChild(tr);
       if (s.why) {
         var sr = el('tr', 'whyrow');
-        var cell = el('td'); cell.colSpan = 8;
+        var cell = el('td'); cell.colSpan = 9;
         var w = el('div', 'why'); rich(w, s.why);
         cell.appendChild(w); sr.appendChild(cell); tb.appendChild(sr);
       }
@@ -297,6 +300,49 @@
     t.appendChild(tb);
     body.appendChild(t);
     rich($('sig-note'), 'كل الأرقام فوق منقولة زي ما هي من ملف التحليل (card_rows.json) — الموقع مش بيحسب دخول ولا وقف ولا هدف. الأرقام جنب كل نسبة هي عدد الصفقات اللي اتقاست عليها.');
+  }
+
+  /* ---------- عمود آخر سعر (من data/live.json — مفيش مصدر تاني) ---------- */
+  function liveItem(ticker) {
+    var l = window.__live;
+    if (!l || !l.items) return null;
+    for (var i = 0; i < l.items.length; i++) if (l.items[i].ticker === ticker) return l.items[i];
+    return null;
+  }
+  function hhmm(stamp) {
+    var m = String(stamp || '').match(/([0-9]{2}:[0-9]{2})/);
+    return m ? m[1] : '';
+  }
+  function liveCell(ticker) {
+    var td = el('td', 'num pxcell');
+    var l = window.__live || {}, it = liveItem(ticker);
+    if (!it || it.px == null) {
+      td.appendChild(el('b', 'pxv', '—'));
+      var s0 = el('span', 'pxmeta');
+      var noBar = false;
+      (V7 && V7.picks || []).forEach(function (x) { if (x.ticker === ticker && x.no_bar_today) noBar = true; });
+      s0.textContent = noBar ? 'مفيش شمعة النهاردة' : ((l.state && l.state !== 'ok') ? 'المصدر مش راد' : 'لسه مفيش سعر');
+      td.appendChild(s0);
+      return td;
+    }
+    td.appendChild(el('b', 'pxv', px(it.px)));
+    var meta = el('span', 'pxmeta');
+    var stamp = l.data_stamp_cairo || l.generated_at_cairo;
+    var kind, when;
+    if (l.state && l.state !== 'ok') {
+      kind = 'مش متحدّث'; when = hhmm(stamp); td.classList.add('stalepx');
+    } else if (l.session_open) {
+      kind = 'لحظي'; when = hhmm(stamp);
+      var t = String(l.data_stamp_cairo || '').split(' ');
+      var nowm = cairoNow(), mins = null;
+      if (t[1]) { var q = t[1].split(':'); mins = (nowm.hh * 60 + nowm.mm) - (+q[0] * 60 + +q[1]); }
+      if (mins != null && mins > 60) { kind = 'مش متحدّث'; td.classList.add('stalepx'); }
+    } else {
+      kind = 'إغلاق رسمي'; when = String(stamp || '').slice(5, 10) || hhmm(stamp);
+    }
+    meta.textContent = when ? when + ' · ' + kind : kind;
+    td.appendChild(meta);
+    return td;
   }
 
   function renderLiveCard(live, sig) {
@@ -353,7 +399,13 @@
   var LIVE_TIMER = null;
   function startLivePolling(sig) {
     function pull() {
-      getJSON('data/live.json').then(function (l) { renderLiveCard(l, sig); });
+      getJSON('data/live.json').then(function (l) {
+        if (!l) return;
+        window.__live = l;
+        try { renderLiveCard(l, sig); } catch (e) {}
+        try { renderProfiles(sig); } catch (e) {}
+        try { renderReview(sig, V7); } catch (e) {}
+      });
     }
     pull();
     if (LIVE_TIMER) clearInterval(LIVE_TIMER);
@@ -545,19 +597,91 @@
     box.appendChild(fn);
   }
 
-  function renderReview(sig) {
+  function renderReview(sig, v7) {
     var box = $('review'); if (!box) return;
+    box.innerHTML = '';
+    if (!v7 || !(v7.picks || []).length) {
+      var e0 = el('div', 'empty');
+      e0.appendChild(el('b', null, 'أسهم الجلسة لسه مش منزّلة.'));
+      e0.appendChild(document.createTextNode(' القسم ده بيعرض أسماء كارت الصبح ونتيجة كل اسم — الموقع مش بيحسب نتيجة بنفسه.'));
+      box.appendChild(e0);
+    } else {
+      var dt = $('rev-date');
+      if (dt) dt.textContent = '— ' + (v7.card_label || 'كارت الصبح') + ' · ' + arabicDate(v7.card_date);
+      if (v7.summary_ar) {
+        var smn = el('div', 'notice caveat');
+        rich(smn, v7.summary_ar);
+        box.appendChild(smn);
+      }
+      var t = el('table', 'tbl');
+      t.innerHTML = '<thead><tr><th>السهم</th><th>الدخول</th><th>الوقف</th><th>الهدف</th>' +
+        '<th>إغلاق النهاردة</th><th>آخر سعر</th><th>النهاردة</th></tr></thead>';
+      var tb = el('tbody');
+      (v7.picks || []).forEach(function (x) {
+        var tr = el('tr');
+        tr.appendChild(el('td', 'num', x.ticker));
+        tr.appendChild(el('td', 'num', px(x.entry)));
+        tr.appendChild(el('td', 'num', px(x.stop)));
+        tr.appendChild(el('td', 'num', px(x.target)));
+        tr.appendChild(el('td', 'num', px(x.close)));
+        tr.appendChild(liveCell(x.ticker));
+        var stc = el('td');
+        var kind = x.triggered === true ? 'wait' : (x.triggered === false ? 'tmo' : 'prov');
+        stc.appendChild(el('span', 'pill ' + kind, x.status_ar || '—'));
+        tr.appendChild(stc);
+        tb.appendChild(tr);
+        if (x.comment_ar) {
+          var cr = el('tr', 'whyrow');
+          var cd = el('td'); cd.colSpan = 7;
+          var cw = el('div', 'why'); rich(cw, x.comment_ar);
+          cd.appendChild(cw); cr.appendChild(cd); tb.appendChild(cr);
+        }
+      });
+      t.appendChild(tb); box.appendChild(t);
+
+      var cf = v7.counterfactual;
+      if (cf) {
+        box.appendChild(el('h3', 'sub-h', 'لو الدخول كان بإغلاق الجلسة السابقة'));
+        var ct = el('table', 'tbl cf-tbl');
+        ct.innerHTML = '<thead><tr><th>السهم</th><th>دخول بالإغلاق</th><th>نتيجة النهاردة</th></tr></thead>';
+        var cb = el('tbody');
+        (cf.rows || []).forEach(function (r) {
+          var tr = el('tr');
+          tr.appendChild(el('td', 'num', r.ticker));
+          tr.appendChild(el('td', 'num', px(r.entry)));
+          tr.appendChild(el('td', r.result_pct > 0 ? 'num up' : (r.result_pct < 0 ? 'num down' : 'num'),
+            r.result_pct == null ? '—' : pct(r.result_pct)));
+          cb.appendChild(tr);
+        });
+        ct.appendChild(cb); box.appendChild(ct);
+        var cfp = el('p', 'fine');
+        rich(cfp, (cf.rule_ar || '') + ' — ' + (cf.note_ar || ''));
+        box.appendChild(cfp);
+      }
+      if (v7.absent_ar) {
+        box.appendChild(el('h3', 'sub-h', 'ليه الخمسة مش في كارت النهاردة'));
+        var ab = el('p', 'fine');
+        rich(ab, v7.absent_ar);
+        box.appendChild(ab);
+      }
+      var src = el('p', 'fine');
+      rich(src, v7.source_ar || '');
+      box.appendChild(src);
+    }
+    renderEngineReview(sig);
+  }
+
+  function renderEngineReview(sig) {
+    var box = $('review-engine'); if (!box) return;
     box.innerHTML = '';
     var rv = sig.review;
     if (!rv) {
       var e0 = el('div', 'empty');
-      e0.appendChild(el('b', null, 'مراجعة الجلسة لسه مش منزّلة.'));
+      e0.appendChild(el('b', null, 'مراجعة المحرك لسه مش منزّلة.'));
       e0.appendChild(document.createTextNode(' بتظهر أول ما ملف التحليل يحمل بلوك review — الموقع مش بيحسب نتائج بنفسه.'));
       box.appendChild(e0);
       return;
     }
-    var dt = $('rev-date');
-    if (dt) dt.textContent = rv.last_session ? '— جلسة ' + arabicDate(rv.last_session) : '';
     var sm = rv.summary || {}, st = sig.stats || {};
 
     var cmp = el('div', 'rev-cmp');
@@ -687,7 +811,7 @@
       btn.setAttribute('aria-label', 'فتح أو قفل القسم');
       btn.appendChild(el('span', 'arw', '▾'));
       h.appendChild(btn);
-      var open = (state && typeof state[id] === 'boolean') ? state[id] : (id === 'prof-card');
+      var open = (state && typeof state[id] === 'boolean') ? state[id] : (id === 'review-card' || id === 'prof-card');
       sec.setAttribute('data-open', open ? '1' : '0');
       body.hidden = !open;
       btn.addEventListener('click', function () {
@@ -885,10 +1009,11 @@
   }
 
   /* ---------- التشغيل ---------- */
-  Promise.all([getJSON('data/signal.json'), getJSON('data/history.json'), getJSON('data/live.json')])
+  Promise.all([getJSON('data/signal.json'), getJSON('data/history.json'), getJSON('data/live.json'), getJSON('data/review_v7.json')])
     .then(function (r) {
       var sig = r[0] || { state: 'no_data', signals: [], watch: [], engine: {} };
-      var hist = r[1], live = r[2];
+      var hist = r[1], live = r[2], v7 = r[3];
+      V7 = v7;
       window.__live = live;
       function safe(fn, arg) { try { fn(arg); } catch (e) { if (window.console) console.error(e); } }
       safe(paintStatus, sig);
@@ -898,7 +1023,7 @@
       safe(function () { startLivePolling(sig); });
       safe(renderProfiles, sig);
       safe(renderWatch, sig);
-      safe(renderReview, sig);
+      safe(function () { renderReview(sig, v7); });
       safe(function () { renderHistory(hist, sig); });
       safe(renderStats, sig);
       safe(function () { bindCalc(sig); });

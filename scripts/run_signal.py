@@ -349,9 +349,27 @@ def intraday(now, today):
                           to_target_pct=round((s['target'] / px - 1) * 100, 2),
                           above_entry=px >= s['entry'], near_stop=(px / s['stop'] - 1) * 100 <= 1.0,
                           hit_target=px >= s['target']))
+    # أسهم جلسة اليوم (كارت الصبح) — نفس مصدر السعر، مش مصدر تاني
+    rv = load_json(os.path.join(ROOT, 'data', 'review_v7.json'), None) or {}
+    seen = {i['ticker'] for i in items}
+    for x in (rv.get('picks') or []):
+        t = x.get('ticker')
+        if not t or t in seen or x.get('no_bar_today'):
+            continue
+        d = table.get(t) or {}
+        px = d.get('last')
+        if not px:
+            continue
+        e, stp, tgt = x.get('entry'), x.get('stop'), x.get('target')
+        items.append(dict(ticker=t, name=d.get('name') or t, px=px, kind='session', level=None,
+                          vs_entry_pct=(round((px / e - 1) * 100, 2) if e else None),
+                          to_stop_pct=(round((px / stp - 1) * 100, 2) if stp else None),
+                          to_target_pct=(round((tgt / px - 1) * 100, 2) if tgt else None)))
+    for i in items:
+        i.setdefault('kind', 'candidate')
     live['items'] = items
     write_json(P_LIVE, live)
-    print('LIVE ok · %d إشارة · مصدر %s' % (len(items), res['source']))
+    print('LIVE ok · %d سعر · مصدر %s' % (len(items), res['source']))
     return 0
 
 

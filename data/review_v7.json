@@ -1,0 +1,122 @@
+{
+ "schema": "review_v7/1",
+ "card_label": "كارت الصبح v7",
+ "card_date": "2026-12-29",
+ "source_ar": "أرقام مراجعة كارت الصبح (v7) — منقولة زي ما هي من ملف التحليل، والموقع مش بيحسب أي نتيجة بنفسه.",
+ "picks": [
+  {
+   "ticker": "MBSC",
+   "entry": 320.34,
+   "stop": 309.59,
+   "target": 341.83,
+   "triggered": false,
+   "high": 320.0,
+   "close": 316.98,
+   "miss_pct": 0.1,
+   "open_pct": null,
+   "after_cost_pct": null,
+   "high52": 460.0,
+   "below_high_pct": -31.1,
+   "status_ar": "متفعّلتش",
+   "comment_ar": "النقطة كانت 320.34 وأعلى ما وصل 320.00، فارق ٠.١٪ وضاعت الجلسة كلها. بقاعدة الإغلاق كان دخل من 315.54 وقفل 316.98، يعني كان كسبان."
+  },
+  {
+   "ticker": "CLHO",
+   "entry": 13.59,
+   "stop": 12.08,
+   "target": 16.61,
+   "triggered": null,
+   "high": null,
+   "close": null,
+   "miss_pct": null,
+   "open_pct": null,
+   "after_cost_pct": null,
+   "high52": 18.32,
+   "below_high_pct": -27.0,
+   "status_ar": "مش متقيّمة",
+   "comment_ar": "مفيش شمعة ٢٩ ديسمبر في البيانات لسه، فمش هحسبه ولا هديله نتيجة لحد ما تيجي.",
+   "no_bar_today": true
+  },
+  {
+   "ticker": "OIH",
+   "entry": 1.568,
+   "stop": 1.465,
+   "target": 1.774,
+   "triggered": true,
+   "high": null,
+   "close": 1.56,
+   "miss_pct": null,
+   "open_pct": -0.51,
+   "after_cost_pct": -0.81,
+   "high52": 2.17,
+   "below_high_pct": -28.1,
+   "status_ar": "اتنفذت — مفتوحة",
+   "comment_ar": "دخل 1.568 وقفل 1.560، سالب ٠.٥١٪، والوقف 1.465 لسه بعيد 6.6٪ فالصفقة متماسكة."
+  },
+  {
+   "ticker": "HELI",
+   "entry": 6.532,
+   "stop": 5.96,
+   "target": 7.676,
+   "triggered": false,
+   "high": 6.51,
+   "close": 6.4,
+   "miss_pct": 0.3,
+   "open_pct": null,
+   "after_cost_pct": null,
+   "high52": 8.5,
+   "below_high_pct": -24.7,
+   "status_ar": "متفعّلتش",
+   "comment_ar": "نفس الحكاية: النقطة 6.532 وأعلى 6.510، ٠.٣٪ بس."
+  },
+  {
+   "ticker": "GBCO",
+   "entry": 19.35,
+   "stop": 18.14,
+   "target": 21.78,
+   "triggered": true,
+   "high": null,
+   "close": 19.3,
+   "miss_pct": null,
+   "open_pct": -0.26,
+   "after_cost_pct": -0.56,
+   "high52": 33.28,
+   "below_high_pct": -42.0,
+   "status_ar": "اتنفذت — مفتوحة",
+   "comment_ar": "دخل 19.35 وقفل 19.30، سالب ٠.٢٦٪، والوقف 18.14 بعيد 6.3٪."
+  }
+ ],
+ "summary_ar": "خمسة أسماء من كارت الصبح. مفيش واحد فيهم لمس الهدف ولا الوقف النهاردة — ٢ اتنفذوا ولسه مفتوحين، ٢ فاتوا بفارق ٠.١٪ و٠.٣٪، و١ لسه من غير شمعة. الأسماء دي مش مراكز مفتوحة على الموقع — دي أسماء الجلسة ونتيجتها.",
+ "absent_ar": "الخمسة مش في كارت v9.8 لأنهم كلهم واقفين تحت قمة ٥٢ أسبوع: MBSC −31.1٪ (القمة 460.00) · CLHO −27.0٪ (18.32) · OIH −28.1٪ (2.17) · HELI −24.7٪ (8.50) · GBCO −42.0٪ (33.28) — والشرط الأول في النموذج الحالي اختراق قمة ٥٢ أسبوع. كانوا مؤهلين في v7 بأنماط تانية (دايفرجنس RSI · شمعة ابتلاع · قاع مزدوج)، مش بفلتر أوسع.",
+ "counterfactual": {
+  "rule_ar": "لو الدخول كان بإغلاق ٢٨ ديسمبر بدل تأكيد الاختراق (قاعدة v9.8: الدخول = إغلاق الجلسة)",
+  "note_ar": "مفيش صفقة ضاعت بسبب الـ0.1٪ — النتيجة النهاردة كانت هتكون: MBSC +0.46٪ · CLHO مش متقيّمة · OIH 0.00٪ · HELI −0.62٪ · GBCO +0.78٪",
+  "rows": [
+   {
+    "ticker": "MBSC",
+    "entry": 315.54,
+    "result_pct": 0.46
+   },
+   {
+    "ticker": "CLHO",
+    "entry": 13.38,
+    "result_pct": null
+   },
+   {
+    "ticker": "OIH",
+    "entry": 1.56,
+    "result_pct": 0.0
+   },
+   {
+    "ticker": "HELI",
+    "entry": 6.44,
+    "result_pct": -0.62
+   },
+   {
+    "ticker": "GBCO",
+    "entry": 19.15,
+    "result_pct": 0.78
+   }
+  ]
+ }
+}

@@ -1,11 +1,26 @@
 {
- "generated_at_cairo": "2026-12-29 18:04",
+ "generated_at_cairo": "2026-12-29 18:21",
  "attempts": [],
  "session_open": false,
  "state": "ok",
  "source": "eac-finance.com",
  "data_stamp_cairo": "2026-12-29 14:29:59",
  "items": [
+  {
+   "ticker": "ICFC",
+   "name": "International Company For Fertilizers & Chemicals",
+   "px": 30.49,
+   "level": 29.98,
+   "vs_level_pct": 1.7,
+   "above_level": true,
+   "vs_entry_pct": 0.0,
+   "to_stop_pct": 5.25,
+   "to_target_pct": 10.0,
+   "above_entry": true,
+   "near_stop": false,
+   "hit_target": false,
+   "kind": "candidate"
+  },
   {
    "ticker": "AIFI",
    "name": "Atlas For Investment and Food Industries",
@@ -18,21 +33,48 @@
    "to_target_pct": 10.0,
    "above_entry": true,
    "near_stop": false,
-   "hit_target": false
+   "hit_target": false,
+   "kind": "candidate"
   },
   {
-   "ticker": "ICFC",
-   "name": "International Company For Fertilizers",
-   "px": 30.49,
-   "level": 29.98,
-   "vs_level_pct": 1.7,
-   "above_level": true,
-   "vs_entry_pct": 0.0,
-   "to_stop_pct": 5.25,
-   "to_target_pct": 10.0,
-   "above_entry": true,
-   "near_stop": false,
-   "hit_target": false
+   "ticker": "MBSC",
+   "name": "Misr Beni Suef Cement",
+   "px": 316.98,
+   "kind": "session",
+   "level": null,
+   "vs_entry_pct": -1.05,
+   "to_stop_pct": 2.39,
+   "to_target_pct": 7.84
+  },
+  {
+   "ticker": "OIH",
+   "name": "Orascom Investment Holding",
+   "px": 1.56,
+   "kind": "session",
+   "level": null,
+   "vs_entry_pct": -0.51,
+   "to_stop_pct": 6.48,
+   "to_target_pct": 13.72
+  },
+  {
+   "ticker": "HELI",
+   "name": "Heliopolis Housing",
+   "px": 6.4,
+   "kind": "session",
+   "level": null,
+   "vs_entry_pct": -2.02,
+   "to_stop_pct": 7.38,
+   "to_target_pct": 19.94
+  },
+  {
+   "ticker": "GBCO",
+   "name": "GB Corp",
+   "px": 19.3,
+   "kind": "session",
+   "level": null,
+   "vs_entry_pct": -0.26,
+   "to_stop_pct": 6.39,
+   "to_target_pct": 12.85
   }
  ]
 }

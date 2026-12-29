@@ -364,3 +364,10 @@ td.reason { font-size: 12px; color: var(--muted); min-width: 190px; }
   .rev-cmp { grid-template-columns: 1fr; }
   .rev-val { font-size: 19px; }
 }
+
+/* ---------- عمود آخر سعر ---------- */
+td.pxcell { white-space: nowrap; }
+td.pxcell .pxv { display: block; font-weight: 700; }
+td.pxcell .pxmeta { display: block; font-size: 10.5px; color: var(--muted); margin-top: 1px; }
+td.pxcell.stalepx .pxv { color: var(--amber); }
+td.pxcell.stalepx .pxmeta { color: var(--amber); }
