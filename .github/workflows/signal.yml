@@ -125,11 +125,15 @@ jobs:
         id: publish
         if: always() && steps.gate.outputs.mode != 'skip'
         continue-on-error: true
+        env:
+          DATA_REPO_TOKEN: ${{ secrets.DATA_REPO_TOKEN }}
         run: |
-          if [ ! -d /tmp/datarepo ]; then
-            echo "مفيش ريبو داتا — تخطي النشر" | tee -a /tmp/run.log
-            exit 0
-          fi
+          set -e
+          echo "== publish $(date -u +%Y-%m-%dT%H:%MZ)"
+          if [ -z "$DATA_REPO_TOKEN" ]; then echo "مفيش DATA_REPO_TOKEN"; exit 1; fi
+          echo "طول التوكن: ${#DATA_REPO_TOKEN}"
+          rm -rf /tmp/datarepo
+          git clone "https://x-access-token:${DATA_REPO_TOKEN}@github.com/bebo698/egx-signals-data.git" /tmp/datarepo
           mkdir -p /tmp/datarepo/lessons
           for f in live.json last_run.json signal.json history.json review_v7.json spike_research.json spike_candidates.json lessons.json; do
             if [ -f "data/$f" ]; then cp "data/$f" "/tmp/datarepo/$f"; fi
@@ -144,14 +148,16 @@ jobs:
             exit 0
           fi
           git commit -q -m "data: $(date -u +%Y-%m-%dT%H:%MZ)"
-          git push -q origin main && echo "الداتا اتنشرت"
+          git push origin main
+          echo "الداتا اتنشرت"
 
       - name: إبلاغ لو نشر الداتا فشل
         if: always() && steps.publish.outcome == 'failure'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          BODY="$(tail -40 /tmp/run.log 2>/dev/null || echo 'مفيش لوج')"
+          BODY="$(tail -60 /tmp/run.log 2>/dev/null || echo 'مفيش لوج')"
+          echo "$BODY"
           gh issue create --title "نشر الداتا فشل — $(date -u +%Y-%m-%dT%H:%MZ)" --body "$BODY" || true
 
       - name: فشل الـjob لو المحرك فشل

@@ -56,7 +56,7 @@
   }
   /* كل الداتا بتيجي من ريبو الداتا العام — مش من ريبو الموقع.
      عشان كده commit الداتا مش بيعمل build على Vercel. */
-  var DATA_BASE = 'https://raw.githubusercontent.com/bebo698/egx-signals-data/main/';
+  var DATA_BASE = '';  /* ريبو الداتا لسه فاضي — الموقع بيقرا من data/ المحلي لحد ما الداتا تتنشر فعلاً */
   function assetUrl(path) {
     if (!path) return path;
     if (DATA_BASE && path.indexOf('data/') === 0) return DATA_BASE + path.slice(5);
