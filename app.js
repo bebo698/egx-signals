@@ -303,8 +303,12 @@
       body.appendChild(emp);
       return;
     }
+    var hasRes = sigs.some(function (x) { return x.resistance != null; });
+    var ncol = 9 + (hasRes ? 2 : 0);
     var t = el('table', 'tbl');
-    t.innerHTML = '<thead><tr><th>السهم</th><th>الاسم</th><th>إغلاق</th><th>آخر سعر</th><th>دخول</th><th>وقف</th><th>هدف</th><th>مخاطرة</th><th>البيانات</th></tr></thead>';
+    t.innerHTML = '<thead><tr><th>السهم</th><th>الاسم</th><th>إغلاق</th><th>آخر سعر</th><th>دخول</th><th>وقف</th><th>هدف</th>' +
+      (hasRes ? '<th>المقاومة فوقه</th><th>الإبطال</th>' : '') +
+      '<th>مخاطرة</th><th>البيانات</th></tr></thead>';
     var tb = el('tbody');
     sigs.forEach(function (s) {
       var tr = el('tr');
@@ -315,6 +319,10 @@
       tr.appendChild(el('td', 'num', px(s.entry)));
       tr.appendChild(el('td', 'num', px(s.stop)));
       tr.appendChild(el('td', 'num', px(s.target)));
+      if (hasRes) {
+        tr.appendChild(el('td', 'num', s.resistance == null ? '—' : px(s.resistance)));
+        tr.appendChild(el('td', 'fine', s.level == null ? '—' : 'إغلاق تحت ' + n(s.level, 3)));
+      }
       var riskV = (s.risk != null) ? s.risk : act.stop_pct;
       tr.appendChild(el('td', 'num', riskV == null ? '—' : n(riskV, 1) + '%'));
       var tdd = el('td');
@@ -328,9 +336,17 @@
       tb.appendChild(tr);
       if (s.why) {
         var sr = el('tr', 'whyrow');
-        var cell = el('td'); cell.colSpan = 9;
+        var cell = el('td'); cell.colSpan = ncol;
         var w = el('div', 'why'); rich(w, s.why);
-        cell.appendChild(w); sr.appendChild(cell); tb.appendChild(sr);
+        cell.appendChild(w);
+        if (s.resistance != null) {
+          var rl = el('div', 'fine riskline');
+          rich(rl, 'الوقف ' + (riskV == null ? '—' : n(riskV, 1) + '٪') +
+            ' · المقاومة فوقه ' + (s.resistance_pct == null ? '' : n(s.resistance_pct, 1) + '٪ ') + 'عند ' + n(s.resistance, 3) +
+            ' · الإبطال: إغلاق تحت ' + (s.level == null ? '—' : n(s.level, 3)));
+          cell.appendChild(rl);
+        }
+        sr.appendChild(cell); tb.appendChild(sr);
       }
     });
     t.appendChild(tb);
