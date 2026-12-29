@@ -610,6 +610,9 @@
         stt.appendChild(el('span', 'pill tmo', 'لسه تحت التأكيد'));
       }
       tr.appendChild(stt);
+      if (tr.children.length !== cols.length) {
+        if (window.console) console.error('spike candidates: cells ' + tr.children.length + ' != headers ' + cols.length);
+      }
       tb.appendChild(tr);
     });
     t.appendChild(tb);
@@ -1386,11 +1389,9 @@
     (sc.rows || []).forEach(function (r) {
       var tr = el('tr', r.ambiguous ? 'ambig' : '');
       tr.appendChild(el('td', 'num', i(r.rank)));
-      var tc = el('td', 'num');
-      tc.appendChild(el('b', null, r.ticker || ''));
-      tr.appendChild(tc);
       var nd = el('td', 'name');
-      nd.appendChild(document.createTextNode(r.name || ''));
+      nd.appendChild(el('b', 'tk', r.ticker || ''));
+      nd.appendChild(document.createTextNode(' ' + (r.name || '')));
       if (r.ambiguous) {
         var ap = el('span', 'pill amb', 'اجتهاد');
         if (sc.ambiguous_note_ar) ap.title = sc.ambiguous_note_ar;
