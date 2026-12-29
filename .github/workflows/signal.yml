@@ -110,6 +110,16 @@ jobs:
           print('wrote', p)
           PY
 
+      # تنبيه تليجرام عند لمس سعر التأكيد — بيشتغل بس لما الـsecrets موجودين،
+      # وبيبعت في نفس الرن اللي لمس فيه السعر، مش على شيدول تاني.
+      - name: تنبيه تليجرام عند لمس التأكيد
+        if: always() && steps.gate.outputs.mode != 'skip'
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 scripts/notify_telegram.py 2>&1 | tee -a /tmp/run.log
+
       - name: تسجيل النتيجة في الريبو
         if: always() && steps.gate.outputs.mode != 'skip'
         run: |
