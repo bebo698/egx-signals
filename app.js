@@ -338,7 +338,9 @@
       if (t[1]) { var q = t[1].split(':'); mins = (nowm.hh * 60 + nowm.mm) - (+q[0] * 60 + +q[1]); }
       if (mins != null && mins > 60) { kind = 'مش متحدّث'; td.classList.add('stalepx'); }
     } else {
-      kind = 'إغلاق رسمي'; when = String(stamp || '').slice(5, 10) || hhmm(stamp);
+      kind = 'إغلاق رسمي';
+      var dp = String(stamp || '').slice(5, 10).split('-');
+      when = dp.length === 2 ? (dp[1] + '/' + dp[0]) : hhmm(stamp);
     }
     meta.textContent = when ? when + ' · ' + kind : kind;
     td.appendChild(meta);
