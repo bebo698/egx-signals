@@ -202,15 +202,18 @@ def daily(now, today):
 
     from bibo import fetch as BF
     last_bar = max((r[-1][0] for r in prices.values() if r), default='')
-    if last_bar < today:
+    added_today = last_bar < today
+    if added_today:
         added, skipped, _d, stale_rows = BF.append_bar(prices_path=EL.PRICES, date=today, table=res['table'])
         print('بار: اتضاف %d · اتجاهل %d · قديم %d' % (added, skipped, stale_rows))
         prices = EL.load_prices()
 
     states = run_states()
     _q, pattern, _info = EL.qualify_info()
+    verified = set((load_json(os.path.join(ROOT, 'official42.json'), {}) or {}).keys())
     signals = [dict(ticker=r['t'], name=r['name'], close=r['px'], chg=r['chg'], entry=r['entry'],
-                    stop=r['stop'], target=r['target'], risk=r['risk'])
+                    stop=r['stop'], target=r['target'], risk=r['risk'],
+                    verified=(r['t'] in verified), provisional=(today == data_date))
                for r in states if r['state'] == 'دخول' and r.get('pattern') == pattern]
     counts = {}
     for r in states:
@@ -223,7 +226,10 @@ def daily(now, today):
     payload = base_payload(now, 'daily')
     cfg = load_json(P_CONFIG, {})
     payload.update(state='ok', stale_reason=None, data_date=today, signals=signals,
-                   watch=EL.near_breakout(prices, today, pattern), counts=counts,
+                   watch=[w for w in EL.near_breakout(prices, today, pattern)
+                          if w['t'] not in {x['ticker'] for x in signals}], counts=counts,
+                   scan=dict(universe=len(prices), evaluated=len(states), excluded=sorted(EL.excluded()),
+                             verified_count=len(verified)),
                    engine=dict(version=cfg.get('version'), pattern=pattern, config=cfg,
                                universe=len(prices), evaluated=len(states)),
                    history=history_summary(entries), last_good=None)

@@ -65,11 +65,11 @@
     var now = cairoNow(), mins = now.hh * 60 + now.mm, isSess = SESSION_DAYS.indexOf(now.wd) >= 0;
     if (!sig) return { level: 'bad', text: 'ملف النتيجة مش موجود' };
     if (sig.state !== 'ok') {
-      return {
-        level: 'bad',
-        text: 'بيانات النهاردة مش متاحة' + (sig.data_date ? ' — آخر تحديث: ' + sig.data_date : '') +
-          (sig.stale_reason ? ' · ' + sig.stale_reason : '')
-      };
+      var why = sig.stale_reason || '';
+      var dd = (sig.last_good && sig.last_good.data_date) || sig.data_date;
+      var head = 'بيانات النهاردة مش متاحة';
+      if (dd && why.indexOf(dd) === -1) head += ' — آخر تحديث: ' + dd;
+      return { level: 'bad', text: why ? head + ' · ' + why : head };
     }
     if (sig.data_date !== now.date) {
       if (isSess && mins >= 15 * 60) {
@@ -101,7 +101,7 @@
     var h = cfg.hero || {}, m = cfg.measured || {};
     $('hero-r').textContent = h.expectancy_r != null ? n(h.expectancy_r, 2) + 'R' : '—';
     if (h.r_per_year != null) {
-      rich($('hero-line'), n(h.r_per_year, 0) + 'R في السنة · ' + (h.annual_at_1pct || '—') +
+      rich($('hero-line'), n(h.r_per_year, 0) + 'R في السنة (تقديري) · ' + (h.annual_at_1pct || '—') +
         ' سنويًا بمخاطرة 1% · ' + (h.annual_at_half_pct || '—') + ' بمخاطرة 0.5%');
     } else { $('hero-line').textContent = '—'; }
     $('hero-note').textContent = h.note || '';
@@ -109,20 +109,24 @@
     if (cov.verified != null) {
       rich($('coverage'), cov.verified + ' من ' + cov.universe + ' سهم متحققين · ' + arabicDate(cfg.as_of));
     }
-    $('upd-time').textContent = sig.generated_at_cairo || '—';
+    var lg = sig.last_good;
+    var staleNow = sig.state !== 'ok';
+    $('upd-time').textContent = (staleNow && lg && lg.generated_at_cairo) ? lg.generated_at_cairo : (sig.generated_at_cairo || '—');
     var meta = [];
-    if (sig.data_stamp_cairo) meta.push('بيانات الجلسة: ' + sig.data_stamp_cairo);
-    if (sig.source) meta.push('المصدر: ' + sig.source);
+    var stamp = (staleNow && lg && lg.data_stamp_cairo) ? lg.data_stamp_cairo : sig.data_stamp_cairo;
+    if (stamp) meta.push('بيانات الجلسة: ' + stamp);
+    var src = (staleNow && lg && lg.source) ? lg.source : sig.source;
+    if (src) meta.push('المصدر: ' + src);
+    if (staleNow && sig.generated_at_cairo) meta.push('آخر محاولة: ' + sig.generated_at_cairo);
     rich($('upd-meta'), meta.join(' · '));
     var live = window.__live;
-    var openNow = live && live.session_open;
-    $('sess-state').textContent = openNow ? 'مفتوحة' : 'مقفلة';
+    var sigs = (staleNow && lg && lg.signals) ? lg.signals : (sig.signals || []);
+    $('sess-state').textContent = sigs.length ? String(sigs.length) : '0';
+    var scan = sig.scan || {};
     var sm = [];
-    if (sig.counts) {
-      var c = sig.counts;
-      sm.push('دخول ' + (c['دخول'] || 0) + ' · مراقبة ' + (c['مراقبة'] || 0) + ' · ممنوع ' + (c['ممنوع'] || 0));
-    }
-    if (sig.engine && sig.engine.universe) sm.push('الكون: ' + sig.engine.universe + ' سهم');
+    sm.push('إشارة على النمط المؤهل');
+    if (scan.evaluated) sm.push('من ' + scan.evaluated + ' سهم اتفحصوا');
+    if (live && live.session_open) sm.push('الجلسة مفتوحة دلوقتي');
     rich($('sess-meta'), sm.join(' · '));
   }
 
@@ -150,9 +154,40 @@
     });
   }
 
+  function renderClass(sig) {
+    var lg = sig.last_good;
+    var staleNow = sig.state !== 'ok';
+    var counts = (staleNow && lg && lg.counts) ? lg.counts : (sig.counts || {});
+    var scan = sig.scan || {};
+    var defs = [
+      ['دخول', 'النمط اتحقق وعدّى كل فلاتر التنفيذ'],
+      ['مراقبة', 'قريب من مستوى (متوسط ٢٠ · قمة ٥٢ أسبوع · إعادة اختبار) من غير نمط كامل'],
+      ['لا نمط', 'مفيش نمط ومفيش حاجة قريبة'],
+      ['ممنوع', 'فيه نمط بس وقع في فلتر تنفيذ — مش معناه إن السهم وحش']
+    ];
+    var total = 0, box = $('buckets');
+    box.innerHTML = '';
+    defs.forEach(function (d) {
+      var v = counts[d[0]] || 0;
+      total += v;
+      var b = el('div', 'bucket' + (v ? '' : ' zero'));
+      b.appendChild(el('div', 'k', d[0]));
+      b.appendChild(el('b', null, String(v)));
+      b.appendChild(el('div', 'm', d[1]));
+      box.appendChild(b);
+    });
+    var note = 'المجموع ' + total + ' سهم';
+    if (scan.universe) note += ' = الكون ' + scan.universe;
+    if (scan.excluded && scan.excluded.length) note += ' ناقص ' + scan.excluded.join(' · ') + ' (مستثنى بقرار صاحبه)';
+    note += '. الأرقام دي لآخر جلسة، مش لكل يوم بيفضل كده.';
+    $('cls-total').textContent = scan.evaluated ? '— ' + scan.evaluated + ' سهم اتفحصوا' : '';
+    rich($('cls-note'), note);
+  }
+
   function renderSignals(sig) {
     var box = $('signals'); box.innerHTML = '';
-    var sigs = sig.signals || [];
+    var lg = sig.last_good;
+    var sigs = (sig.state !== 'ok' && lg && lg.signals) ? lg.signals : (sig.signals || []);
     $('sig-date').textContent = sig.data_date ? '— جلسة ' + arabicDate(sig.data_date) : '';
     if (!sigs.length) {
       var e = el('div', 'empty');
@@ -162,7 +197,7 @@
       return;
     }
     var t = el('table', 'tbl');
-    t.innerHTML = '<thead><tr><th>السهم</th><th>الاسم</th><th>إغلاق</th><th>تغير اليوم</th><th>دخول</th><th>وقف</th><th>هدف</th><th>مخاطرة</th></tr></thead>';
+    t.innerHTML = '<thead><tr><th>السهم</th><th>الاسم</th><th>إغلاق</th><th>تغير اليوم</th><th>دخول</th><th>وقف</th><th>هدف</th><th>مخاطرة</th><th>البيانات</th></tr></thead>';
     var tb = el('tbody');
     sigs.forEach(function (s) {
       var tr = el('tr');
@@ -174,11 +209,16 @@
       tr.appendChild(el('td', 'num', px(s.stop)));
       tr.appendChild(el('td', 'num', px(s.target)));
       tr.appendChild(el('td', 'num', n(s.risk, 1) + '%'));
+      var tdd = el('td');
+      if (s.provisional) tdd.appendChild(el('span', 'pill prov', 'أولية'));
+      tdd.appendChild(document.createTextNode(' '));
+      tdd.appendChild(el('span', 'pill ver', s.verified ? 'بيانات متحققة' : 'بيانات غير متحققة'));
+      tr.appendChild(tdd);
       tb.appendChild(tr);
     });
     t.appendChild(tb);
     box.appendChild(t);
-    rich($('sig-note'), 'الدخول على إغلاق جلسة الاختراق · الوقف أدنى قاع في آخر ٥ جلسات · الهدف ضِعف المخاطرة · أقصى مدة ١٥ جلسة.');
+    rich($('sig-note'), 'الدخول على إغلاق جلسة الاختراق · الوقف أدنى قاع في آخر ٥ جلسات · الهدف ضِعف المخاطرة · أقصى مدة ١٥ جلسة. «أولية» معناها إن الإشارة لسه على بيانات آخر جلسة ومحتاجة تحقق؛ و«بيانات متحققة» معناها إن سلسلة السهم دي اتراجعت من الملفات الرسمية (٤٢ من ١٢٩).');
   }
 
   function renderLive(live) {
@@ -204,24 +244,47 @@
 
   function renderWatch(sig) {
     var box = $('watch'); box.innerHTML = '';
-    var w = sig.watch || [];
-    if (!w.length) {
-      box.appendChild(el('div', 'empty', 'مفيش سهم عدّى الفلاتر وجوّه ٤٪ من قمة ٢٥٢ جلسة في الجلسة دي.'));
+    var items = sig.watch || [];
+    var ready = items.filter(function (x) { return x.ready && x.gap <= 4; });
+    if (ready.length) {
+      var t = el('table', 'tbl');
+      t.innerHTML = '<thead><tr><th>السهم</th><th>الاسم</th><th>السعر</th><th>المسافة للقمة</th><th>فوليوم / متوسطه</th></tr></thead>';
+      var tb = el('tbody');
+      ready.forEach(function (x) {
+        var tr = el('tr');
+        tr.appendChild(el('td', 'num', x.t));
+        tr.appendChild(el('td', 'name', x.name));
+        tr.appendChild(el('td', 'num', px(x.px)));
+        tr.appendChild(el('td', 'num', n(x.gap, 2) + '%'));
+        tr.appendChild(el('td', 'num', x.volr == null ? '—' : n(x.volr, 2) + '×'));
+        tb.appendChild(tr);
+      });
+      t.appendChild(tb); box.appendChild(t);
       return;
     }
-    var t = el('table', 'tbl');
-    t.innerHTML = '<thead><tr><th>السهم</th><th>الاسم</th><th>السعر</th><th>المسافة للقمة</th><th>فوليوم / متوسطه</th></tr></thead>';
-    var tb = el('tbody');
-    w.forEach(function (x) {
+    if (!items.length) {
+      box.appendChild(el('div', 'empty', 'مفيش سهم جوّه ٨٪ من قمة ٢٥٢ جلسة في الجلسة دي.'));
+      return;
+    }
+    var intro = el('p', 'fine');
+    rich(intro, items.length + ' سهم جوّه ٨٪ من قمة ٢٥٢ جلسة، ومفيش واحد فيهم عدّى كل فلاتر التنفيذ. أقربهم:');
+    box.appendChild(intro);
+    var t2 = el('table', 'tbl');
+    t2.innerHTML = '<thead><tr><th>السهم</th><th>الاسم</th><th>السعر</th><th>المسافة للقمة</th><th>فوليوم / متوسطه</th><th>اللي ناقصه</th></tr></thead>';
+    var tb2 = el('tbody');
+    items.slice(0, 5).forEach(function (x) {
       var tr = el('tr');
       tr.appendChild(el('td', 'num', x.t));
       tr.appendChild(el('td', 'name', x.name));
       tr.appendChild(el('td', 'num', px(x.px)));
       tr.appendChild(el('td', 'num', n(x.gap, 2) + '%'));
       tr.appendChild(el('td', 'num', x.volr == null ? '—' : n(x.volr, 2) + '×'));
-      tb.appendChild(tr);
+      var td = el('td', 'name');
+      rich(td, (x.fails && x.fails.length) ? x.fails[0].replace(/\s*—\s*فلتر تنفيذ/, '') : '—');
+      tr.appendChild(td);
+      tb2.appendChild(tr);
     });
-    t.appendChild(tb); box.appendChild(t);
+    t2.appendChild(tb2); box.appendChild(t2);
   }
 
   function renderHistory(hist, sig) {
@@ -274,7 +337,7 @@
       ['أفضلية النمط على EGX30 في 3 جلسات', pct(m.edge_3d_pct), 't = ' + n(m.t, 2)],
       ['عدد الإشارات من 2018 إلى 2026', i(m.signals), ''],
       ['صفقات بعد فلتر 5 مليون', i(m.qualified_trades), ''],
-      ['إشارات في السنة', i(m.signals_per_year), ''],
+      ['إشارات في السنة', i(m.signals_per_year), 'تقديري — تحت المراجعة'],
       ['نسبة الوصول للهدف', n(m.win_rate_pct, 1) + '%', 'على الصفقات المكتملة ' + n(m.win_rate_completed_pct, 1) + '%'],
       ['التوقع المقيس', pct(m.expectancy_pct), n(m.expectancy_r, 3) + 'R'],
       ['أفضلية 2018 إلى 2021', m.periods ? pct(m.periods['2018_21']) : '—', ''],
@@ -316,6 +379,7 @@
       window.__live = live;
       paintStatus(sig, live);
       renderHero(sig);
+      renderClass(sig);
       renderRule(sig.engine && sig.engine.config);
       renderLive(live);
       renderSignals(sig);

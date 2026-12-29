@@ -140,8 +140,11 @@ def states_on(prices, date_iso):
     return out
 
 
-def near_breakout(prices, date_iso, pattern_name, max_gap=4.0):
-    """أسهم عدّت فلاتر التنفيذ وسعرها جوّه max_gap٪ من أعلى قمة ٢٥٢ جلسة — مراقبة، مش إشارة."""
+def near_breakout(prices, date_iso, pattern_name, max_gap=8.0):
+    """أسهم قريبة من قمة ٢٥٢ جلسة، ومعاها سبب إنها مش إشارة.
+
+    بيرجع [{t, name, px, gap, volr, fails, ready}] — ready = عدّى كل فلاتر التنفيذ.
+    """
     PT = patterns_mod()
     sub = {}
     for t, rows in prices.items():
@@ -165,15 +168,15 @@ def near_breakout(prices, date_iso, pattern_name, max_gap=4.0):
         if not hi:
             continue
         gap = (hi / X['c'][i] - 1) * 100
-        if not (0 <= gap <= max_gap):
+        if gap > max_gap:
             continue
         m = metrics(t)
-        if not m or check(m):
-            continue
+        fails = check(m) if m else ['مفيش بيانات كفاية']
         v20 = X['v20'][i]
         out.append(dict(t=t, name=ns['NAME'].get(t, t), px=X['c'][i], gap=round(gap, 2),
-                        volr=round(X['v'][i] / v20, 2) if v20 else None))
-    out.sort(key=lambda x: x['gap'])
+                        volr=round(X['v'][i] / v20, 2) if v20 else None,
+                        fails=fails[:2], ready=(not fails)))
+    out.sort(key=lambda x: (0 if x['ready'] else 1, x['gap']))
     return out
 
 
