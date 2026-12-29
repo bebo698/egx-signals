@@ -1876,7 +1876,7 @@
   /* ---------- صفحات جوه التبويب: مفيش سكرول ---------- */
   var PAGERS = [
     { host: 'live-body', per: 8 },
-    { host: 'profile-body', per: 5 },
+    { host: 'profile-body', per: 2, mode: 'children' },
     { host: 'spikec', per: 6 },
     { host: 'watch', per: 3 },
     { host: 'history', per: 5 },
@@ -1886,7 +1886,10 @@
     { host: 'eval', per: 4 }
   ];
 
-  function pagerItems(host) {
+  function pagerItems(host, mode) {
+    if (mode === 'children') {
+      return [].slice.call(host.children).filter(function (c) { return !(c.className + '').match(/pgbar/); });
+    }
     var rows = host.querySelectorAll('tbody tr');
     if (rows.length > 1) return [].slice.call(rows);
     var kids = [].slice.call(host.children).filter(function (c) {
@@ -1898,10 +1901,10 @@
     return kids;
   }
 
-  function applyPager(host, per) {
+  function applyPager(host, per, mode) {
     if (!host) return;
     host.__applying = true;
-    var items = pagerItems(host);
+    var items = pagerItems(host, mode);
     if (!items.length) return;
     var pages = Math.ceil(items.length / per);
     var old = host.querySelector(':scope > .pgbar');
@@ -1939,13 +1942,13 @@
     PAGERS.forEach(function (p) {
       var host = $(p.host);
       if (!host) return;
-      applyPager(host, p.per);
+      applyPager(host, p.per, p.mode);
       if (host.__watcher) host.__watcher.disconnect();
       var t = null;
       host.__watcher = new MutationObserver(function () {
         if (host.__applying) return;
         clearTimeout(t);
-        t = setTimeout(function () { host.__page = 0; applyPager(host, p.per); }, 60);
+        t = setTimeout(function () { host.__page = 0; applyPager(host, p.per, p.mode); }, 60);
       });
       host.__watcher.observe(host, { childList: true, subtree: false });
     });
