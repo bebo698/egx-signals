@@ -195,6 +195,21 @@ if lists:
 else:
     print('    مفيش classification.lists في الملف — الليستات مش هتفتح')
 
+# ٤-ب) بحث الانفجارات: تسع بلوكات بترتيب القراءة، والعوامل ٦٣ مقسومة على أربع أحكام
+import json as _j
+_sp = _j.load(open(os.path.join(ROOT, 'data', 'spike_research.json'), encoding='utf-8'))
+_bl = _sp.get('blocks') or []
+chk(len(_bl) == 9, 'spike_research: ٩ بلوكات (%d)' % len(_bl))
+chk([b.get('kind') for b in _bl].count('judgment') == 2, 'فيه بلوكين kind=judgment بس')
+_fac = [b for b in _bl if b.get('id') == 'factors']
+if _fac:
+    rows = _fac[0].get('rows') or []
+    chk(len(rows) == 63, 'العوامل ٦٣ صف (%d)' % len(rows))
+    vs = set(r.get('verdict') for r in rows)
+    chk(vs <= {'consistent', 'weak', 'noise', 'below_average'}, 'أحكام العوامل معروفة: %s' % sorted(vs))
+    print('    عوامل: %s' % {v: sum(1 for r in rows if r.get('verdict') == v) for v in ('consistent', 'weak', 'noise', 'below_average')})
+chk(bool(_sp.get('sources')), 'المصادر موجودة (%d)' % len(_sp.get('sources') or []))
+
 print()
 if fails:
     print('فشل %d فحص:' % len(fails))

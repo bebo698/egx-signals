@@ -1024,7 +1024,7 @@
 
   /* ---------- سكشنات قابلة للطي ---------- */
   var COLLAPSE_KEY = 'egx_secs_v1';
-  var COLLAPSE_IDS = ['prof-card', 'eval-card', 'review-card', 'watch-card', 'calc-card', 'stats-card', 'hist-card'];
+  var COLLAPSE_IDS = ['prof-card', 'eval-card', 'review-card', 'watch-card', 'calc-card', 'stats-card', 'spike-card', 'hist-card'];
   function collapseState() {
     var s = null;
     try { s = JSON.parse(window.localStorage.getItem(COLLAPSE_KEY) || 'null'); } catch (e) {}
@@ -1080,6 +1080,249 @@
     if (sec.getAttribute('data-open') === '0') {
       var b = sec.querySelector('.sec-toggle');
       if (b) b.click();
+    }
+  }
+
+  /* ---------- بحث الانفجارات المفاجئة (spike_research) ---------- */
+  function spkTable(cols, rows, cells) {
+    var t = el('table', 'tbl spk-tbl');
+    var th = '<thead><tr>' + (cols || []).map(function (c) { return '<th>' + c + '</th>'; }).join('') + '</tr></thead>';
+    t.innerHTML = th;
+    var tb = el('tbody');
+    (rows || []).forEach(function (r) {
+      var tr = el('tr');
+      cells(r).forEach(function (v) {
+        if (v && v.nodeType) { var td = el('td'); td.appendChild(v); tr.appendChild(td); return; }
+        var s = (v == null) ? '—' : String(v);
+        var cls = 'num';
+        if (/[<>]/.test(s) || s === '—') cls = 'fine';
+        tr.appendChild(el('td', cls, s));
+      });
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb);
+    return t;
+  }
+
+  function spkP(text, cls) {
+    var p = el('p', cls || 'spk-p');
+    rich(p, text);
+    return p;
+  }
+
+  function spkBlockInner(b) {
+    var box = el('div', 'spk-body');
+    if (b.lead_ar) box.appendChild(spkP(b.lead_ar, 'spk-lead'));
+
+    if (b.id === 'question') {
+      if (b.quote_ar) {
+        var q = el('blockquote', 'spk-quote');
+        rich(q, b.quote_ar);
+        box.appendChild(q);
+      }
+      if (b.note_ar) box.appendChild(spkP(b.note_ar, 'fine'));
+
+    } else if (b.id === 'definition') {
+      (b.conditions || []).forEach(function (c) {
+        var d = el('div', 'spk-cond');
+        d.appendChild(el('b', null, i(c.n) + '. ' + (c.label_ar || '')));
+        var rl = el('div', 'spk-rule'); rich(rl, c.rule_ar || ''); d.appendChild(rl);
+        if (c.why_ar) { var w = el('div', 'fine'); rich(w, c.why_ar); d.appendChild(w); }
+        box.appendChild(d);
+      });
+      if (b.excludes_ar) box.appendChild(spkP(b.excludes_ar, 'fine'));
+      var st = b.stats || {};
+      var stl = el('div', 'prof-stats');
+      function stt(k, v) { var d = el('div', 'ps'); d.appendChild(el('b', null, v)); d.appendChild(el('span', null, k)); stl.appendChild(d); }
+      if (st.median_move_pct != null) stt('وسيط الحركة', n(st.median_move_pct, 1) + '٪');
+      if (st.median_volume_multiple != null) stt('وسيط الفوليوم', n(st.median_volume_multiple, 1) + '×');
+      if (st.median_traded_value_egp != null) stt('وسيط قيمة التداول', i(Math.round(st.median_traded_value_egp / 1e6)) + 'M');
+      if (st.limit_up_share_pct != null) stt('نسبة اللي قفل نسبته', n(st.limit_up_share_pct, 1) + '٪');
+      if (st.symbols_with_event != null) stt('أسهم فيها انفجار', i(st.symbols_with_event));
+      if (st.top10_symbols_share_pct != null) stt('حصة أكبر ١٠ أسهم', n(st.top10_symbols_share_pct, 1) + '٪');
+      if (stl.childNodes.length) box.appendChild(stl);
+
+    } else if (b.id === 'base_rate') {
+      var big = el('div', 'spk-big');
+      big.appendChild(el('b', null, b.value_pct == null ? '—' : n(b.value_pct, 2) + '٪'));
+      big.appendChild(el('span', null, 'من أيام الأسهم'));
+      box.appendChild(big);
+      if (b.plain_ar) box.appendChild(spkP(b.plain_ar, 'spk-strong'));
+      if (b.per_stock_per_year_ar) box.appendChild(spkP(b.per_stock_per_year_ar));
+      var meta = [];
+      if (b.n_stock_days != null) meta.push('أيام سهم متقاسّة ' + i(b.n_stock_days));
+      if (b.n_events != null) meta.push('انفجارات ' + i(b.n_events));
+      if (b.one_in_n != null) meta.push('١ من كل ' + i(b.one_in_n));
+      if (meta.length) box.appendChild(spkP(meta.join(' · '), 'fine'));
+      if (b.note_ar) box.appendChild(spkP(b.note_ar, 'fine'));
+
+    } else if (b.id === 'sensitivity') {
+      box.appendChild(spkTable(b.columns_ar, b.rows, function (r) {
+        return [r.label_ar, i(r.events), r.base_rate_pct == null ? '—' : n(r.base_rate_pct, 2) + '٪'];
+      }));
+      if (b.note_ar) box.appendChild(spkP(b.note_ar, 'fine'));
+
+    } else if (b.id === 'factors') {
+      var order = ['consistent', 'weak', 'noise', 'below_average'];
+      var labels = b.verdicts_ar || {};
+      order.forEach(function (v) {
+        var rows = (b.rows || []).filter(function (r) { return r.verdict === v; });
+        if (!rows.length) return;
+        var gh = el('h4', 'spk-group v-' + v);
+        gh.appendChild(el('span', 'spk-vdot'));
+        gh.appendChild(document.createTextNode((labels[v] || v) + ' — ' + i(rows.length) + ' شريحة'));
+        box.appendChild(gh);
+        box.appendChild(spkTable(b.columns_ar, rows, function (r) {
+          return [r.factor_ar, r.bucket_ar,
+            r.rate_pct == null ? '—' : n(r.rate_pct, 2) + '٪',
+            r.lift == null ? '—' : n(r.lift, 2) + '×',
+            i(r.n_stock_days), i(r.events),
+            i(r.years_tested), i(r.years_lift_gt1) + ' / ' + i(r.years_tested)];
+        }));
+      });
+      if (b.note_ar) box.appendChild(spkP(b.note_ar, 'fine'));
+
+    } else if (b.id === 'contradictions') {
+      (b.items || []).forEach(function (it) {
+        var d = el('div', 'spk-cond');
+        d.appendChild(el('b', null, it.label_ar || ''));
+        if (it.numbers_ar) { var nl = el('div', 'spk-rule'); rich(nl, it.numbers_ar); d.appendChild(nl); }
+        if (it.plain_ar) { var pl = el('div', 'fine'); rich(pl, it.plain_ar); d.appendChild(pl); }
+        box.appendChild(d);
+      });
+      var rc = b.recurrence || {};
+      if (rc.plain_ar || rc.prior_spike_share_pct != null) {
+        var rl2 = el('p', 'spk-strong');
+        var bits = [];
+        if (rc.prior_spike_share_pct != null) bits.push(n(rc.prior_spike_share_pct, 1) + '٪');
+        if (rc.median_gap_sessions != null) bits.push('وسيط الفاصل ' + i(rc.median_gap_sessions) + ' جلسة');
+        rl2.appendChild(document.createTextNode(bits.join(' · ') + (bits.length ? ' — ' : '')));
+        rich(rl2, rc.plain_ar || '');
+        box.appendChild(rl2);
+      }
+
+    } else if (b.id === 'alert_test') {
+      if (b.score_definition_ar && b.score_definition_ar.length) {
+        box.appendChild(el('h4', 'spk-group', 'العوامل الستة اللي بتتجمّع في الدرجة'));
+        var ul = el('ul', 'chips');
+        b.score_definition_ar.forEach(function (x) { ul.appendChild(el('li', null, x)); });
+        box.appendChild(ul);
+      }
+      if ((b.score_rows || []).length) {
+        box.appendChild(el('h4', 'spk-group', 'احتمال الانفجار حسب الدرجة'));
+        box.appendChild(spkTable(b.score_columns_ar, b.score_rows, function (r) {
+          return [i(r.score), r.rate_pct == null ? '—' : n(r.rate_pct, 2) + '٪',
+            r.lift == null ? '—' : n(r.lift, 2) + '×',
+            r.share_of_days_pct == null ? '—' : n(r.share_of_days_pct, 1) + '٪'];
+        }));
+      }
+      if ((b.alert_rows || []).length) {
+        box.appendChild(el('h4', 'spk-group', 'لو استخدمناها كتنبيه'));
+        box.appendChild(spkTable(b.alert_columns_ar, b.alert_rows, function (r) {
+          return [r.rule_ar, i(r.per_year),
+            r.hit_pct == null ? '—' : n(r.hit_pct, 2) + '٪',
+            r.lift == null ? '—' : n(r.lift, 2) + '×',
+            r.recall_pct == null ? '—' : n(r.recall_pct, 1) + '٪'];
+        }));
+        if (b.alert_note_ar) box.appendChild(spkP(b.alert_note_ar, 'fine'));
+      }
+      if ((b.next_day_rows || []).length) {
+        box.appendChild(el('h4', 'spk-group', 'الجلسة اللي بعدها — تقلب ولا اتجاه؟'));
+        box.appendChild(spkTable(b.next_day_columns_ar, b.next_day_rows, function (r) {
+          return [i(r.score),
+            r.mean_next_day_pct == null ? '—' : pct(r.mean_next_day_pct),
+            r.median_next_day_pct == null ? '—' : pct(r.median_next_day_pct),
+            r.p_down3_pct == null ? '—' : n(r.p_down3_pct, 1) + '٪',
+            r.p_up_pct == null ? '—' : n(r.p_up_pct, 1) + '٪'];
+        }));
+      }
+      var me = b.modern_era || {};
+      if (me.years) {
+        box.appendChild(spkP('في النظام الحالي (' + me.years + '): المعدل الطبيعي ' +
+          (me.base_rate_pct == null ? '—' : n(me.base_rate_pct, 2) + '٪') +
+          ' · الدرجة ٥ بتصيب ' + (me.score5_rate_pct == null ? '—' : n(me.score5_rate_pct, 1) + '٪') +
+          ' (رفع ' + (me.score5_lift == null ? '—' : n(me.score5_lift, 1) + '×') + ')' +
+          ' · تنبيهاتها ' + (me.score5_alerts_per_year == null ? '—' : i(me.score5_alerts_per_year)) + ' في السنة', 'spk-strong'));
+      }
+      if (b.verdict_ar) { var vd = el('div', 'spk-verdict'); rich(vd, b.verdict_ar); box.appendChild(vd); }
+      if (b.recommendation_ar) { var rc2 = el('div', 'spk-rec'); rich(rc2, b.recommendation_ar); box.appendChild(rc2); }
+      if (b.kind_note_ar) box.appendChild(spkP(b.kind_note_ar, 'fine'));
+
+    } else if (b.id === 'regime') {
+      var bl2 = el('div', 'spk-cmp');
+      if (b.before_ar) { var bf = el('div', 'spk-side'); bf.appendChild(el('span', 'rev-lab', 'قبل')); rich(bf.appendChild(el('div', 'spk-rule')), b.before_ar); bl2.appendChild(bf); }
+      if (b.after_ar) { var af = el('div', 'spk-side'); af.appendChild(el('span', 'rev-lab', 'بعد')); rich(af.appendChild(el('div', 'spk-rule')), b.after_ar); bl2.appendChild(af); }
+      if (bl2.childNodes.length) box.appendChild(bl2);
+      if ((b.events_by_year || []).length) {
+        box.appendChild(spkTable(b.columns_ar, b.events_by_year, function (r) { return [i(r.year), i(r.events)]; }));
+      }
+      if (b.implication_ar) { var im = el('div', 'spk-verdict'); rich(im, b.implication_ar); box.appendChild(im); }
+      if (b.source_ar || b.source_url) {
+        var sp2 = el('p', 'fine');
+        if (b.source_ar) sp2.appendChild(document.createTextNode(b.source_ar + ' '));
+        if (b.source_url) {
+          var a2 = el('a', 'spk-src', b.source_url);
+          a2.href = b.source_url; a2.target = '_blank'; a2.rel = 'noopener noreferrer';
+          sp2.appendChild(a2);
+        }
+        box.appendChild(sp2);
+      }
+
+    } else if (b.id === 'not_measured') {
+      var ul2 = el('ul', 'spk-list');
+      (b.items || []).forEach(function (it) {
+        var li = el('li');
+        li.appendChild(el('b', null, it.label_ar || ''));
+        var tx = el('div', 'fine'); rich(tx, it.text_ar || ''); li.appendChild(tx);
+        ul2.appendChild(li);
+      });
+      box.appendChild(ul2);
+
+    } else {
+      if (b.note_ar) box.appendChild(spkP(b.note_ar, 'fine'));
+    }
+    return box;
+  }
+
+  function renderSpike(sp) {
+    var box = $('spike'); if (!box) return;
+    box.innerHTML = '';
+    if (!sp || !(sp.blocks || []).length) {
+      var e = el('div', 'empty');
+      e.appendChild(el('b', null, 'البحث لسه مش منزّل.'));
+      e.appendChild(document.createTextNode(' بيظهر أول ما ملف spike_research.json ينزل.'));
+      box.appendChild(e);
+      return;
+    }
+    var sub = $('spike-sub');
+    if (sub) rich(sub, sp.subtitle_ar || '');
+    (sp.blocks || []).forEach(function (b, k) {
+      var judg = b.kind === 'judgment';
+      var wrap = el('section', 'spk-block ' + (judg ? 'judg' : 'meas'));
+      var h = el('h3', 'spk-h');
+      h.appendChild(el('span', 'spk-num', i(k + 1)));
+      h.appendChild(document.createTextNode(b.label_ar || ''));
+      h.appendChild(el('span', 'pill ' + (judg ? 'judgpill' : 'measpill'), judg ? 'رأي — مش قياس' : 'مقاس'));
+      wrap.appendChild(h);
+      wrap.appendChild(spkBlockInner(b));
+      box.appendChild(wrap);
+    });
+    var src = sp.sources || [];
+    if (src.length) {
+      var sh = el('h3', 'spk-h');
+      sh.appendChild(el('span', 'spk-num', ''));
+      sh.appendChild(document.createTextNode('المصادر'));
+      box.appendChild(sh);
+      var ul = el('ul', 'spk-src-list');
+      src.forEach(function (s) {
+        var li = el('li');
+        li.appendChild(document.createTextNode((s.label_ar || '') + ' — '));
+        var a = el('a', 'spk-src', s.url || '');
+        a.href = s.url || '#'; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        li.appendChild(a);
+        ul.appendChild(li);
+      });
+      box.appendChild(ul);
     }
   }
 
@@ -1261,10 +1504,10 @@
   }
 
   /* ---------- التشغيل ---------- */
-  Promise.all([getJSON('data/signal.json'), getJSON('data/history.json'), getJSON('data/live.json'), getJSON('data/review_v7.json')])
+  Promise.all([getJSON('data/signal.json'), getJSON('data/history.json'), getJSON('data/live.json'), getJSON('data/review_v7.json'), getJSON('data/spike_research.json')])
     .then(function (r) {
       var sig = r[0] || { state: 'no_data', signals: [], watch: [], engine: {} };
-      var hist = r[1], live = r[2], v7 = r[3];
+      var hist = r[1], live = r[2], v7 = r[3], spike = r[4];
       V7 = v7;
       window.__live = live;
       function safe(fn, arg) { try { fn(arg); } catch (e) { if (window.console) console.error(e); } }
@@ -1280,6 +1523,7 @@
       safe(function () { renderReview(sig, v7); });
       safe(function () { renderHistory(hist, sig); });
       safe(renderStats, sig);
+      safe(function () { renderSpike(spike); });
       safe(function () { bindCalc(sig); });
       safe(renderFoot, sig);
       safe(initCollapse);

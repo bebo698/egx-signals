@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261230b">
+<link rel="stylesheet" href="style.css?v=20261230c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a1420'/%3E%3Cpath d='M6 22l6-8 5 5 9-11' stroke='%2300ff88' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -40,6 +40,7 @@
     <a href="#watch-card" data-target="watch-card">تحت المراقبة</a>
     <a href="#calc-card" data-target="calc-card">حاسبة الدخول</a>
     <a href="#stats-card" data-target="stats-card">الأرقام المقيسة</a>
+    <a href="#spike-card" data-target="spike-card">الانفجارات المفاجئة</a>
     <a href="#hist-card" data-target="hist-card">السجل</a>
   </nav>
 
@@ -140,6 +141,11 @@
     <p class="fine" id="update-rule"></p>
   </section>
 
+  <section class="card" id="spike-card">
+    <h2>الانفجارات المفاجئة <span class="muted" id="spike-sub"></span></h2>
+    <div id="spike"></div>
+  </section>
+
   <section class="card" id="hist-card">
     <h2>السجل <span class="muted" id="hist-range"></span></h2>
     <div id="history"></div>
@@ -150,6 +156,6 @@
     <p class="fine" id="foot-meta"></p>
   </footer>
 </main>
-<script src="app.js?v=20261230b"></script>
+<script src="app.js?v=20261230c"></script>
 </body>
 </html>
