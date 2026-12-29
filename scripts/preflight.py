@@ -159,6 +159,25 @@ if cl:
     chk((cl.get('watch') or {}).get('count') == len((card.get('watch') or {}).get('items') or []),
         'عدد «مراقبة» = طول ليستة تحت المراقبة (%d)' % len((card.get('watch') or {}).get('items') or []))
 
+# ٣-هـ) السجل والمراجعة: منقولين حرفيًا من الملف، وكل صف فيه سبب خروج
+lg = sig.get('log')
+chk(isinstance(lg, list) and len(lg) > 0, 'السجل (log) منقول من ملف التحليل (%s جلسة)' % (len(lg) if isinstance(lg, list) else 0))
+if isinstance(lg, list) and lg:
+    chk(lg == (card.get('log') or []), 'السجل مطابق حرفيًا لملف التحليل')
+    miss = [x.get('ticker') for s_ in lg for x in (s_.get('signals') or []) if not x.get('exit_reason_ar')]
+    chk(not miss, 'كل صف في السجل فيه exit_reason_ar (%d ناقص)' % len(miss))
+    empty = [s_.get('date') for s_ in lg if not (s_.get('signals') or [])]
+    chk(all(isinstance(d, str) and len(d) == 10 for d in (s_.get('date') for s_ in lg)), 'كل جلسة في السجل ليها تاريخ كامل')
+    print('    جلسات %d · إشارات %d · جلسات فاضية %d' % (len(lg), sum(len(s_.get('signals') or []) for s_ in lg), len(empty)))
+rv = sig.get('review')
+chk(isinstance(rv, dict) and rv, 'بلوك المراجعة (review) منقول من ملف التحليل')
+if isinstance(rv, dict) and rv:
+    chk(rv == (card.get('review') or {}), 'المراجعة مطابقة حرفيًا لملف التحليل')
+    sm = rv.get('summary') or {}
+    chk(sm.get('avg_r_closed') == (card.get('review') or {}).get('summary', {}).get('avg_r_closed'),
+        'متوسط R لآخر الصفقات منقول زي ما هو (%s)' % sm.get('avg_r_closed'))
+    print('    مراكز %d · مقفولة %d · كسر %d · متوسط R %s' % (len(rv.get('positions') or []), len(rv.get('closed') or []), len(rv.get('broken') or []), sm.get('avg_r_closed')))
+
 print()
 if fails:
     print('فشل %d فحص:' % len(fails))

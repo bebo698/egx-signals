@@ -272,7 +272,9 @@ def daily(now, today):
     cfg = load_json(P_CONFIG, {})
     payload.update(state='ok', stale_reason=None, data_date=today, signals=signals,
                    watch=card.get('watch'), stats=card.get('stats'), funnel=card.get('funnel'),
-                   classification=card.get('classification'), profiles=annotate_profiles(card.get('profiles'), verified),
+                   classification=card.get('classification'),
+                   profiles=annotate_profiles(card.get('profiles'), verified, legacy_map(card)),
+                   review=card.get('review'), log=card.get('log'),
                    analysis=dict(date=card.get('date'), session=card.get('session'),
                                  engine=card.get('engine'), notes=card.get('notes'),
                                  field_notes=card.get('field_notes')), counts=counts,
@@ -288,12 +290,31 @@ def daily(now, today):
 
 
 
-def annotate_profiles(profiles, verified):
-    """بيضيف لكل سهم في كل إعداد: هل سلسلته اتراجعت من الملفات الرسمية (حقيقة من official*.json)."""
+def legacy_map(card):
+    """الإشارات اللي جاية من كارت النسخة القديمة في آخر جلسة — عشان الواجهة تعلّمها «قديم»."""
+    log = card.get('log') or []
+    if not log:
+        return {}
+    last = max(log, key=lambda s: s.get('date') or '')
+    return {x.get('ticker'): x.get('legacy_note')
+            for x in (last.get('signals') or []) if x.get('legacy')}
+
+
+def annotate_profiles(profiles, verified, legacy=None):
+    """بيضيف لكل سهم في كل إعداد: هل سلسلته اتراجعت من الملفات الرسمية (حقيقة من official*.json)،
+    وهل رقمه جاي من كارت النسخة القديمة (legacy من ملف التحليل نفسه)."""
+    legacy = legacy or {}
     out = []
     for p in (profiles or []):
         q = dict(p)
-        q['signals'] = [dict(x, verified=(x.get('ticker') in verified)) for x in (p.get('signals') or [])]
+        sigs = []
+        for x in (p.get('signals') or []):
+            y = dict(x, verified=(x.get('ticker') in verified))
+            if x.get('ticker') in legacy:
+                y['legacy'] = True
+                y['legacy_note'] = legacy[x.get('ticker')]
+            sigs.append(y)
+        q['signals'] = sigs
         out.append(q)
     return out
 

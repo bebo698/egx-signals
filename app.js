@@ -275,6 +275,12 @@
       tr.appendChild(el('td', 'num', riskV == null ? '—' : n(riskV, 1) + '%'));
       var tdd = el('td');
       if (s.provisional) tdd.appendChild(el('span', 'pill prov', 'أولية'));
+      if (s.legacy) {
+        var lgp = el('span', 'pill legacy', 'قديم');
+        if (s.legacy_note) lgp.title = s.legacy_note;
+        tdd.appendChild(document.createTextNode(' '));
+        tdd.appendChild(lgp);
+      }
       if (s.verified != null) {
         tdd.appendChild(document.createTextNode(' '));
         tdd.appendChild(el('span', 'pill ver', s.verified ? 'بيانات متحققة' : 'بيانات غير متحققة'));
@@ -413,7 +419,7 @@
     }
   }
 
-  function renderHistory(hist, sig) {
+  function renderHistoryFallback(hist, sig) {
     var box = $('history'); box.innerHTML = '';
     var rows = (hist && hist.entries) || [];
     if (!rows.length) {
@@ -453,6 +459,252 @@
       t.appendChild(tot);
     }
     box.appendChild(t);
+  }
+
+
+  /* ---------- السجل (log) + مراجعة الجلسة السابقة (review) ---------- */
+  function statusKind(v) {
+    return v === 'هدف' ? 'tgt' : (v === 'وقف' ? 'stp' : (v === 'مفتوح' ? 'wait' : 'tmo'));
+  }
+
+  function renderHistory(hist, sig) {
+    if (sig && sig.log && sig.log.length) { renderLog(sig); return; }
+    renderHistoryFallback(hist, sig);
+  }
+
+  function renderLog(sig) {
+    var box = $('history'); box.innerHTML = '';
+    var sess = sig.log.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+    var total = 0;
+    sess.forEach(function (s) { total += (s.signals || []).length; });
+    var oldest = sess[sess.length - 1].date, newest = sess[0].date;
+    $('hist-range').textContent = '— ' + arabicDate(oldest) + ' إلى ' + arabicDate(newest) +
+      ' · ' + i(sess.length) + ' جلسة · ' + i(total) + ' إشارة';
+    var t = el('table', 'tbl log-tbl');
+    t.innerHTML = '<thead><tr><th>التاريخ</th><th>السهم</th><th>دخول</th><th>وقف</th><th>هدف</th>' +
+      '<th>النتيجة</th><th>عائد</th><th>R</th><th>جلسات</th><th>سبب الخروج</th></tr></thead>';
+    sess.forEach(function (s) {
+      var tb = el('tbody', 'sess');
+      var hr = el('tr', 'sesshead');
+      var hd = el('td'); hd.colSpan = 10;
+      hd.appendChild(el('b', null, arabicDate(s.date)));
+      hd.appendChild(document.createTextNode(' · ' + ((s.signals || []).length ? i((s.signals || []).length) + ' إشارة' : 'مفيش إشارات')));
+      hr.appendChild(hd); tb.appendChild(hr);
+      if (!s.signals || !s.signals.length) {
+        var er = el('tr', 'sessempty');
+        var ed = el('td', 'fine'); ed.colSpan = 10;
+        ed.textContent = 'مفيش إشارات في الجلسة دي — النموذج مطلعش سهم مطابق للشرط.';
+        er.appendChild(ed); tb.appendChild(er);
+      }
+      (s.signals || []).forEach(function (x) {
+        var tr = el('tr');
+        tr.appendChild(el('td', 'num', ''));
+        var tc = el('td', 'num');
+        tc.appendChild(document.createTextNode(x.ticker));
+        if (x.legacy) {
+          var lp = el('span', 'pill legacy', 'قديم');
+          if (x.legacy_note) lp.title = x.legacy_note;
+          tc.appendChild(document.createTextNode(' '));
+          tc.appendChild(lp);
+        }
+        if (x.data_stale) {
+          var sp = el('span', 'pill stale', 'شمعة قديمة');
+          sp.title = 'آخر شمعة للسهم ده قديمة — الرقم مش من إغلاق الجلسة';
+          tc.appendChild(document.createTextNode(' '));
+          tc.appendChild(sp);
+        }
+        tr.appendChild(tc);
+        tr.appendChild(el('td', 'num', px(x.entry)));
+        tr.appendChild(el('td', 'num', px(x.stop)));
+        tr.appendChild(el('td', 'num', px(x.target)));
+        var sd = el('td'); sd.appendChild(el('span', 'pill ' + statusKind(x.status), x.status || '—')); tr.appendChild(sd);
+        tr.appendChild(el('td', x.pnl_pct > 0 ? 'num up' : (x.pnl_pct < 0 ? 'num down' : 'num'),
+          x.pnl_pct == null ? '—' : pct(x.pnl_pct)));
+        tr.appendChild(el('td', x.outcome_r > 0 ? 'num up' : (x.outcome_r < 0 ? 'num down' : 'num'),
+          x.outcome_r == null ? '—' : n(x.outcome_r, 2) + 'R'));
+        tr.appendChild(el('td', 'num', x.days_held == null ? '—' : i(x.days_held)));
+        var rc = el('td', 'reason');
+        rich(rc, x.exit_reason_ar || '—');
+        tr.appendChild(rc);
+        tb.appendChild(tr);
+        if (x.legacy && x.legacy_numbers) {
+          var lr = el('tr', 'legacyrow');
+          var ld = el('td', 'fine'); ld.colSpan = 10;
+          var ln = x.legacy_numbers;
+          rich(ld, (x.legacy_note ? x.legacy_note + ' — ' : '') +
+            'الأرقام القديمة: دخول ' + n(ln.entry, 3) + ' · وقف ' + n(ln.stop, 3) + ' · هدف ' + n(ln.target, 3) +
+            (ln.risk != null ? ' · مخاطرة ' + n(ln.risk, 1) + '٪' : ''));
+          lr.appendChild(ld); tb.appendChild(lr);
+        }
+      });
+      t.appendChild(tb);
+    });
+    box.appendChild(t);
+    var fn = el('p', 'fine');
+    rich(fn, 'كل صف جاي من ملف التحليل زي ما هو (log في card_rows.json) — التاريخ والسعر والنتيجة وسبب الخروج. الصفوف اللي عليها «قديم» أرقامها من كارت النسخة القديمة ومتحسبتش على قواعد النموذج الحالي.');
+    box.appendChild(fn);
+  }
+
+  function renderReview(sig) {
+    var box = $('review'); if (!box) return;
+    box.innerHTML = '';
+    var rv = sig.review;
+    if (!rv) {
+      var e0 = el('div', 'empty');
+      e0.appendChild(el('b', null, 'مراجعة الجلسة لسه مش منزّلة.'));
+      e0.appendChild(document.createTextNode(' بتظهر أول ما ملف التحليل يحمل بلوك review — الموقع مش بيحسب نتائج بنفسه.'));
+      box.appendChild(e0);
+      return;
+    }
+    var dt = $('rev-date');
+    if (dt) dt.textContent = rv.last_session ? '— جلسة ' + arabicDate(rv.last_session) : '';
+    var sm = rv.summary || {}, st = sig.stats || {};
+
+    var cmp = el('div', 'rev-cmp');
+    function side(lab, val, sub, cls) {
+      var c = el('div', 'rev-side' + (cls ? ' ' + cls : ''));
+      c.appendChild(el('span', 'rev-lab', lab));
+      c.appendChild(el('b', 'rev-val', val));
+      if (sub) c.appendChild(el('span', 'rev-sub', sub));
+      cmp.appendChild(c);
+    }
+    side('آخر ' + i(sm.closed_shown) + ' صفقة مقفولة',
+      sm.avg_r_closed == null ? '—' : n(sm.avg_r_closed, 3) + 'R',
+      'أهداف ' + i(sm.targets) + ' · وقفات ' + i(sm.stops) + ' · وقت ' + i(sm.timeouts),
+      (sm.avg_r_closed != null && sm.avg_r_closed < 0) ? 'down' : 'up');
+    side('كل الصفقات من ٢٠١٨',
+      st.expectancy_R == null ? '—' : n(st.expectancy_R, 3) + 'R',
+      (st.win_pct == null ? '—' : n(st.win_pct, 1) + '٪ وصول') + ' · ' + i(st.signals) + ' صفقة مقاسة',
+      'up');
+    box.appendChild(cmp);
+    var bn = el('p', 'fine');
+    rich(bn, 'الرقمين من نفس الملف ومن نفس الصفقات — واحد لآخر فترة وواحد لكل التاريخ. ' + (rv.basis || ''));
+    box.appendChild(bn);
+
+    var pos = rv.positions || [], closed = rv.closed || [], broken = rv.broken || [];
+    if (pos.length) {
+      box.appendChild(el('h3', 'sub-h', 'مراكز مفتوحة'));
+      var t1 = el('table', 'tbl');
+      t1.innerHTML = '<thead><tr><th>السهم</th><th>تاريخ الإشارة</th><th>دخول</th><th>وقف</th><th>هدف</th>' +
+        '<th>آخر إغلاق</th><th>عائد</th><th>بعيد عن الوقف</th><th>بعيد عن الهدف</th><th>الحالة</th></tr></thead>';
+      var b1 = el('tbody');
+      pos.forEach(function (x) {
+        var tr = el('tr');
+        tr.appendChild(el('td', 'num', x.ticker));
+        tr.appendChild(el('td', 'num', x.signal_date || '—'));
+        tr.appendChild(el('td', 'num', px(x.entry)));
+        tr.appendChild(el('td', 'num', px(x.stop)));
+        tr.appendChild(el('td', 'num', px(x.target)));
+        tr.appendChild(el('td', 'num', px(x.close_now)));
+        tr.appendChild(el('td', x.pnl_pct > 0 ? 'num up' : (x.pnl_pct < 0 ? 'num down' : 'num'), pct(x.pnl_pct)));
+        tr.appendChild(el('td', 'num', x.distance_to_stop_pct == null ? '—' : n(x.distance_to_stop_pct, 2) + '٪'));
+        tr.appendChild(el('td', 'num', x.distance_to_target_pct == null ? '—' : n(x.distance_to_target_pct, 2) + '٪'));
+        var td = el('td'); td.appendChild(el('span', 'pill ' + statusKind(x.status), x.status || '—')); tr.appendChild(td);
+        b1.appendChild(tr);
+        var rr = el('tr', 'whyrow');
+        var rd = el('td', 'reason'); rd.colSpan = 10;
+        rich(rd, x.exit_reason_ar || '');
+        rr.appendChild(rd); b1.appendChild(rr);
+      });
+      t1.appendChild(b1); box.appendChild(t1);
+    } else {
+      var e1 = el('div', 'empty');
+      e1.appendChild(el('b', null, 'مفيش مراكز مفتوحة من الجلسة السابقة.'));
+      box.appendChild(e1);
+    }
+
+    if (closed.length) {
+      box.appendChild(el('h3', 'sub-h', 'آخر صفقات مقفولة'));
+      var t2 = el('table', 'tbl');
+      t2.innerHTML = '<thead><tr><th>السهم</th><th>إشارة</th><th>إغلاق</th><th>دخول</th><th>خروج</th>' +
+        '<th>النتيجة</th><th>عائد</th><th>R</th><th>جلسات</th><th>سبب الخروج</th></tr></thead>';
+      var b2 = el('tbody');
+      closed.forEach(function (x) {
+        var tr = el('tr');
+        tr.appendChild(el('td', 'num', x.ticker));
+        tr.appendChild(el('td', 'num', x.signal_date || '—'));
+        tr.appendChild(el('td', 'num', x.close_date || '—'));
+        tr.appendChild(el('td', 'num', px(x.entry)));
+        tr.appendChild(el('td', 'num', px(x.close_now)));
+        var td = el('td'); td.appendChild(el('span', 'pill ' + statusKind(x.status), x.status || '—')); tr.appendChild(td);
+        tr.appendChild(el('td', x.pnl_pct > 0 ? 'num up' : (x.pnl_pct < 0 ? 'num down' : 'num'), pct(x.pnl_pct)));
+        tr.appendChild(el('td', x.outcome_r > 0 ? 'num up' : (x.outcome_r < 0 ? 'num down' : 'num'),
+          x.outcome_r == null ? '—' : n(x.outcome_r, 2) + 'R'));
+        tr.appendChild(el('td', 'num', x.days_held == null ? '—' : i(x.days_held)));
+        var rc = el('td', 'reason'); rich(rc, x.exit_reason_ar || '—'); tr.appendChild(rc);
+        b2.appendChild(tr);
+      });
+      t2.appendChild(b2); box.appendChild(t2);
+    }
+
+    if (!broken.length) {
+      var e2 = el('div', 'empty');
+      e2.appendChild(el('b', null, 'مفيش سهم كسر شرطه النهاردة.'));
+      if (sm.note) e2.appendChild(document.createTextNode(' ' + sm.note));
+      box.appendChild(e2);
+    } else {
+      box.appendChild(el('h3', 'sub-h', 'كسر الشرط'));
+      var t3 = el('table', 'tbl');
+      t3.innerHTML = '<thead><tr><th>السهم</th><th>السبب</th></tr></thead>';
+      var b3 = el('tbody');
+      broken.forEach(function (x) {
+        var tr = el('tr');
+        tr.appendChild(el('td', 'num', x.ticker || '—'));
+        var rc = el('td', 'reason'); rich(rc, x.reason_ar || x.exit_reason_ar || x.reason || '—'); tr.appendChild(rc);
+        b3.appendChild(tr);
+      });
+      t3.appendChild(b3); box.appendChild(t3);
+    }
+  }
+
+  /* ---------- سكشنات قابلة للطي ---------- */
+  var COLLAPSE_KEY = 'egx_secs_v1';
+  var COLLAPSE_IDS = ['prof-card', 'watch-card', 'review-card', 'calc-card', 'stats-card', 'hist-card'];
+  function collapseState() {
+    var s = null;
+    try { s = JSON.parse(window.localStorage.getItem(COLLAPSE_KEY) || 'null'); } catch (e) {}
+    return (s && typeof s === 'object') ? s : null;
+  }
+  function saveCollapse(id, open) {
+    var s = collapseState() || {};
+    s[id] = !!open;
+    try { window.localStorage.setItem(COLLAPSE_KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  function initCollapse() {
+    var state = collapseState();
+    COLLAPSE_IDS.forEach(function (id) {
+      var sec = document.getElementById(id);
+      if (!sec) return;
+      var h = sec.querySelector('h2');
+      if (!h || h.querySelector('.sec-toggle')) return;
+      var kids = [].slice.call(sec.children).filter(function (c) { return c !== h; });
+      if (!kids.length) return;
+      var body = el('div', 'sec-body');
+      kids.forEach(function (c) { body.appendChild(c); });
+      sec.appendChild(body);
+      var btn = el('button', 'sec-toggle');
+      btn.type = 'button';
+      btn.setAttribute('aria-label', 'فتح أو قفل القسم');
+      btn.appendChild(el('span', 'arw', '▾'));
+      h.appendChild(btn);
+      var open = (state && typeof state[id] === 'boolean') ? state[id] : (id === 'prof-card');
+      sec.setAttribute('data-open', open ? '1' : '0');
+      body.hidden = !open;
+      btn.addEventListener('click', function () {
+        var nowOpen = sec.getAttribute('data-open') !== '1';
+        sec.setAttribute('data-open', nowOpen ? '1' : '0');
+        body.hidden = !nowOpen;
+        saveCollapse(id, nowOpen);
+      });
+    });
+  }
+  function openSection(id) {
+    var sec = document.getElementById(id);
+    if (!sec) return;
+    if (sec.getAttribute('data-open') === '0') {
+      var b = sec.querySelector('.sec-toggle');
+      if (b) b.click();
+    }
   }
 
   function renderStats(sig) {
@@ -598,7 +850,7 @@
         if (!sec) return;
         ev.preventDefault();
         if (sec.hidden) sec.hidden = false;
-        var panel = sec.querySelector('[hidden]');
+        openSection(id);
         sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
         try { history.replaceState(null, '', '#' + id); } catch (e) {}
       });
@@ -646,10 +898,12 @@
       safe(function () { startLivePolling(sig); });
       safe(renderProfiles, sig);
       safe(renderWatch, sig);
+      safe(renderReview, sig);
       safe(function () { renderHistory(hist, sig); });
       safe(renderStats, sig);
       safe(function () { bindCalc(sig); });
       safe(renderFoot, sig);
+      safe(initCollapse);
       safe(initTopNav);
     });
 })();

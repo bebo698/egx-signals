@@ -144,7 +144,8 @@
     "avg_loss": -5.25,
     "worst_trade": -5.3,
     "last_signal": "2026-12-07",
-    "basis": "عائد خام بعد تكلفة 0.3٪ · R = 5٪ من الدخول · دخول إغلاق الإشارة"
+    "basis": "عائد خام بعد تكلفة 0.3٪ · R = 5٪ من الدخول · دخول إغلاق الإشارة",
+    "_trades": null
    },
    "signals": [
     {
@@ -201,12 +202,1247 @@
     "avg_loss": -5.3,
     "worst_trade": -5.3,
     "last_signal": "2026-10-11",
-    "basis": "عائد خام بعد تكلفة 0.3٪ · R = 5٪ من الدخول · دخول إغلاق الإشارة"
+    "basis": "عائد خام بعد تكلفة 0.3٪ · R = 5٪ من الدخول · دخول إغلاق الإشارة",
+    "_trades": null
    },
    "signals": [],
    "count": 0,
    "last_signal": "2026-10-11",
    "caveat_ar": "٧٧.٥٪ على ٨٠ صفقة في ٩ سنين — ثقة إحصائية ضعيفة (t=1.45). ٩ إشارات في السنة، وبيفضل فاضي أسابيع (آخر إشارة ١١ أكتوبر)."
+  }
+ ],
+ "review": {
+  "last_session": "2026-12-29",
+  "positions": [
+   {
+    "ticker": "ICFC",
+    "name": "International Company For Fertilizers & Chemicals",
+    "signal_date": "2026-12-29",
+    "entry": 30.49,
+    "stop": 28.97,
+    "target": 33.54,
+    "level": 29.98,
+    "close_now": 30.49,
+    "close_date": "2026-12-29",
+    "pnl_pct": 0.0,
+    "days_held": 0,
+    "status": "مفتوح",
+    "distance_to_stop_pct": 5.25,
+    "distance_to_target_pct": 10.0,
+    "exit_reason_ar": "مفتوح — اتنفذت النهاردة على إغلاق 30.490 · بعيد عن الوقف 5.2٪ وعن الهدف 10.0٪"
+   },
+   {
+    "ticker": "AIFI",
+    "name": "Atlas For Investment and Food Industries",
+    "signal_date": "2026-12-29",
+    "entry": 2.87,
+    "stop": 2.727,
+    "target": 3.157,
+    "level": 2.84,
+    "close_now": 2.87,
+    "close_date": "2026-12-29",
+    "pnl_pct": 0.0,
+    "days_held": 0,
+    "status": "مفتوح",
+    "distance_to_stop_pct": 5.24,
+    "distance_to_target_pct": 10.0,
+    "exit_reason_ar": "مفتوح — اتنفذت النهاردة على إغلاق 2.870 · بعيد عن الوقف 5.2٪ وعن الهدف 10.0٪"
+   }
+  ],
+  "closed": [
+   {
+    "ticker": "CANA",
+    "name": "Suez Canal Bank S.A.E",
+    "signal_date": "2026-11-11",
+    "entry": 34.01,
+    "stop": 32.309,
+    "target": 37.411,
+    "level": 32.5,
+    "close_now": 32.309,
+    "close_date": "2026-11-16",
+    "pnl_pct": -5.3,
+    "days_held": 3,
+    "status": "وقف",
+    "outcome_r": -1.06,
+    "exit_reason_ar": "ضرب الوقف 32.309 بعد 3 جلسة · -5.30٪ صافي",
+    "distance_to_stop_pct": 0.0,
+    "distance_to_target_pct": 15.79
+   },
+   {
+    "ticker": "AJWA",
+    "name": "AJWA for Food Industries company Egypt",
+    "signal_date": "2026-11-09",
+    "entry": 262.1,
+    "stop": 248.995,
+    "target": 288.31,
+    "level": 258.0,
+    "close_now": 248.995,
+    "close_date": "2026-11-17",
+    "pnl_pct": -5.3,
+    "days_held": 6,
+    "status": "وقف",
+    "outcome_r": -1.06,
+    "exit_reason_ar": "ضرب الوقف 248.995 بعد 6 جلسة · -5.30٪ صافي",
+    "distance_to_stop_pct": 0.0,
+    "distance_to_target_pct": 15.79
+   },
+   {
+    "ticker": "ICFC",
+    "name": "International Company For Fertilizers & Chemicals",
+    "signal_date": "2026-11-05",
+    "entry": 26.35,
+    "stop": 25.032,
+    "target": 28.985,
+    "level": 24.6,
+    "close_now": 25.032,
+    "close_date": "2026-11-19",
+    "pnl_pct": -5.3,
+    "days_held": 10,
+    "status": "وقف",
+    "outcome_r": -1.06,
+    "exit_reason_ar": "ضرب الوقف 25.032 بعد 10 جلسة · -5.30٪ صافي",
+    "distance_to_stop_pct": 0.0,
+    "distance_to_target_pct": 15.79
+   },
+   {
+    "ticker": "LCSW",
+    "name": "Lecico Egypt",
+    "signal_date": "2026-11-08",
+    "entry": 39.47,
+    "stop": 37.496,
+    "target": 43.417,
+    "level": 36.82,
+    "close_now": 37.496,
+    "close_date": "2026-11-22",
+    "pnl_pct": -5.3,
+    "days_held": 10,
+    "status": "وقف",
+    "outcome_r": -1.06,
+    "exit_reason_ar": "ضرب الوقف 37.496 بعد 10 جلسة · -5.30٪ صافي",
+    "distance_to_stop_pct": 0.0,
+    "distance_to_target_pct": 15.79
+   },
+   {
+    "ticker": "AJWA",
+    "name": "AJWA for Food Industries company Egypt",
+    "signal_date": "2026-11-19",
+    "entry": 282.01,
+    "stop": 267.909,
+    "target": 310.211,
+    "level": 270.97,
+    "close_now": 267.909,
+    "close_date": "2026-11-22",
+    "pnl_pct": -5.3,
+    "days_held": 1,
+    "status": "وقف",
+    "outcome_r": -1.06,
+    "exit_reason_ar": "ضرب الوقف 267.909 بعد 1 جلسة · -5.30٪ صافي",
+    "distance_to_stop_pct": 0.0,
+    "distance_to_target_pct": 15.79
+   },
+   {
+    "ticker": "LCSW",
+    "name": "Lecico Egypt",
+    "signal_date": "2026-11-26",
+    "entry": 43.34,
+    "stop": 41.173,
+    "target": 47.674,
+    "level": 41.91,
+    "close_now": 41.173,
+    "close_date": "2026-11-30",
+    "pnl_pct": -5.3,
+    "days_held": 2,
+    "status": "وقف",
+    "outcome_r": -1.06,
+    "exit_reason_ar": "ضرب الوقف 41.173 بعد 2 جلسة · -5.30٪ صافي",
+    "distance_to_stop_pct": 0.0,
+    "distance_to_target_pct": 15.79
+   },
+   {
+    "ticker": "ARAB",
+    "name": "Arab Developers Holding",
+    "signal_date": "2026-11-30",
+    "entry": 0.289,
+    "stop": 0.275,
+    "target": 0.318,
+    "level": 0.285,
+    "close_now": 0.275,
+    "close_date": "2026-12-02",
+    "pnl_pct": -5.3,
+    "days_held": 2,
+    "status": "وقف",
+    "outcome_r": -1.06,
+    "exit_reason_ar": "ضرب الوقف 0.275 بعد 2 جلسة · -5.30٪ صافي",
+    "distance_to_stop_pct": 0.0,
+    "distance_to_target_pct": 15.79
+   },
+   {
+    "ticker": "SDTI",
+    "name": "Sharm Dreams Co. for Tourism Investment",
+    "signal_date": "2026-12-01",
+    "entry": 95.0,
+    "stop": 90.25,
+    "target": 104.5,
+    "level": 88.79,
+    "close_now": 90.25,
+    "close_date": "2026-12-06",
+    "pnl_pct": -5.3,
+    "days_held": 3,
+    "status": "وقف",
+    "outcome_r": -1.06,
+    "exit_reason_ar": "ضرب الوقف 90.250 بعد 3 جلسة · -5.30٪ صافي",
+    "distance_to_stop_pct": 0.0,
+    "distance_to_target_pct": 15.79
+   },
+   {
+    "ticker": "FCMD",
+    "name": "Future Care for Medical Industries - FCMI",
+    "signal_date": "2026-12-02",
+    "entry": 9.65,
+    "stop": 9.168,
+    "target": 10.615,
+    "level": 9.58,
+    "close_now": 9.168,
+    "close_date": "2026-12-08",
+    "pnl_pct": -5.3,
+    "days_held": 4,
+    "status": "وقف",
+    "outcome_r": -1.06,
+    "exit_reason_ar": "ضرب الوقف 9.168 بعد 4 جلسة · -5.30٪ صافي",
+    "distance_to_stop_pct": 0.0,
+    "distance_to_target_pct": 15.79
+   },
+   {
+    "ticker": "ICFC",
+    "name": "International Company For Fertilizers & Chemicals",
+    "signal_date": "2026-12-07",
+    "entry": 29.98,
+    "stop": 28.481,
+    "target": 32.978,
+    "level": 28.67,
+    "close_now": 28.481,
+    "close_date": "2026-12-13",
+    "pnl_pct": -5.3,
+    "days_held": 4,
+    "status": "وقف",
+    "outcome_r": -1.06,
+    "exit_reason_ar": "ضرب الوقف 28.481 بعد 4 جلسة · -5.30٪ صافي",
+    "distance_to_stop_pct": 0.0,
+    "distance_to_target_pct": 15.79
+   },
+   {
+    "ticker": "AJWA",
+    "name": "AJWA for Food Industries company Egypt",
+    "signal_date": "2026-11-29",
+    "entry": 300.0,
+    "stop": 285.0,
+    "target": 330.0,
+    "level": 282.01,
+    "close_now": 306.72,
+    "close_date": "2026-12-20",
+    "pnl_pct": 1.94,
+    "days_held": 15,
+    "status": "انتهى وقت",
+    "outcome_r": 0.388,
+    "exit_reason_ar": "انتهت الـ15 جلسة عند 306.720 · +1.94٪ صافي",
+    "distance_to_stop_pct": 7.62,
+    "distance_to_target_pct": 7.59
+   },
+   {
+    "ticker": "AJWA",
+    "name": "AJWA for Food Industries company Egypt",
+    "signal_date": "2026-11-30",
+    "entry": 312.0,
+    "stop": 296.4,
+    "target": 343.2,
+    "level": 300.0,
+    "close_now": 303.5,
+    "close_date": "2026-12-21",
+    "pnl_pct": -3.02,
+    "days_held": 15,
+    "status": "انتهى وقت",
+    "outcome_r": -0.605,
+    "exit_reason_ar": "انتهت الـ15 جلسة عند 303.500 · -3.02٪ صافي",
+    "distance_to_stop_pct": 2.4,
+    "distance_to_target_pct": 13.08
+   }
+  ],
+  "broken": [],
+  "summary": {
+   "positions": 2,
+   "closed_shown": 12,
+   "broken": 0,
+   "targets": 0,
+   "stops": 10,
+   "timeouts": 2,
+   "avg_r_closed": -0.901,
+   "note": "مفيش سهم اتفق عليه شرط خروج النهاردة"
+  },
+  "basis": "نفس صفقات المحرك (base_2r) — مفيش حساب تاني ولا رأي"
+ },
+ "log": [
+  {
+   "date": "2026-09-15",
+   "count": 2,
+   "signals": [
+    {
+     "ticker": "ETEL",
+     "name": "Telecom Egypt",
+     "data_stale": true,
+     "entry": 132.0,
+     "stop": 125.4,
+     "target": 145.2,
+     "level": 127.31,
+     "close_now": 145.2,
+     "pnl_pct": 9.7,
+     "days_held": 13,
+     "status": "هدف",
+     "exit_reason_ar": "لمس الهدف 145.200 بعد 13 جلسة · +9.70٪ صافي",
+     "outcome_r": 1.94
+    },
+    {
+     "ticker": "NCCW",
+     "name": "Nasr Company for Civil Works",
+     "data_stale": false,
+     "entry": 8.55,
+     "stop": 8.123,
+     "target": 9.405,
+     "level": 8.35,
+     "close_now": 8.123,
+     "pnl_pct": -5.3,
+     "days_held": 2,
+     "status": "وقف",
+     "exit_reason_ar": "ضرب الوقف 8.123 بعد 2 جلسة · -5.30٪ صافي",
+     "outcome_r": -1.06
+    }
+   ]
+  },
+  {
+   "date": "2026-09-17",
+   "count": 6,
+   "signals": [
+    {
+     "ticker": "ORAS",
+     "name": "Orascom Construction PLC",
+     "data_stale": true,
+     "entry": 879,
+     "stop": 835.05,
+     "target": 966.9,
+     "level": 874.99,
+     "close_now": 835.05,
+     "pnl_pct": -5.3,
+     "days_held": 2,
+     "status": "وقف",
+     "exit_reason_ar": "ضرب الوقف 835.050 بعد 2 جلسة · -5.30٪ صافي",
+     "outcome_r": -1.06
+    },
+    {
+     "ticker": "ETEL",
+     "name": "Telecom Egypt",
+     "data_stale": true,
+     "entry": 133.0,
+     "stop": 126.35,
+     "target": 146.3,
+     "level": 132.0,
+     "close_now": 146.3,
+     "pnl_pct": 9.7,
+     "days_held": 11,
+     "status": "هدف",
+     "exit_reason_ar": "لمس الهدف 146.300 بعد 11 جلسة · +9.70٪ صافي",
+     "outcome_r": 1.94
+    },
+    {
+     "ticker": "SDTI",
+     "name": "Sharm Dreams Co. for Tourism Investment",
+     "data_stale": true,
+     "entry": 77.01,
+     "stop": 73.16,
+     "target": 84.711,
+     "level": 75.7,
+     "close_now": 84.711,
+     "pnl_pct": 9.7,
+     "days_held": 6,
+     "status": "هدف",
+     "exit_reason_ar": "لمس الهدف 84.711 بعد 6 جلسة · +9.70٪ صافي",
+     "outcome_r": 1.94
+    },
+    {
+     "ticker": "CANA",
+     "name": "Suez Canal Bank S.A.E",
+     "data_stale": false,
+     "entry": 29.43,
+     "stop": 27.958,
+     "target": 32.373,
+     "level": 29.33,
+     "close_now": 32.373,
+     "pnl_pct": 9.7,
+     "days_held": 1,
+     "status": "هدف",
+     "exit_reason_ar": "لمس الهدف 32.373 بعد 1 جلسة · +9.70٪ صافي",
+     "outcome_r": 1.94
+    },
+    {
+     "ticker": "HELI",
+     "name": "Heliopolis Housing",
+     "data_stale": false,
+     "entry": 8.5,
+     "stop": 8.075,
+     "target": 9.35,
+     "level": 8.45,
+     "close_now": 8.075,
+     "pnl_pct": -5.3,
+     "days_held": 2,
+     "status": "وقف",
+     "exit_reason_ar": "ضرب الوقف 8.075 بعد 2 جلسة · -5.30٪ صافي",
+     "outcome_r": -1.06
+    },
+    {
+     "ticker": "CRST",
+     "name": "Creast Mark For Contracting And Real Estate Development",
+     "data_stale": true,
+     "entry": 3.92,
+     "stop": 3.724,
+     "target": 4.312,
+     "level": 3.76,
+     "close_now": 3.724,
+     "pnl_pct": -5.3,
+     "days_held": 3,
+     "status": "وقف",
+     "exit_reason_ar": "ضرب الوقف 3.724 بعد 3 جلسة · -5.30٪ صافي",
+     "outcome_r": -1.06
+    }
+   ]
+  },
+  {
+   "date": "2026-09-20",
+   "count": 5,
+   "signals": [
+    {
+     "ticker": "SDTI",
+     "name": "Sharm Dreams Co. for Tourism Investment",
+     "data_stale": true,
+     "entry": 77.98,
+     "stop": 74.081,
+     "target": 85.778,
+     "level": 77.01,
+     "close_now": 85.778,
+     "pnl_pct": 9.7,
+     "days_held": 5,
+     "status": "هدف",
+     "exit_reason_ar": "لمس الهدف 85.778 بعد 5 جلسة · +9.70٪ صافي",
+     "outcome_r": 1.94
+    },
+    {
+     "ticker": "IDRE",
+     "name": "Ismailia Development and Real Estate Co",
+     "data_stale": false,
+     "entry": 58.45,
+     "stop": 55.528,
+     "target": 64.295,
+     "level": 57.2,
+     "close_now": 55.528,
+     "pnl_pct": -5.3,
+     "days_held": 1,
+     "status": "وقف",
+     "exit_reason_ar": "ضرب الوقف 55.528 بعد 1 جلسة · -5.30٪ صافي",
+     "outcome_r": -1.06
+    },
+    {
+     "ticker": "RUBX",
+     "name": "Rubex International for Plastic and Acrylic Manufacturing",
+     "data_stale": true,
+     "entry": 16.27,
+     "stop": 15.456,
+     "target": 17.897,
+     "level": 14.26,
+     "close_now": 15.456,
+     "pnl_pct": -5.3,
+     "days_held": 1,
+     "status": "وقف",
+     "exit_reason_ar": "ضرب الوقف 15.456 بعد 1 جلسة · -5.30٪ صافي",
+     "outcome_r": -1.06
+    },
+    {
+     "ticker": "ACTF",
+     "name": "Act Financial",
+     "data_stale": true,
+     "entry": 3.13,
+     "stop": 2.973,
+     "target": 3.443,
+     "level": 3.09,
+     "close_now": 2.973,
+     "pnl_pct": -5.3,
+     "days_held": 1,
+     "status": "وقف",
+     "exit_reason_ar": "ضرب الوقف 2.973 بعد 1 جلسة · -5.30٪ صافي",
+     "outcome_r": -1.06
+    },
+    {
+     "ticker": "MPCO",
+     "name": "Mansourah Poultry",
+     "data_stale": false,
+     "entry": 2.94,
+     "stop": 2.793,
+     "target": 3.234,
+     "level": 2.82,
+     "close_now": 2.793,
+     "pnl_pct": -5.3,
+     "days_held": 1,
+     "status": "وقف",
+     "exit_reason_ar": "ضرب الوقف 2.793 بعد 1 جلسة · -5.30٪ صافي",
+     "outcome_r": -1.06
+    }
+   ]
+  },
+  {
+   "date": "2026-09-21",
+   "count": 2,
+   "signals": [
+    {
+     "ticker": "SAUD",
+     "name": "Al Baraka Bank Egypt",
+     "data_stale": true,
+     "entry": 25.5,
+     "stop": 24.225,
+     "target": 28.05,
+     "level": 24.79,
+     "close_now": 24.225,
+     "pnl_pct": -5.3,
+     "days_held": 3,
+     "status": "وقف",
+     "exit_reason_ar": "ضرب الوقف 24.225 بعد 3 جلسة · -5.30٪ صافي",
+     "outcome_r": -1.06
+    },
+    {
+     "ticker": "ATQA",
+     "name": "Misr National Steel - Ataqa",
+     "data_stale": true,
+     "entry": 13.57,
+     "stop": 12.891,
+     "target": 14.927,
+     "level": 13.18,
+     "close_now": 12.891,
+     "pnl_pct": -5.3,
+     "days_held": 2,
+     "status": "وقف",
+     "exit_reason_ar": "ضرب الوقف 12.891 بعد 2 جلسة · -5.30٪ صافي",
+     "outcome_r": -1.06
+    }
+   ]
+  },
+  {
+   "date": "2026-09-22",
+   "count": 1,
+   "signals": [
+    {
+     "ticker": "ETEL",
+     "name": "Telecom Egypt",
+     "data_stale": true,
+     "entry": 137.5,
+     "stop": 130.625,
+     "target": 151.25,
+     "level": 134.3,
+     "close_now": 130.625,
+     "pnl_pct": -5.3,
+     "days_held": 2,
+     "status": "وقف",
+     "exit_reason_ar": "ضرب الوقف 130.625 بعد 2 جلسة · -5.30٪ صافي",
+     "outcome_r": -1.06
+    }
+   ]
+  },
+  {
+   "date": "2026-09-23",
+   "count": 1,
+   "signals": [
+    {
+     "ticker": "MAAL",
+     "name": "Egyptian Gulf Marseilia For Real Estate Investment",
+     "data_stale": false,
+     "entry": 10.25,
+     "stop": 9.737,
+     "target": 11.275,
+     "level": 9.94,
+     "close_now": 11.275,
+     "pnl_pct": 9.7,
+     "days_held": 2,
+     "status": "هدف",
+     "exit_reason_ar": "لمس الهدف 11.275 بعد 2 جلسة · +9.70٪ صافي",
+     "outcome_r": 1.94
+    }
+   ]
+  },
+  {
+   "date": "2026-09-24",
+   "count": 2,
+   "signals": [
+    {
+     "ticker": "RUBX",
+     "name": "Rubex International for Plastic and Acrylic Manufacturing",
+     "data_stale": true,
+     "entry": 17.65,
+     "stop": 16.767,
+     "target": 19.415,
+     "level": 16.94,
+     "close_now": 16.767,
+     "pnl_pct": -5.3,
+     "days_held": 1,
+     "status": "وقف",
+     "exit_reason_ar": "ضرب الوقف 16.767 بعد 1 جلسة · -5.30٪ صافي",
+     "outcome_r": -1.06
+    },
+    {
+     "ticker": "MAAL",
+     "name": "Egyptian Gulf Marseilia For Real Estate Investment",
+     "data_stale": false,
+     "entry": 10.7,
+     "stop": 10.165,
+     "target": 11.77,
+     "level": 10.25,
+     "close_now": 11.77,
+     "pnl_pct": 9.7,
+     "days_held": 1,
+     "status": "هدف",
+     "exit_reason_ar": "لمس الهدف 11.770 بعد 1 جلسة · +9.70٪ صافي",
+     "outcome_r": 1.94
+    }
+   ]
+  },
+  {
+   "date": "2026-09-27",
+   "count": 1,
+   "signals": [
+    {
+     "ticker": "SDTI",
+     "name": "Sharm Dreams Co. for Tourism Investment",
+     "data_stale": true,
+     "entry": 86.05,
+     "stop": 81.748,
+     "target": 94.655,
+     "level": 79.99,
+     "close_now": 94.655,
+     "pnl_pct": 9.7,
+     "days_held": 1,
+     "status": "هدف",
+     "exit_reason_ar": "لمس الهدف 94.655 بعد 1 جلسة · +9.70٪ صافي",
+     "outcome_r": 1.94
+    }
+   ]
+  },
+  {
+   "date": "2026-09-29",
+   "count": 1,
+   "signals": [
+    {
+     "ticker": "GPIM",
+     "name": "GPI For Urban Growth",
+     "data_stale": true,
+     "entry": 1.66,
+     "stop": 1.577,
+     "target": 1.826,
+     "level": 1.65,
+     "close_now": 1.826,
+     "pnl_pct": 9.7,
+     "days_held": 1,
+     "status": "هدف",
+     "exit_reason_ar": "لمس الهدف 1.826 بعد 1 جلسة · +9.70٪ صافي",
+     "outcome_r": 1.94
+    }
+   ]
+  },
+  {
+   "date": "2026-09-30",
+   "count": 1,
+   "signals": [
+    {
+     "ticker": "GPIM",
+     "name": "GPI For Urban Growth",
+     "data_stale": true,
+     "entry": 1.83,
+     "stop": 1.738,
+     "target": 2.013,
+     "level": 1.66,
+     "close_now": 2.013,
+     "pnl_pct": 9.7,
+     "days_held": 2,
+     "status": "هدف",
+     "exit_reason_ar": "لمس الهدف 2.013 بعد 2 جلسة · +9.70٪ صافي",
+     "outcome_r": 1.94
+    }
+   ]
+  },
+  {
+   "date": "2026-10-06",
+   "count": 2,
+   "signals": [
+    {
+     "ticker": "MBEG",
+     "name": "M.B Engineering",
+     "data_stale": false,
+     "entry": 7.85,
+     "stop": 7.457,
+     "target": 8.635,
+     "level": 7.6,
+     "close_now": 7.457,
+     "pnl_pct": -5.3,
+     "days_held": 1,
+     "status": "وقف",
+     "exit_reason_ar": "ضرب الوقف 7.457 بعد 1 جلسة · -5.30٪ صافي",
+     "outcome_r": -1.06
+    },
+    {
+     "ticker": "ARAB",
+     "name": "Arab Developers Holding",
+     "data_stale": false,
+     "entry": 0.276,
+     "stop": 0.262,
+     "target": 0.304,
+     "level": 0.263,
+     "close_now": 0.262,
+     "pnl_pct": -5.3,
+     "days_held": 4,
+     "status": "وقف",
+     "exit_reason_ar": "ضرب الوقف 0.262 بعد 4 جلسة · -5.30٪ صافي",
+     "outcome_r": -1.06
+    }
+   ]
+  },
+  {
+   "date": "2026-10-07",
+   "count": 3,
+   "signals": [
+    {
+     "ticker": "EFIH",
+     "name": "E-finance For Digital and Financial Investments",
+     "data_stale": false,
+     "entry": 24.21,
+     "stop": 23.0,
+     "target": 26.631,
+     "level": 23.98,
+     "close_now": 23.0,
+     "pnl_pct": -5.3,
+     "days_held": 2,
+     "status": "وقف",
+     "exit_reason_ar": "ضرب الوقف 23.000 بعد 2 جلسة · -5.30٪ صافي",
+     "outcome_r": -1.06
+    },
+    {
+     "ticker": "AMOC",
+     "name": "Alexandria Mineral Oils Company",
+     "data_stale": false,
+     "entry": 14.48,
+     "stop": 13.756,
+     "target": 15.928,
+     "level": 14.39,
+     "close_now": 13.756,
+     "pnl_pct": -5.3,
+     "days_held": 1,
+     "status": "وقف",
+     "exit_reason_ar": "ضرب الوقف 13.756 بعد 1 جلسة · -5.30٪ صافي",
+     "outcome_r": -1.06
+    },
+    {
+     "ticker": "MBEG",
+     "name": "M.B Engineering",
+     "data_stale": false,
+     "entry": 7.93,
+     "stop": 7.533,
+     "target": 8.723,
+     "level": 7.85,
+     "close_now": 7.533,
+     "pnl_pct": -5.3,
+     "days_held": 1,
+     "status": "وقف",
+     "exit_reason_ar": "ضرب الوقف 7.533 بعد 1 جلسة · -5.30٪ صافي",
+     "outcome_r": -1.06
+    }
+   ]
+  },
+  {
+   "date": "2026-10-11",
+   "count": 2,
+   "signals": [
+    {
+     "ticker": "AJWA",
+     "name": "AJWA for Food Industries company Egypt",
+     "data_stale": false,
+     "entry": 199.55,
+     "stop": 189.572,
+     "target": 219.505,
+     "level": 198.05,
+     "close_now": 219.505,
+     "pnl_pct": 9.7,
+     "days_held": 3,
+     "status": "هدف",
+     "exit_reason_ar": "لمس الهدف 219.505 بعد 3 جلسة · +9.70٪ صافي",
+     "outcome_r": 1.94
+    },
+    {
+     "ticker": "ARAB",
+     "name": "Arab Developers Holding",
+     "data_stale": false,
+     "entry": 0.285,
+     "stop": 0.271,
+     "target": 0.313,
+     "level": 0.276,
+     "close_now": 0.271,
+     "pnl_pct": -5.3,
+     "days_held": 1,
+     "status": "وقف",
+     "exit_reason_ar": "ضرب الوقف 0.271 بعد 1 جلسة · -5.30٪ صافي",
+     "outcome_r": -1.06
+    }
+   ]
+  },
+  {
+   "date": "2026-10-12",
+   "count": 1,
+   "signals": [
+    {
+     "ticker": "AJWA",
+     "name": "AJWA for Food Industries company Egypt",
+     "data_stale": false,
+     "entry": 212.0,
+     "stop": 201.4,
+     "target": 233.2,
+     "level": 199.55,
+     "close_now": 201.4,
+     "pnl_pct": -5.3,
+     "days_held": 5,
+     "status": "وقف",
+     "exit_reason_ar": "ضرب الوقف 201.400 بعد 5 جلسة · -5.30٪ صافي",
+     "outcome_r": -1.06
+    }
+   ]
+  },
+  {
+   "date": "2026-10-14",
+   "count": 1,
+   "signals": [
+    {
+     "ticker": "AJWA",
+     "name": "AJWA for Food Industries company Egypt",
+     "data_stale": false,
+     "entry": 221.9,
+     "stop": 210.805,
+     "target": 244.09,
+     "level": 212.0,
+     "close_now": 210.805,
+     "pnl_pct": -5.3,
+     "days_held": 3,
+     "status": "وقف",
+     "exit_reason_ar": "ضرب الوقف 210.805 بعد 3 جلسة · -5.30٪ صافي",
+     "outcome_r": -1.06
+    }
+   ]
+  },
+  {
+   "date": "2026-11-01",
+   "count": 1,
+   "signals": [
+    {
+     "ticker": "CANA",
+     "name": "Suez Canal Bank S.A.E",
+     "data_stale": false,
+     "entry": 31.75,
+     "stop": 30.162,
+     "target": 34.925,
+     "level": 31.66,
+     "close_now": 30.162,
+     "pnl_pct": -5.3,
+     "days_held": 1,
+     "status": "وقف",
+     "exit_reason_ar": "ضرب الوقف 30.162 بعد 1 جلسة · -5.30٪ صافي",
+     "outcome_r": -1.06
+    }
+   ]
+  },
+  {
+   "date": "2026-11-05",
+   "count": 2,
+   "signals": [
+    {
+     "ticker": "ICFC",
+     "name": "International Company For Fertilizers & Chemicals",
+     "data_stale": false,
+     "entry": 26.35,
+     "stop": 25.032,
+     "target": 28.985,
+     "level": 24.6,
+     "close_now": 25.032,
+     "pnl_pct": -5.3,
+     "days_held": 10,
+     "status": "وقف",
+     "exit_reason_ar": "ضرب الوقف 25.032 بعد 10 جلسة · -5.30٪ صافي",
+     "outcome_r": -1.06
+    },
+    {
+     "ticker": "FCMD",
+     "name": "Future Care for Medical Industries - FCMI",
+     "data_stale": false,
+     "entry": 8.51,
+     "stop": 8.085,
+     "target": 9.361,
+     "level": 8.15,
+     "close_now": 9.361,
+     "pnl_pct": 9.7,
+     "days_held": 2,
+     "status": "هدف",
+     "exit_reason_ar": "لمس الهدف 9.361 بعد 2 جلسة · +9.70٪ صافي",
+     "outcome_r": 1.94
+    }
+   ]
+  },
+  {
+   "date": "2026-11-08",
+   "count": 2,
+   "signals": [
+    {
+     "ticker": "AJWA",
+     "name": "AJWA for Food Industries company Egypt",
+     "data_stale": false,
+     "entry": 258.0,
+     "stop": 245.1,
+     "target": 283.8,
+     "level": 227.0,
+     "close_now": 245.1,
+     "pnl_pct": -5.3,
+     "days_held": 1,
+     "status": "وقف",
+     "exit_reason_ar": "ضرب الوقف 245.100 بعد 1 جلسة · -5.30٪ صافي",
+     "outcome_r": -1.06
+    },
+    {
+     "ticker": "LCSW",
+     "name": "Lecico Egypt",
+     "data_stale": false,
+     "entry": 39.47,
+     "stop": 37.496,
+     "target": 43.417,
+     "level": 36.82,
+     "close_now": 37.496,
+     "pnl_pct": -5.3,
+     "days_held": 10,
+     "status": "وقف",
+     "exit_reason_ar": "ضرب الوقف 37.496 بعد 10 جلسة · -5.30٪ صافي",
+     "outcome_r": -1.06
+    }
+   ]
+  },
+  {
+   "date": "2026-11-09",
+   "count": 1,
+   "signals": [
+    {
+     "ticker": "AJWA",
+     "name": "AJWA for Food Industries company Egypt",
+     "data_stale": false,
+     "entry": 262.1,
+     "stop": 248.995,
+     "target": 288.31,
+     "level": 258.0,
+     "close_now": 248.995,
+     "pnl_pct": -5.3,
+     "days_held": 6,
+     "status": "وقف",
+     "exit_reason_ar": "ضرب الوقف 248.995 بعد 6 جلسة · -5.30٪ صافي",
+     "outcome_r": -1.06
+    }
+   ]
+  },
+  {
+   "date": "2026-11-11",
+   "count": 1,
+   "signals": [
+    {
+     "ticker": "CANA",
+     "name": "Suez Canal Bank S.A.E",
+     "data_stale": false,
+     "entry": 34.01,
+     "stop": 32.309,
+     "target": 37.411,
+     "level": 32.5,
+     "close_now": 32.309,
+     "pnl_pct": -5.3,
+     "days_held": 3,
+     "status": "وقف",
+     "exit_reason_ar": "ضرب الوقف 32.309 بعد 3 جلسة · -5.30٪ صافي",
+     "outcome_r": -1.06
+    }
+   ]
+  },
+  {
+   "date": "2026-11-19",
+   "count": 1,
+   "signals": [
+    {
+     "ticker": "AJWA",
+     "name": "AJWA for Food Industries company Egypt",
+     "data_stale": false,
+     "entry": 282.01,
+     "stop": 267.909,
+     "target": 310.211,
+     "level": 270.97,
+     "close_now": 267.909,
+     "pnl_pct": -5.3,
+     "days_held": 1,
+     "status": "وقف",
+     "exit_reason_ar": "ضرب الوقف 267.909 بعد 1 جلسة · -5.30٪ صافي",
+     "outcome_r": -1.06
+    }
+   ]
+  },
+  {
+   "date": "2026-11-26",
+   "count": 1,
+   "signals": [
+    {
+     "ticker": "LCSW",
+     "name": "Lecico Egypt",
+     "data_stale": false,
+     "entry": 43.34,
+     "stop": 41.173,
+     "target": 47.674,
+     "level": 41.91,
+     "close_now": 41.173,
+     "pnl_pct": -5.3,
+     "days_held": 2,
+     "status": "وقف",
+     "exit_reason_ar": "ضرب الوقف 41.173 بعد 2 جلسة · -5.30٪ صافي",
+     "outcome_r": -1.06
+    }
+   ]
+  },
+  {
+   "date": "2026-11-29",
+   "count": 1,
+   "signals": [
+    {
+     "ticker": "AJWA",
+     "name": "AJWA for Food Industries company Egypt",
+     "data_stale": false,
+     "entry": 300.0,
+     "stop": 285.0,
+     "target": 330.0,
+     "level": 282.01,
+     "close_now": 306.72,
+     "pnl_pct": 1.94,
+     "days_held": 15,
+     "status": "انتهى وقت",
+     "exit_reason_ar": "انتهت الـ15 جلسة عند 306.720 · +1.94٪ صافي",
+     "outcome_r": 0.388
+    }
+   ]
+  },
+  {
+   "date": "2026-11-30",
+   "count": 2,
+   "signals": [
+    {
+     "ticker": "AJWA",
+     "name": "AJWA for Food Industries company Egypt",
+     "data_stale": false,
+     "entry": 312.0,
+     "stop": 296.4,
+     "target": 343.2,
+     "level": 300.0,
+     "close_now": 303.5,
+     "pnl_pct": -3.02,
+     "days_held": 15,
+     "status": "انتهى وقت",
+     "exit_reason_ar": "انتهت الـ15 جلسة عند 303.500 · -3.02٪ صافي",
+     "outcome_r": -0.605
+    },
+    {
+     "ticker": "ARAB",
+     "name": "Arab Developers Holding",
+     "data_stale": false,
+     "entry": 0.289,
+     "stop": 0.275,
+     "target": 0.318,
+     "level": 0.285,
+     "close_now": 0.275,
+     "pnl_pct": -5.3,
+     "days_held": 2,
+     "status": "وقف",
+     "exit_reason_ar": "ضرب الوقف 0.275 بعد 2 جلسة · -5.30٪ صافي",
+     "outcome_r": -1.06
+    }
+   ]
+  },
+  {
+   "date": "2026-12-01",
+   "count": 1,
+   "signals": [
+    {
+     "ticker": "SDTI",
+     "name": "Sharm Dreams Co. for Tourism Investment",
+     "data_stale": true,
+     "entry": 95.0,
+     "stop": 90.25,
+     "target": 104.5,
+     "level": 88.79,
+     "close_now": 90.25,
+     "pnl_pct": -5.3,
+     "days_held": 3,
+     "status": "وقف",
+     "exit_reason_ar": "ضرب الوقف 90.250 بعد 3 جلسة · -5.30٪ صافي",
+     "outcome_r": -1.06
+    }
+   ]
+  },
+  {
+   "date": "2026-12-02",
+   "count": 1,
+   "signals": [
+    {
+     "ticker": "FCMD",
+     "name": "Future Care for Medical Industries - FCMI",
+     "data_stale": false,
+     "entry": 9.65,
+     "stop": 9.168,
+     "target": 10.615,
+     "level": 9.58,
+     "close_now": 9.168,
+     "pnl_pct": -5.3,
+     "days_held": 4,
+     "status": "وقف",
+     "exit_reason_ar": "ضرب الوقف 9.168 بعد 4 جلسة · -5.30٪ صافي",
+     "outcome_r": -1.06
+    }
+   ]
+  },
+  {
+   "date": "2026-12-07",
+   "count": 1,
+   "signals": [
+    {
+     "ticker": "ICFC",
+     "name": "International Company For Fertilizers & Chemicals",
+     "data_stale": false,
+     "entry": 29.98,
+     "stop": 28.481,
+     "target": 32.978,
+     "level": 28.67,
+     "close_now": 28.481,
+     "pnl_pct": -5.3,
+     "days_held": 4,
+     "status": "وقف",
+     "exit_reason_ar": "ضرب الوقف 28.481 بعد 4 جلسة · -5.30٪ صافي",
+     "outcome_r": -1.06
+    }
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "count": 2,
+   "signals": [
+    {
+     "ticker": "ETRS",
+     "name": "Egyptian Transport & Commercial Services Co. -EGYTRANS NOSCO",
+     "data_stale": true,
+     "entry": 11.64,
+     "stop": 11.058,
+     "target": 12.804,
+     "level": 11.61,
+     "close_now": 11.56,
+     "pnl_pct": -0.99,
+     "days_held": 5,
+     "status": "مفتوح",
+     "exit_reason_ar": "مفتوح — آخر قفل 11.560 بعد 5 جلسة · -0.99٪",
+     "outcome_r": null
+    },
+    {
+     "ticker": "ARAB",
+     "name": "Arab Developers Holding",
+     "data_stale": false,
+     "entry": 0.294,
+     "stop": 0.279,
+     "target": 0.323,
+     "level": 0.289,
+     "close_now": 0.292,
+     "pnl_pct": -0.98,
+     "days_held": 6,
+     "status": "مفتوح",
+     "exit_reason_ar": "مفتوح — آخر قفل 0.292 بعد 6 جلسة · -0.98٪",
+     "outcome_r": null
+    }
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "count": 1,
+   "signals": [
+    {
+     "ticker": "SNFC",
+     "name": "Sharkia National Food",
+     "data_stale": true,
+     "entry": 13.57,
+     "stop": 12.891,
+     "target": 14.927,
+     "level": 12.71,
+     "close_now": 12.891,
+     "pnl_pct": -5.3,
+     "days_held": 1,
+     "status": "وقف",
+     "exit_reason_ar": "ضرب الوقف 12.891 بعد 1 جلسة · -5.30٪ صافي",
+     "outcome_r": -1.06
+    }
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "count": 2,
+   "signals": [
+    {
+     "ticker": "ICFC",
+     "name": "International Company For Fertilizers & Chemicals",
+     "data_stale": false,
+     "entry": 30.49,
+     "stop": 28.965,
+     "target": 33.539,
+     "level": 29.98,
+     "close_now": 30.49,
+     "pnl_pct": 0.0,
+     "days_held": 0,
+     "status": "مفتوح",
+     "exit_reason_ar": "مفتوح — اتنفذت النهاردة على إغلاق 30.490 · لسه مفيش نتيجة",
+     "outcome_r": null,
+     "legacy": true,
+     "legacy_numbers": {
+      "entry": 31.05,
+      "stop": 28.96,
+      "target": 35.22,
+      "risk": 6.7,
+      "source": "card29.json_rows.json"
+     },
+     "legacy_note": "كان على كارت 2026-12-29 بأرقام النسخة القديمة (دخول بكسر مستوى التأكيد)"
+    },
+    {
+     "ticker": "AIFI",
+     "name": "Atlas For Investment and Food Industries",
+     "data_stale": false,
+     "entry": 2.87,
+     "stop": 2.727,
+     "target": 3.157,
+     "level": 2.84,
+     "close_now": 2.87,
+     "pnl_pct": 0.0,
+     "days_held": 0,
+     "status": "مفتوح",
+     "exit_reason_ar": "مفتوح — اتنفذت النهاردة على إغلاق 2.870 · لسه مفيش نتيجة",
+     "outcome_r": null,
+     "legacy": true,
+     "legacy_numbers": {
+      "entry": 2.904,
+      "stop": 2.727,
+      "target": 3.258,
+      "risk": 6.1,
+      "source": "card29.json_rows.json"
+     },
+     "legacy_note": "كان على كارت 2026-12-29 بأرقام النسخة القديمة (دخول بكسر مستوى التأكيد)"
+    }
+   ]
   }
  ],
  "qualified": [
@@ -349,7 +1585,8 @@
    "officialN.json"
   ],
   "official_covered": 186,
-  "longer_series_used": 171,
+  "longer_series_used": 172,
+  "last_bar_appended": 7,
   "universe_file": 129,
   "eac": true
  },

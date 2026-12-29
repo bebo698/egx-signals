@@ -321,3 +321,46 @@ footer p { font-size: 12.5px; line-height: 1.9; color: var(--muted2); margin: 0 
 html { scroll-behavior: smooth; }
 section[id] { scroll-margin-top: 64px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* ---------- سكشنات قابلة للطي ---------- */
+.card h2 { position: relative; }
+.sec-toggle {
+  background: rgba(0, 255, 136, .06); border: 1px solid var(--line2);
+  color: var(--neon, #00ff88); border-radius: 10px; cursor: pointer;
+  width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center;
+  font-size: 15px; line-height: 1; padding: 0; margin-inline-start: 10px; vertical-align: middle;
+  transition: background .15s ease, transform .15s ease;
+}
+.sec-toggle:hover { background: rgba(0, 255, 136, .14); }
+.sec-toggle .arw { display: block; transition: transform .18s ease; }
+[data-open="0"] .sec-toggle .arw { transform: rotate(-90deg); }
+.sec-body[hidden] { display: none; }
+
+/* ---------- المراجعة ---------- */
+.rev-cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0 6px; }
+.rev-side {
+  border: 1px solid var(--line2); border-radius: 12px; padding: 10px 12px;
+  display: flex; flex-direction: column; gap: 3px; background: rgba(255, 255, 255, .02);
+}
+.rev-lab { font-size: 12px; color: var(--muted); }
+.rev-val { font-size: 22px; font-weight: 800; letter-spacing: -.3px; }
+.rev-side.down .rev-val { color: #ff6b6b; }
+.rev-side.up .rev-val { color: var(--neon, #00ff88); }
+.rev-sub { font-size: 11.5px; color: var(--muted); }
+.sub-h { font-size: 13.5px; font-weight: 700; margin: 14px 0 6px; color: #cfe3d8; }
+td.reason { font-size: 12px; color: var(--muted); min-width: 190px; }
+
+/* ---------- السجل ---------- */
+.log-tbl tbody.sess { border-top: 1px solid var(--line2); }
+.log-tbl tr.sesshead td {
+  background: rgba(0, 255, 136, .05); font-size: 12.5px; padding: 6px 8px;
+  border-radius: 8px;
+}
+.log-tbl tr.sessempty td { color: var(--muted); font-size: 12px; }
+.log-tbl tr.legacyrow td { color: var(--muted); font-size: 11.5px; }
+.pill.legacy { color: #0a1420; background: linear-gradient(180deg, #ffd479, #f0b429); font-weight: 700; }
+.pill.stale { color: #2a0505; background: linear-gradient(180deg, #ffb0b0, #ff8a8a); }
+@media (max-width: 560px) {
+  .rev-cmp { grid-template-columns: 1fr; }
+  .rev-val { font-size: 19px; }
+}

@@ -16,3 +16,4 @@ scripts/
 VERSION
 data/card.html
 card_rows.json
+prices_merged.json
