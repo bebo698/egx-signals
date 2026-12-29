@@ -1632,10 +1632,23 @@
     pager.tabIndex = 0;
     function fit() {
       var foot = document.querySelector('main.wrap > footer');
+      var main = document.querySelector('main.wrap');
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      pager.style.height = '40px';
       var top = pager.getBoundingClientRect().top;
-      var fh = foot ? foot.getBoundingClientRect().height : 0;
-      var h = Math.max(360, window.innerHeight - top - fh - 14);
+      var fh = 0;
+      if (foot) {
+        var fcs = getComputedStyle(foot);
+        fh = foot.offsetHeight + (parseFloat(fcs.marginTop) || 0);
+      }
+      var pb = main ? (parseFloat(getComputedStyle(main).paddingBottom) || 0) : 0;
+      var h = Math.max(280, vh - top - fh - pb - 2);
       pager.style.height = h + 'px';
+      var over = document.documentElement.scrollHeight - vh;
+      if (over > 0) {
+        h = Math.max(260, h - over - 1);
+        pager.style.height = h + 'px';
+      }
     }
     fit();
     window.addEventListener('resize', fit);

@@ -472,8 +472,10 @@ tr.ambig td { background: rgba(240, 180, 41, .05); }
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   height: calc(100vh - 250px);
-  min-height: 460px;
+  min-height: 0;
+  box-sizing: border-box;
   padding: 2px 0 8px;
+  overscroll-behavior-x: contain;
   outline: none;
 }
 .pager > section.card {
@@ -498,5 +500,5 @@ tr.ambig td { background: rgba(240, 180, 41, .05); }
 .pager::-webkit-scrollbar { height: 8px; }
 .pager::-webkit-scrollbar-thumb { background: rgba(0,255,136,.25); border-radius: 8px; }
 @media (max-width: 760px) {
-  .pager { height: calc(100vh - 210px); min-height: 380px; gap: 10px; }
+  .pager { height: calc(100vh - 210px); min-height: 0; gap: 10px; }
 }
