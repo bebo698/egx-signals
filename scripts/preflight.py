@@ -47,6 +47,32 @@ print('٣) مطابقة الموقع للمحرك')
 rc = BH.verify(prices)
 chk(rc == 0, 'مخرج الجسر = مخرج states.py')
 
+print('٣-ب) مطابقة الموقع للكارت')
+sig = json.load(open(os.path.join(ROOT, 'data/signal.json'), encoding='utf-8'))
+card_path = os.path.join(ROOT, 'data/card_rows.json')
+card = None
+try:
+    card = json.load(open(card_path, encoding='utf-8'))
+except Exception:
+    card = None
+if card is None:
+    chk(False, 'data/card_rows.json موجود (مخرج mk_v8)')
+else:
+    sig_rows = sig.get('signals') or []
+    chk(len(card) == len(sig_rows), 'عدد مرشحي الكارت (%d) = عدد الإشارات في الموقع (%d)' % (len(card), len(sig_rows)))
+    cmap = {c['t']: c for c in card}
+    bad = []
+    for r in sig_rows:
+        c = cmap.get(r['ticker'])
+        if not c:
+            bad.append('%s مش في الكارت' % r['ticker']); continue
+        for k_site, k_card in (('entry', 'entry'), ('stop', 'stop'), ('target', 'target'), ('risk', 'risk')):
+            if abs(float(r[k_site]) - float(c[k_card])) > 1e-9:
+                bad.append('%s %s: موقع %s ≠ كارت %s' % (r['ticker'], k_site, r[k_site], c[k_card]))
+    chk(not bad, 'أرقام الموقع = أرقام الكارت حرفيًا' + ('' if not bad else ': ' + ' · '.join(bad)))
+watch = sig.get('watch')
+chk(watch is None or isinstance(watch, list), 'قسم المراقبة (لو موجود) ليستة من ملف التحليل')
+
 print('٤) ملفات الموقع سليمة')
 for f in ('data/signal.json', 'data/history.json', 'data/live.json'):
     p = os.path.join(ROOT, f)

@@ -34,6 +34,17 @@ CLOSING_OK = datetime.time(14, 20)   # بعد كده بيانات الجلسة �
 MAX_HISTORY = 60
 
 
+AR_DAYS = ['١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩', '١٠', '١١', '١٢', '١٣', '١٤', '١٥', '١٦', '١٧',
+           '١٨', '١٩', '٢٠', '٢١', '٢٢', '٢٣', '٢٤', '٢٥', '٢٦', '٢٧', '٢٨', '٢٩', '٣٠', '٣١']
+AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
+
+
+def AR_MONTHS_DAY(iso):
+    import datetime as _dt
+    d = _dt.date.fromisoformat(iso)
+    return '%s %s' % (AR_DAYS[d.day - 1], AR_MONTHS[d.month - 1])
+
+
 def now_cairo():
     return datetime.datetime.now(CAIRO)
 
@@ -103,6 +114,22 @@ def signal_row(r, verified, provisional):
     return dict(ticker=r['t'], name=r['name'], close=r['px'], chg=r['chg'], entry=r['entry'],
                 stop=r['stop'], target=r['target'], risk=r['risk'],
                 verified=(r['t'] in verified), provisional=provisional)
+
+
+def run_card(day_label):
+    """بينادي مولّد الكارت بتاع المحرك (mk_v8.py) — نفس المصدر اللي بيطلع صورة الكارت.
+
+    الموقع مش بيحسب دخول/وقف/هدف بنفسه: بياخد الأرقام من `_rows.json` اللي المحرك كتبه.
+    """
+    env = dict(os.environ, PRICES=os.path.basename(EL.write_work_prices()),
+               STATES='states_today.json', QUALIFY='qualify_v9.json',
+               DAY=day_label, OUT='data/card', VER='v9')
+    p = subprocess.run([sys.executable, 'mk_v8.py'], cwd=ROOT, env=env,
+                       capture_output=True, text=True, timeout=600)
+    rows = load_json(os.path.join(WEB, 'card_rows.json'), None)
+    if p.returncode != 0 or rows is None:
+        raise RuntimeError('mk_v8 فشل: %s' % ((p.stderr or p.stdout or '')[-400:]))
+    return rows
 
 
 def update_history(entries, prices, date_iso, signals):
@@ -232,23 +259,33 @@ def daily(now, today):
         d = load_json(fn, {}) or {}
         if isinstance(d, dict):
             verified |= set(d.keys())
-    signals = [signal_row(r, verified, today == data_date)
-               for r in states if r['state'] == 'دخول' and r.get('pattern') == pattern]
     counts = {}
     for r in states:
         counts[r['state']] = counts.get(r['state'], 0) + 1
     other_patterns = sum(1 for r in states
                          if r['state'] == 'دخول' and r.get('pattern') != pattern)
 
-    hist = load_json(P_HISTORY, {'entries': []})
-    entries = update_history(hist.get('entries') or [], prices, today, signals)
+    payload = base_payload(now, 'daily')
+    # أرقام الكارت هي المرجع: نفس الملف اللي صورة الكارت بتتولد منه
+    try:
+        card = run_card(AR_MONTHS_DAY(today))
+    except Exception as e:
+        write_stale(now, 'daily', 'مولّد الكارت فشل (%s) — مش هنعرض أرقام من مصدر تاني' % str(e)[:160],
+                    prev, extra=extra)
+        return 0
+    chg = {r['t']: r.get('chg') for r in states}
+    verified_map = {r['t']: (r['t'] in verified) for r in states}
+    signals = [dict(ticker=c['t'], name=c['name'], close=c['px'], chg=chg.get(c['t']),
+                    entry=c['entry'], stop=c['stop'], target=c['target'], risk=c['risk'],
+                    conf=c.get('conf'), gap=c.get('gap'), to52=c.get('to52'), volr=c.get('volr'),
+                    verified=verified_map.get(c['t'], False), provisional=(today == data_date))
+               for c in card]
+    entries = update_history(load_json(P_HISTORY, {'entries': []}).get('entries') or [], prices, today, signals)
     write_json(P_HISTORY, dict(updated=stamp_text(now), entries=list(reversed(entries))))
 
-    payload = base_payload(now, 'daily')
     cfg = load_json(P_CONFIG, {})
     payload.update(state='ok', stale_reason=None, data_date=today, signals=signals,
-                   watch=[w for w in EL.near_breakout(prices, today, pattern)
-                          if w['t'] not in {x['ticker'] for x in signals}], counts=counts,
+                   watch=load_json(os.path.join(WEB, 'watch.json'), None), counts=counts,
                    scan=dict(universe=len(prices), evaluated=len(states), excluded=sorted(EL.excluded()),
                              verified_count=len(verified)),
                    classification=dict(qualified_signals=len(signals),

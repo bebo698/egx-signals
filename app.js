@@ -257,51 +257,55 @@
     strip.appendChild(t);
   }
 
+  function normWatch(x) {
+    var code = x.t || x.ticker || x.code || '';
+    var px = x.px != null ? x.px : (x.close != null ? x.close : x.last);
+    var to52 = x.to52 != null ? x.to52 : x.to52_pct;
+    var volr = x.volr != null ? x.volr : x.volume_ratio;
+    var level = x.level != null ? x.level : (x.breakout_level != null ? x.breakout_level : x.high252);
+    if (level == null && px != null && to52 != null && (1 + to52 / 100) !== 0) {
+      level = px / (1 + to52 / 100);
+    }
+    var need = x.need_pct != null ? x.need_pct : x.need;
+    if (need == null && level != null && px) need = (level / px - 1) * 100;
+    return { code: code, name: x.name || code, px: px, to52: to52, volr: volr, level: level, need: need };
+  }
+
   function renderWatch(sig) {
     var box = $('watch'); box.innerHTML = '';
-    var items = sig.watch || [];
-    var ready = items.filter(function (x) { return x.ready && x.gap <= 4; });
-    if (ready.length) {
-      var t = el('table', 'tbl');
-      t.innerHTML = '<thead><tr><th>السهم</th><th>الاسم</th><th>السعر</th><th>المسافة للقمة</th><th>فوليوم / متوسطه</th></tr></thead>';
-      var tb = el('tbody');
-      ready.forEach(function (x) {
-        var tr = el('tr');
-        tr.appendChild(el('td', 'num', x.t));
-        tr.appendChild(el('td', 'name', x.name));
-        tr.appendChild(el('td', 'num', px(x.px)));
-        tr.appendChild(el('td', 'num', n(x.gap, 2) + '%'));
-        tr.appendChild(el('td', 'num', x.volr == null ? '—' : n(x.volr, 2) + '×'));
-        tb.appendChild(tr);
-      });
-      t.appendChild(tb); box.appendChild(t);
+    var raw = sig.watch;
+    if (!raw || !raw.length) {
+      var e = el('div', 'empty');
+      e.appendChild(el('b', null, 'قسم المراقبة لسه مش منزّل.'));
+      e.appendChild(document.createTextNode(' الليستة دي بتتولد من ملف التحليل (نفس مصدر الكارت) وبتظهر هنا أول ما ينزل — الموقع مش بيحسبها بنفسه.'));
+      box.appendChild(e);
       return;
     }
-    if (!items.length) {
-      box.appendChild(el('div', 'empty', 'مفيش سهم جوّه ٨٪ من قمة ٢٥٢ جلسة في الجلسة دي.'));
-      return;
-    }
-    var intro = el('p', 'fine');
-    var passed = items.filter(function (x) { return x.ready; }).length;
-    rich(intro, items.length + ' سهم جوّه ٨٪ من قمة ٢٥٢ جلسة (كل الأسهم، مش اللي عدّت الفلاتر) · منهم ' +
-      passed + ' عدّوا فلاتر التنفيذ بس لسه بعيدين عن القمة. أقربهم:');
-    box.appendChild(intro);
-    var t2 = el('table', 'tbl');
-    t2.innerHTML = '<thead><tr><th>السهم</th><th>الاسم</th><th>السعر</th><th>المسافة للقمة</th><th>فوليوم / متوسطه</th><th>اللي ناقصه</th></tr></thead>';
-    var tb2 = el('tbody');
-    items.slice(0, 5).forEach(function (x) {
-      var tr = el('tr');
-      tr.appendChild(el('td', 'num', x.t));
-      tr.appendChild(el('td', 'name', x.name));
-      tr.appendChild(el('td', 'num', px(x.px)));
-      tr.appendChild(el('td', 'num', n(x.gap, 2) + '%'));
-      tr.appendChild(el('td', 'num', x.volr == null ? '—' : n(x.volr, 2) + '×'));
-      var td = el('td', 'name');
-      rich(td, (x.fails && x.fails.length) ? x.fails[0].replace(/\s*—\s*فلتر تنفيذ/, '') : '—');
-      tr.appendChild(td);
-      tb2.appendChild(tr);
+    var items = raw.map(normWatch).filter(function (x) { return x.code && x.px != null; });
+    items.sort(function (p, q) {
+      var a = p.need == null ? 999 : p.need, b = q.need == null ? 999 : q.need;
+      return a - b;
     });
-    t2.appendChild(tb2); box.appendChild(t2);
+    var t = el('table', 'tbl');
+    t.innerHTML = '<thead><tr><th>الاسم</th><th>الكود</th><th>الإغلاق</th><th>المسافة من قمة ٥٢</th>' +
+      '<th>الفوليوم / متوسطه</th><th>مستوى الاختراق</th><th>بعيد عنه</th></tr></thead>';
+    var tb = el('tbody');
+    items.slice(0, 10).forEach(function (x) {
+      var tr = el('tr');
+      tr.appendChild(el('td', 'name', x.name));
+      tr.appendChild(el('td', 'num', x.code));
+      tr.appendChild(el('td', 'num', px(x.px)));
+      tr.appendChild(el('td', 'num', x.to52 == null ? '—' : n(x.to52, 2) + '%'));
+      tr.appendChild(el('td', 'num', x.volr == null ? '—' : n(x.volr, 2) + '×'));
+      tr.appendChild(el('td', 'num', x.level == null ? '—' : px(x.level)));
+      tr.appendChild(el('td', 'num', x.need == null ? '—' : n(x.need, 2) + '%'));
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb);
+    box.appendChild(t);
+    var f = el('p', 'fine');
+    rich(f, 'مرتبة بالأقرب للشرط · ' + items.length + ' سهم في الليستة · المصدر: ملف التحليل');
+    box.appendChild(f);
   }
 
   function renderHistory(hist, sig) {

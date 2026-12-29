@@ -8,3 +8,4 @@ daily_run.log
 *.tmp
 .keys/
 prices_work.json
+data/card.html
