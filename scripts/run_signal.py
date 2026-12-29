@@ -276,6 +276,7 @@ def daily(now, today):
                    profiles=annotate_profiles(card.get('profiles'), verified, legacy_map(card)),
                    review=card.get('review'), log=card.get('log'),
                    session_eval=card.get('session_eval'), session_stocks=card.get('session_stocks'),
+                   target_session=card.get('target_session') or card.get('session'),
                    price_stamp=card.get('price_stamp'),
                    analysis=dict(date=card.get('date'), session=card.get('session'),
                                  engine=card.get('engine'), notes=card.get('notes'),

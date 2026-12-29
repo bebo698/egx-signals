@@ -45,12 +45,10 @@ def fmt(v, d=2):
 def build(card, live):
     L = []
     date = card.get('date')
-    sess = card.get('session')
-    head = 'ملخص الجلسة'
+    sess = card.get('target_session') or card.get('session')
+    head = 'ملخص جلسة ' + (str(sess) if sess else '—')
     if date:
-        head += ' · ' + date
-    if sess:
-        head += ' · الجلسة الجاية ' + str(sess)
+        head += ' · أسعار إغلاق ' + str(date)
     L.append(head)
 
     picks = card.get('qualified') or []

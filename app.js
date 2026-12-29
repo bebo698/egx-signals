@@ -310,7 +310,12 @@
     if (!tabs || !body) return;
     tabs.innerHTML = ''; body.innerHTML = '';
     var list = profileList(sig);
-    $('sig-date').textContent = sig.data_date ? '— جلسة ' + arabicDate(sig.data_date) : '';
+    var tgt = sig.target_session || (sig.analysis && sig.analysis.session) || null;
+    var bar = sig.data_date || (sig.analysis && sig.analysis.date) || null;
+    var te = $('sig-target'), se2 = $('sig-bar');
+    if (te) te.textContent = tgt ? arabicDate(tgt) : '—';
+    if (se2) rich(se2, bar ? 'أسعار إغلاق ' + arabicDate(bar) : '');
+    $('sig-date').textContent = '';
     if (!list.length) {
       var e = el('div', 'empty');
       e.appendChild(el('b', null, 'ملف التحليل لسه مافيهوش إعدادات.'));
