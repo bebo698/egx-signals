@@ -101,10 +101,11 @@
     var h = cfg.hero || {}, m = cfg.measured || {};
     $('hero-r').textContent = h.expectancy_r != null ? n(h.expectancy_r, 2) + 'R' : '—';
     if (h.r_per_year != null) {
-      rich($('hero-line'), n(h.r_per_year, 0) + 'R في السنة (تقديري) · ' + (h.annual_at_1pct || '—') +
-        ' سنويًا بمخاطرة 1% · ' + (h.annual_at_half_pct || '—') + ' بمخاطرة 0.5%');
-    } else { $('hero-line').textContent = '—'; }
-    $('hero-note').textContent = h.note || '';
+      rich($('hero-line'), n(h.r_per_year, 0) + 'R في السنة · ' + (h.annual_at_1pct || '—') + ' سنويًا بمخاطرة 1%');
+    } else {
+      rich($('hero-line'), 'التوقع المحافظ للصفقة الواحدة · عدد الإشارات في السنة تحت المراجعة');
+    }
+    rich($('hero-note'), h.note || '');
     var cov = cfg.coverage || {};
     if (cov.verified != null) {
       rich($('coverage'), cov.verified + ' من ' + cov.universe + ' سهم متحققين · ' + arabicDate(cfg.as_of));
@@ -157,29 +158,41 @@
   function renderClass(sig) {
     var lg = sig.last_good;
     var staleNow = sig.state !== 'ok';
+    var cls = sig.classification || null;
     var counts = (staleNow && lg && lg.counts) ? lg.counts : (sig.counts || {});
     var scan = sig.scan || {};
-    var defs = [
-      ['دخول', 'النمط اتحقق وعدّى كل فلاتر التنفيذ'],
-      ['مراقبة', 'قريب من مستوى (متوسط ٢٠ · قمة ٥٢ أسبوع · إعادة اختبار) من غير نمط كامل'],
-      ['لا نمط', 'مفيش نمط ومفيش حاجة قريبة'],
-      ['ممنوع', 'فيه نمط بس وقع في فلتر تنفيذ — مش معناه إن السهم وحش']
-    ];
+    var defs;
+    if (cls) {
+      defs = [
+        ['دخول النمط المؤهل', cls.qualified_signals, 'النمط الوحيد المؤهل اتحقق وعدّى كل فلاتر التنفيذ — دي الإشارات اللي الموقع بيشتغل عليها'],
+        ['أنماط تانية — غير مؤهلة', cls.other_pattern_signals, 'أنماط المحرك التانية اللي اتحققت النهاردة. بتتسجل للمتابعة، ومش مؤهلة ومش بتدخل الكارت'],
+        ['مراقبة', cls.watch, 'قريب من مستوى (متوسط ٢٠ · قمة ٥٢ أسبوع · إعادة اختبار) من غير نمط كامل'],
+        ['لا نمط', cls.no_pattern, 'مفيش نمط ومفيش حاجة قريبة'],
+        ['ممنوع', cls.blocked, 'فيه نمط بس وقع في فلتر تنفيذ — مش معناه إن السهم وحش']
+      ];
+    } else {
+      defs = [
+        ['دخول', counts['دخول'] || 0, 'نمط اتحقق وعدّى فلاتر التنفيذ'],
+        ['مراقبة', counts['مراقبة'] || 0, 'قريب من مستوى من غير نمط كامل'],
+        ['لا نمط', counts['لا نمط'] || 0, 'مفيش نمط ولا حاجة قريبة'],
+        ['ممنوع', counts['ممنوع'] || 0, 'فيه نمط بس وقع في فلتر تنفيذ']
+      ];
+    }
     var total = 0, box = $('buckets');
     box.innerHTML = '';
     defs.forEach(function (d) {
-      var v = counts[d[0]] || 0;
+      var v = d[1] || 0;
       total += v;
       var b = el('div', 'bucket' + (v ? '' : ' zero'));
       b.appendChild(el('div', 'k', d[0]));
       b.appendChild(el('b', null, String(v)));
-      b.appendChild(el('div', 'm', d[1]));
+      b.appendChild(el('div', 'm', d[2]));
       box.appendChild(b);
     });
     var note = 'المجموع ' + total + ' سهم';
     if (scan.universe) note += ' = الكون ' + scan.universe;
     if (scan.excluded && scan.excluded.length) note += ' ناقص ' + scan.excluded.join(' · ') + ' (مستثنى بقرار صاحبه)';
-    note += '. الأرقام دي لآخر جلسة، مش لكل يوم بيفضل كده.';
+    note += '. الإشارات اللي الموقع بيعرضها هي خانة «دخول النمط المؤهل» بس.';
     $('cls-total').textContent = scan.evaluated ? '— ' + scan.evaluated + ' سهم اتفحصوا' : '';
     rich($('cls-note'), note);
   }
@@ -210,7 +223,7 @@
       tr.appendChild(el('td', 'num', px(s.target)));
       tr.appendChild(el('td', 'num', n(s.risk, 1) + '%'));
       var tdd = el('td');
-      if (s.provisional) tdd.appendChild(el('span', 'pill prov', 'أولية'));
+      if (s.provisional) tdd.appendChild(el('span', 'pill prov', 'أولية — البيانات تحت التحقق'));
       tdd.appendChild(document.createTextNode(' '));
       tdd.appendChild(el('span', 'pill ver', s.verified ? 'بيانات متحققة' : 'بيانات غير متحققة'));
       tr.appendChild(tdd);
@@ -267,7 +280,9 @@
       return;
     }
     var intro = el('p', 'fine');
-    rich(intro, items.length + ' سهم جوّه ٨٪ من قمة ٢٥٢ جلسة، ومفيش واحد فيهم عدّى كل فلاتر التنفيذ. أقربهم:');
+    var passed = items.filter(function (x) { return x.ready; }).length;
+    rich(intro, items.length + ' سهم جوّه ٨٪ من قمة ٢٥٢ جلسة (كل الأسهم، مش اللي عدّت الفلاتر) · منهم ' +
+      passed + ' عدّوا فلاتر التنفيذ بس لسه بعيدين عن القمة. أقربهم:');
     box.appendChild(intro);
     var t2 = el('table', 'tbl');
     t2.innerHTML = '<thead><tr><th>السهم</th><th>الاسم</th><th>السعر</th><th>المسافة للقمة</th><th>فوليوم / متوسطه</th><th>اللي ناقصه</th></tr></thead>';
@@ -332,17 +347,16 @@
   function renderStats(sig) {
     var cfg = (sig.engine && sig.engine.config) || {};
     var m = cfg.measured || {};
-    rich($('stats-note'), (m.note || '') + ' · ' + (cfg.source_note || ''));
+    rich($('stats-note'), [m.note, m.review_note, cfg.source_note].filter(Boolean).join(' · '));
     var rows = [
-      ['أفضلية النمط على EGX30 في 3 جلسات', pct(m.edge_3d_pct), 't = ' + n(m.t, 2)],
-      ['عدد الإشارات من 2018 إلى 2026', i(m.signals), ''],
-      ['صفقات بعد فلتر 5 مليون', i(m.qualified_trades), ''],
-      ['إشارات في السنة', i(m.signals_per_year), 'تقديري — تحت المراجعة'],
-      ['نسبة الوصول للهدف', n(m.win_rate_pct, 1) + '%', 'على الصفقات المكتملة ' + n(m.win_rate_completed_pct, 1) + '%'],
-      ['التوقع المقيس', pct(m.expectancy_pct), n(m.expectancy_r, 3) + 'R'],
-      ['أفضلية 2018 إلى 2021', m.periods ? pct(m.periods['2018_21']) : '—', ''],
-      ['أفضلية 2022 إلى 2024', m.periods ? pct(m.periods['2022_24']) : '—', ''],
-      ['أفضلية 2025–2026', m.periods ? pct(m.periods['2025_26']) : '—', '']
+      ['أفضلية النمط على السوق في 3 جلسات — 2018 إلى 2021', m.periods ? n(m.periods['2018_21'], 3) + 'R' : '—', ''],
+      ['أفضلية 2022 إلى 2024', m.periods ? n(m.periods['2022_24'], 3) + 'R' : '—', ''],
+      ['أفضلية 2025 إلى 2026', m.periods ? n(m.periods['2025_26'], 3) + 'R' : '—', ''],
+      ['خارج العينة', m.out_of_sample ? 'بناء ' + n(m.out_of_sample.build, 3) + 'R · اختبار ' + n(m.out_of_sample.test, 3) + 'R' : '—', ''],
+      ['إشارات في السنة', i(m.signals_per_year), ''],
+      ['نسبة الوصول للهدف', n(m.win_rate_pct, 1) + '%', ''],
+      ['التوقع المقيس', m.expectancy_r == null ? '—' : n(m.expectancy_r, 3) + 'R', 'والتخطيط المستخدم ' + n(m.planning_r, 2) + 'R'],
+      ['قيمة t', n(m.t, 2), '']
     ];
     var t = $('stats'); t.innerHTML = '';
     var tb = el('tbody');

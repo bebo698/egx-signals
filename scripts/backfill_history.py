@@ -26,7 +26,8 @@ def session_dates(prices, n):
 def verify(prices):
     last = max(r[-1][0] for r in prices.values() if r)
     mine = EL.states_on(prices, last)
-    env = dict(os.environ, PRICES='prices6.json', MINBARS=str(EL.MINBARS))
+    work = EL.write_work_prices(prices)
+    env = dict(os.environ, PRICES=os.path.basename(work), MINBARS=str(EL.MINBARS))
     p = subprocess.run([sys.executable, 'states.py'], cwd=ROOT, env=env, capture_output=True, text=True)
     if p.returncode != 0:
         print('FAIL: states.py مش شغال:', (p.stderr or '')[-300:])

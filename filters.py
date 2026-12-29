@@ -45,12 +45,16 @@ def metrics(t):
                 avg_to=avg_to, zero_vol=zero_vol, volr=volr, flow=flow, cpos=cpos,
                 ret5=ret5, h20=h20, l10=l10, ma20_dist=(px/m20-1)*100 if m20 else None)
 
-def check(m):
+QUALIFIED_PATTERN = 'اختراق قمة 52 أسبوع بفوليوم 1.5×'
+
+def check(m, for_pattern=None):
+    """فلاتر التنفيذ. النمط المؤهل بس بيستثنى من فلترين — بدليل خارج العينة (CHANGES §١٨)."""
+    skip_ext = (for_pattern == QUALIFIED_PATTERN)
     fails = []
     if m['avg_to'] < MIN_TURNOVER: fails.append(f"سيولة ضعيفة: متوسط التداول اليومي {m['avg_to']/1e6:.2f} مليون جنيه (الحد {MIN_TURNOVER/1e6:.0f} مليون)")
-    if m['zero_vol'] > 0: fails.append(f"فيه {m['zero_vol']} جلسة بدون تداول في آخر 20")
+    if m['zero_vol'] > 0 and not skip_ext: fails.append(f"فيه {m['zero_vol']} جلسة بدون تداول في آخر 20")
     if m['flow'] is not None and m['flow'] < MIN_FLOW: fails.append(f"التدفق سالب: فوليوم أيام الصعود {m['flow']:.2f}× فوليوم أيام الهبوط")
-    if m['ma20_dist'] is not None and m['ma20_dist'] > MAX_MA20_DIST: fails.append(f"ممتد: {m['ma20_dist']:.1f}% فوق MA20 (الحد {MAX_MA20_DIST:.0f}%)")
+    if m['ma20_dist'] is not None and m['ma20_dist'] > MAX_MA20_DIST and not skip_ext: fails.append(f"ممتد: {m['ma20_dist']:.1f}% فوق MA20 (الحد {MAX_MA20_DIST:.0f}%)")
     if m['cpos'] is not None and m['cpos'] < MIN_CLOSE_POS: fails.append(f"قفل في النص السفلي من المدى ({m['cpos']*100:.0f}%)")
     if m['volr'] is not None and m['volr'] < MIN_VOLR_TODAY: fails.append(f"تداول اليوم {m['volr']:.2f}× متوسطه (الحد {MIN_VOLR_TODAY:.1f}×) — فلتر تنفيذ")
     return fails

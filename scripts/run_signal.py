@@ -89,7 +89,8 @@ def resolve_data_date(res, prices, today):
 
 
 def run_states():
-    env = dict(os.environ, PRICES='prices6.json', MINBARS=str(EL.MINBARS))
+    work = EL.write_work_prices()          # prices6 + التصحيح الرسمي
+    env = dict(os.environ, PRICES=os.path.basename(work), MINBARS=str(EL.MINBARS))
     p = subprocess.run([sys.executable, 'states.py'], cwd=ROOT, env=env,
                        capture_output=True, text=True, timeout=600)
     if p.returncode != 0:
@@ -210,7 +211,11 @@ def daily(now, today):
 
     states = run_states()
     _q, pattern, _info = EL.qualify_info()
-    verified = set((load_json(os.path.join(ROOT, 'official42.json'), {}) or {}).keys())
+    verified = set()
+    for fn in sorted(__import__('glob').glob(os.path.join(ROOT, 'official*.json'))):
+        d = load_json(fn, {}) or {}
+        if isinstance(d, dict):
+            verified |= set(d.keys())
     signals = [dict(ticker=r['t'], name=r['name'], close=r['px'], chg=r['chg'], entry=r['entry'],
                     stop=r['stop'], target=r['target'], risk=r['risk'],
                     verified=(r['t'] in verified), provisional=(today == data_date))
@@ -218,6 +223,8 @@ def daily(now, today):
     counts = {}
     for r in states:
         counts[r['state']] = counts.get(r['state'], 0) + 1
+    other_patterns = sum(1 for r in states
+                         if r['state'] == 'دخول' and r.get('pattern') != pattern)
 
     hist = load_json(P_HISTORY, {'entries': []})
     entries = update_history(hist.get('entries') or [], prices, today, signals)
@@ -230,6 +237,13 @@ def daily(now, today):
                           if w['t'] not in {x['ticker'] for x in signals}], counts=counts,
                    scan=dict(universe=len(prices), evaluated=len(states), excluded=sorted(EL.excluded()),
                              verified_count=len(verified)),
+                   classification=dict(qualified_signals=len(signals),
+                                       other_pattern_signals=other_patterns,
+                                       watch=counts.get('مراقبة', 0),
+                                       no_pattern=counts.get('لا نمط', 0),
+                                       blocked=counts.get('ممنوع', 0),
+                                       evaluated=len(states), universe=len(prices),
+                                       excluded=sorted(EL.excluded())),
                    engine=dict(version=cfg.get('version'), pattern=pattern, config=cfg,
                                universe=len(prices), evaluated=len(states)),
                    history=history_summary(entries), last_good=None)

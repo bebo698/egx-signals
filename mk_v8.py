@@ -12,6 +12,7 @@ STATES = os.environ.get('STATES', 'states_126.json')
 SCORE = os.environ.get('SCORE', 'score_126.json')
 PRICES = os.environ.get('PRICES', 'prices6.json')
 QUAL = os.environ.get('QUALIFY', 'qualify_v9.json')
+QUALIFIED_PATTERN = 'اختراق قمة 52 أسبوع بفوليوم 1.5×'
 
 S = json.load(open(STATES))
 SC = {r['t']: r for r in json.load(open(SCORE))} if os.path.exists(SCORE) else {}
@@ -47,9 +48,13 @@ for r in S:
     volr = (X['v'][i] / X['v20'][i]) if X['v20'][i] else 1
     s5 = sec5(t, i)
     fails = []
-    if to52 >= -20: fails.append('قريب من قمته (%.0f%%)' % to52)
-    if volr >= 1: fails.append('فوليوم %.2f× (المطلوب أقل من ١×)' % volr)
-    if (s5 or 0) <= 0: fails.append('القطاع %+.1f%% (المطلوب موجب)' % ((s5 or 0) * 100))
+    # v9.7: الشروط التلاتة دي بتخص أنماط الهدوء (ارتداد/إعادة اختبار) — على نمط الاختراق
+    # أول اتنين بيمنعوه رياضيًا (الاختراق عند قمته وفوليومه ≥1.5×)، والتالت بيقص إشارات توقعها أعلى.
+    # القياس: to52/volr بيمنعوا كل إشارات النمط · القطاع بيشيل ٩.٥٪ من الإشارات بتوقع 0.307R مقابل 0.274R.
+    if r['pattern'] != QUALIFIED_PATTERN:
+        if to52 >= -20: fails.append('قريب من قمته (%.0f%%)' % to52)
+        if volr >= 1: fails.append('فوليوم %.2f× (المطلوب أقل من ١×)' % volr)
+        if (s5 or 0) <= 0: fails.append('القطاع %+.1f%% (المطلوب موجب)' % ((s5 or 0) * 100))
     if fails:
         near.append(dict(t=t, name=r['name'], pattern=r['pattern'], fails=fails,
                          to52=round(to52, 1), volr=round(volr, 2), sec5=round((s5 or 0) * 100, 2)))

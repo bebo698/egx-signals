@@ -18,17 +18,18 @@ for t in P:
     if len(P[t]) < int(__import__('os').environ.get('MINBARS','60')): continue
     X = PT.prep(P[t]); i = len(P[t]) - 1
     m = metrics(t)
-    fails = check(m) if m else ['مفيش بيانات كفاية']
-    warns = notes(m) if m else []
     sig = None; pname = None
     for name, fn in PT.PATTERNS:
         try: s = fn(X, i)
         except Exception: s = None
         if s: sig, pname = s, name; break
+    fails = check(m, pname) if m else ['مفيش بيانات كفاية']
+    warns = notes(m) if m else []
     close = X['c'][i]
     st = dict(t=t, name=NAME.get(t, t), px=close, chg=round((close/X['c'][i-1]-1)*100, 2))
     if sig:
-        stop = sig['stop']; entry = close
+        entry = close
+        stop = close*0.95   # v9.7: وقف ثابت ٥٪ (قرار المستخدم) — مش قاع ٥ جلسات
         tgt = entry + R*(entry-stop)
         st.update(state='دخول' if not fails else 'ممنوع', pattern=pname, entry=round(entry,3),
                   stop=round(stop,3), target=round(tgt,3), risk=round((entry-stop)/entry*100,1), reasons=fails, warn=warns)

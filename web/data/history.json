@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29 17:17",
+ "updated": "2026-12-29 17:22",
  "entries": [
   {
    "date": "2026-12-29",
@@ -9,6 +9,20 @@
    "stop": 28.08,
    "target": 35.31,
    "risk": 7.9,
+   "outcome": "مفتوح",
+   "exit_date": "",
+   "exit_price": null,
+   "ret_pct": null,
+   "sessions": 0
+  },
+  {
+   "date": "2026-12-29",
+   "ticker": "AIFI",
+   "name": "اطلس للاستثمار والصناعات الغذائية",
+   "entry": 2.87,
+   "stop": 2.727,
+   "target": 3.157,
+   "risk": 5.0,
    "outcome": "مفتوح",
    "exit_date": "",
    "exit_price": null,

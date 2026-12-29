@@ -14,6 +14,7 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 PRICES = os.path.join(ROOT, 'prices6.json')
+WORK_PRICES = os.path.join(ROOT, 'prices_work.json')   # prices6 + السلسلة الرسمية المصححة
 QUALIFY = os.path.join(ROOT, 'qualify_v9.json')
 EXCLUDE = os.path.join(ROOT, 'exclude.json')
 MINBARS = int(os.environ.get('MINBARS', '60'))
@@ -41,8 +42,44 @@ def load_json(path, default=None):
         return default
 
 
+def official_overlay():
+    """السلسلة الرسمية المصححة من أي official*.json — دي المرجع للسهم اللي اتراجع."""
+    out = {}
+    import glob
+    for fn in sorted(glob.glob(os.path.join(ROOT, 'official*.json'))):
+        d = load_json(fn, {}) or {}
+        if isinstance(d, dict):
+            out.update(d)
+    return out
+
+
+def merged_prices(base=None, overlay=None):
+    """prices6 + تصحيح السلسلة للسهم المتحقق، مع الحفاظ على أي شمعة أحدث في prices6.
+
+    من غير الدمج ده، السهم اللي سلسلته كانت بايظة (زي AIFI) بيتقيّم على قمة غلط —
+    والمحرك بيطلع نتيجة مختلفة عن كارت التحليل.
+    """
+    base = dict(base if base is not None else (load_json(PRICES, {}) or {}))
+    overlay = official_overlay() if overlay is None else overlay
+    for t, orows in overlay.items():
+        if t not in base or not orows:
+            continue
+        last_o = orows[-1][0]
+        extra = [r for r in base[t] if r[0] > last_o]
+        base[t] = list(orows) + extra
+    return base
+
+
+def write_work_prices(prices=None):
+    p = merged_prices(prices)
+    with open(WORK_PRICES, 'w', encoding='utf-8') as f:
+        json.dump(p, f)
+    return WORK_PRICES
+
+
 def load_prices():
-    return load_json(PRICES, {}) or {}
+    """الأسعار اللي المحرك والموقع الاتنين بيشتغلوا عليها (بعد التصحيح الرسمي)."""
+    return merged_prices()
 
 
 def qualify_info():
@@ -93,8 +130,6 @@ def states_on(prices, date_iso):
         X = PT.prep(sub[t])
         i = len(sub[t]) - 1
         m = metrics(t)
-        fails = check(m) if m else ['مفيش بيانات كفاية']
-        warns = notes(m) if m else []
         sig = None
         pname = None
         for name, fn in PT.PATTERNS:
@@ -105,12 +140,15 @@ def states_on(prices, date_iso):
             if s:
                 sig, pname = s, name
                 break
+        # v9.7: الفلترة بعد تحديد النمط، وcheck بتاخد النمط عشان تستثني شرطين للنمط المؤهل
+        fails = check(m, pname) if m else ['مفيش بيانات كفاية']
+        warns = notes(m) if m else []
         close = X['c'][i]
         st = dict(t=t, name=ns['NAME'].get(t, t), px=close,
                   chg=round((close / X['c'][i - 1] - 1) * 100, 2) if i >= 1 else None)
         if sig:
             entry = close
-            stop = sig['stop']
+            stop = close * 0.95      # v9.7: وقف ثابت ٥٪
             tgt = entry + R * (entry - stop)
             st.update(state='دخول' if not fails else 'ممنوع', pattern=pname,
                       entry=round(entry, 3), stop=round(stop, 3), target=round(tgt, 3),
@@ -171,7 +209,7 @@ def near_breakout(prices, date_iso, pattern_name, max_gap=8.0):
         if gap > max_gap:
             continue
         m = metrics(t)
-        fails = check(m) if m else ['مفيش بيانات كفاية']
+        fails = check(m, pattern_name) if m else ['مفيش بيانات كفاية']
         v20 = X['v20'][i]
         out.append(dict(t=t, name=ns['NAME'].get(t, t), px=X['c'][i], gap=round(gap, 2),
                         volr=round(X['v'][i] / v20, 2) if v20 else None,
