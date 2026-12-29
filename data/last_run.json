@@ -2,9 +2,9 @@
  "event": "push",
  "mode": "daily",
  "engine_outcome": "success",
- "run_id": "52568991522",
- "sha": "36d81a0",
- "finished_utc": "2026-12-29T16:57:00Z",
+ "run_id": "52569305937",
+ "sha": "15e9e3f",
+ "finished_utc": "2026-12-29T16:58:07Z",
  "log_tail": [
   "OK 2026-12-29 · إشارات النمط المؤهل: 2 · الحالات: {'دخول': 27, 'مراقبة': 7, 'لا نمط': 1, 'ممنوع': 93}",
   "تليجرام: البوت @egx1_signals_bot",
@@ -16,6 +16,6 @@
   "تليجرام: مفيش لمسة جديدة — مفيش تنبيهات",
   "/home/runner/work/egx-signals/egx-signals/scripts/session_summary.py:156: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).",
   "  now = datetime.datetime.utcnow() + datetime.timedelta(hours=2)   # القاهرة (+٢ شتا)",
-  "ملخص: بره نافذة الإغلاق (18:57 القاهرة) — مفيش رسالة"
+  "ملخص: بره نافذة الإغلاق (18:58 القاهرة) — مفيش رسالة"
  ]
 }
