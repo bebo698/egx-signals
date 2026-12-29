@@ -154,7 +154,7 @@ chk(len(sig.get('signals') or []) == ((cl.get('qualified') or {}).get('count')),
     'عدد الإشارات في الجدول = بَكِت qualified في ملف التحليل (%d)' % len(sig.get('signals') or []))
 chk(cl == (card.get('classification') or {}), 'بانل التصنيف منقول حرفيًا من ملف التحليل')
 if cl:
-    bsum = sum((cl.get(k) or {}).get('count') or 0 for k in ('qualified', 'watch', 'no_pattern', 'blocked'))
+    bsum = sum((cl.get(k) or {}).get('count') or 0 for k in ('qualified', 'watch', 'no_pattern', 'excluded'))
     chk(bsum == cl.get('total'), 'مجموع البَكِتات = %s (المجموع المحسوب %d)' % (cl.get('total'), bsum))
     chk((cl.get('watch') or {}).get('count') == len((card.get('watch') or {}).get('items') or []),
         'عدد «مراقبة» = طول ليستة تحت المراقبة (%d)' % len((card.get('watch') or {}).get('items') or []))

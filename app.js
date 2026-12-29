@@ -212,12 +212,12 @@
       ['qualified', 'دخول النمط المؤهل', 'entry'],
       ['watch', 'مراقبة', 'watch'],
       ['no_pattern', 'بلا نمط', 'none'],
-      ['blocked', 'ممنوع', 'ban']
+      ['excluded', 'ممنوع', 'ban']
     ];
     box.innerHTML = '';
     var total = 0;
     defs.forEach(function (d) {
-      var b = cls[d[0]] || {};
+      var b = cls[d[0]] || (d[0] === 'excluded' ? (cls.blocked || {}) : {});
       var v = b.count || 0;
       total += v;
       var cell = el('div', 'bucket ' + d[2]);
@@ -228,6 +228,14 @@
     });
     $('cls-total').textContent = '— ' + cls.total + ' سهم';
     var parts = [];
+    var fn = sig.funnel || {};
+    if (fn.universe != null && fn.with_today_bar != null) {
+      parts.push('السوق ' + i(fn.universe) + ' سهم · مستثنى بقرارك ' + i(fn.outside_universe) +
+        ' · داخل التصنيف ' + i(fn.classified) + ' = ' + i((cls.qualified || {}).count) + ' + ' +
+        i((cls.watch || {}).count) + ' + ' + i((cls.no_pattern || {}).count) + ' + ' + i((cls.excluded || {}).count) +
+        ' · شمعة النهاردة عند ' + i(fn.with_today_bar) + ' والباقي ' + i(fn.classified - fn.with_today_bar) + ' على شمعة ٢٨ ديسمبر');
+    }
+    if (fn.reconciliation_ar) parts.push(fn.reconciliation_ar);
     if (cls.note) parts.push(cls.note);
     parts.push('المجموع ' + total + ' من ' + cls.total + '. الأرقام دي جاية من ملف التحليل زي أي رقم تاني على الموقع.');
     rich(note, parts.join(' · '));
