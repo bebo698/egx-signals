@@ -1,10 +1,20 @@
 {
- "generated_at_cairo": "2026-12-29 18:24",
+ "generated_at_cairo": "2026-12-29 18:27",
  "attempts": [],
  "session_open": false,
  "state": "ok",
  "source": "eac-finance.com",
  "data_stamp_cairo": "2026-12-29 14:29:59",
+ "price_stamp": {
+  "asof": "2026-12-29",
+  "quote_at": "2026-12-29 14:29:59",
+  "quote_time": "14:29:59",
+  "kind": "close",
+  "label_ar": "إغلاق رسمي",
+  "generated_at": "2026-12-29 18:27",
+  "in_session": false,
+  "rule_ar": "وقت الاقتباس هو اللي بيتكتب — مش وقت ما الجوب قرأ السعر"
+ },
  "crossings": {},
  "items": [
   {
@@ -20,7 +30,12 @@
    "above_entry": true,
    "near_stop": false,
    "hit_target": false,
-   "kind": "candidate"
+   "kind": "candidate",
+   "last_price": 30.49,
+   "last_price_at": "2026-12-29 14:29:59",
+   "last_price_generated_at": "2026-12-29 18:27",
+   "last_price_kind": "close",
+   "last_price_label_ar": "إغلاق رسمي"
   },
   {
    "ticker": "AIFI",
@@ -35,7 +50,12 @@
    "above_entry": true,
    "near_stop": false,
    "hit_target": false,
-   "kind": "candidate"
+   "kind": "candidate",
+   "last_price": 2.87,
+   "last_price_at": "2026-12-29 14:29:59",
+   "last_price_generated_at": "2026-12-29 18:27",
+   "last_price_kind": "close",
+   "last_price_label_ar": "إغلاق رسمي"
   },
   {
    "ticker": "MBSC",
@@ -45,7 +65,12 @@
    "level": null,
    "vs_entry_pct": -1.05,
    "to_stop_pct": 2.39,
-   "to_target_pct": 7.84
+   "to_target_pct": 7.84,
+   "last_price": 316.98,
+   "last_price_at": "2026-12-29 14:29:59",
+   "last_price_generated_at": "2026-12-29 18:27",
+   "last_price_kind": "close",
+   "last_price_label_ar": "إغلاق رسمي"
   },
   {
    "ticker": "OIH",
@@ -55,7 +80,12 @@
    "level": null,
    "vs_entry_pct": -0.51,
    "to_stop_pct": 6.48,
-   "to_target_pct": 13.72
+   "to_target_pct": 13.72,
+   "last_price": 1.56,
+   "last_price_at": "2026-12-29 14:29:59",
+   "last_price_generated_at": "2026-12-29 18:27",
+   "last_price_kind": "close",
+   "last_price_label_ar": "إغلاق رسمي"
   },
   {
    "ticker": "HELI",
@@ -65,7 +95,12 @@
    "level": null,
    "vs_entry_pct": -2.02,
    "to_stop_pct": 7.38,
-   "to_target_pct": 19.94
+   "to_target_pct": 19.94,
+   "last_price": 6.4,
+   "last_price_at": "2026-12-29 14:29:59",
+   "last_price_generated_at": "2026-12-29 18:27",
+   "last_price_kind": "close",
+   "last_price_label_ar": "إغلاق رسمي"
   },
   {
    "ticker": "GBCO",
@@ -75,7 +110,12 @@
    "level": null,
    "vs_entry_pct": -0.26,
    "to_stop_pct": 6.39,
-   "to_target_pct": 12.85
+   "to_target_pct": 12.85,
+   "last_price": 19.3,
+   "last_price_at": "2026-12-29 14:29:59",
+   "last_price_generated_at": "2026-12-29 18:27",
+   "last_price_kind": "close",
+   "last_price_label_ar": "إغلاق رسمي"
   },
   {
    "ticker": "ARAB",
@@ -85,7 +125,12 @@
    "level": 0.3,
    "need_pct": 2.74,
    "vs_level_pct": -3.33,
-   "above_level": false
+   "above_level": false,
+   "last_price": 0.29,
+   "last_price_at": "2026-12-29 14:29:59",
+   "last_price_generated_at": "2026-12-29 18:27",
+   "last_price_kind": "close",
+   "last_price_label_ar": "إغلاق رسمي"
   },
   {
    "ticker": "COSG",
@@ -95,7 +140,12 @@
    "level": 1.94,
    "need_pct": 6.01,
    "vs_level_pct": -5.67,
-   "above_level": false
+   "above_level": false,
+   "last_price": 1.83,
+   "last_price_at": "2026-12-29 14:29:59",
+   "last_price_generated_at": "2026-12-29 18:27",
+   "last_price_kind": "close",
+   "last_price_label_ar": "إغلاق رسمي"
   },
   {
    "ticker": "KABO",
@@ -105,7 +155,12 @@
    "level": 10.0,
    "need_pct": 7.64,
    "vs_level_pct": -7.1,
-   "above_level": false
+   "above_level": false,
+   "last_price": 9.29,
+   "last_price_at": "2026-12-29 14:29:59",
+   "last_price_generated_at": "2026-12-29 18:27",
+   "last_price_kind": "close",
+   "last_price_label_ar": "إغلاق رسمي"
   },
   {
    "ticker": "ALCN",
@@ -115,7 +170,12 @@
    "level": 35.07,
    "need_pct": 15.93,
    "vs_level_pct": -13.74,
-   "above_level": false
+   "above_level": false,
+   "last_price": 30.25,
+   "last_price_at": "2026-12-29 14:29:59",
+   "last_price_generated_at": "2026-12-29 18:27",
+   "last_price_kind": "close",
+   "last_price_label_ar": "إغلاق رسمي"
   }
  ]
 }

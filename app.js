@@ -352,7 +352,8 @@
   function liveCell(ticker) {
     var td = el('td', 'num pxcell');
     var l = window.__live || {}, it = liveItem(ticker);
-    if (!it || it.px == null) {
+    var pv = it ? (it.last_price != null ? it.last_price : it.px) : null;
+    if (pv == null) {
       td.appendChild(el('b', 'pxv', '—'));
       var s0 = el('span', 'pxmeta');
       var noBar = false;
@@ -361,22 +362,18 @@
       td.appendChild(s0);
       return td;
     }
-    td.appendChild(el('b', 'pxv', px(it.px)));
+    td.appendChild(el('b', 'pxv', px(pv)));
     var meta = el('span', 'pxmeta');
-    var stamp = l.data_stamp_cairo || l.generated_at_cairo;
-    var kind, when;
-    if (l.state && l.state !== 'ok') {
-      kind = 'مش متحدّث'; when = hhmm(stamp); td.classList.add('stalepx');
-    } else if (l.session_open) {
-      kind = 'متأخر لحد ١٥ دقيقة'; when = hhmm(stamp);
-      var t = String(l.data_stamp_cairo || '').split(' ');
-      var nowm = cairoNow(), mins = null;
-      if (t[1]) { var q = t[1].split(':'); mins = (nowm.hh * 60 + nowm.mm) - (+q[0] * 60 + +q[1]); }
-      if (mins != null && mins > 60) { kind = 'مش متحدّث'; td.classList.add('stalepx'); }
-    } else {
-      kind = 'إغلاق رسمي';
-      var dp = String(stamp || '').slice(5, 10).split('-');
-      when = dp.length === 2 ? (dp[1] + '/' + dp[0]) : hhmm(stamp);
+    var quoteAt = (it.last_price_at != null) ? it.last_price_at : null;
+    var label = it.last_price_label_ar || ((l.price_stamp || {}).label_ar) || '';
+    var when = quoteAt ? hhmm(quoteAt) : '';
+    var kind = label;
+    if (!quoteAt) { kind = 'وقت الاقتباس غير معروف'; td.classList.add('stalepx'); }
+    else if (l.state && l.state !== 'ok') { kind = label + ' · مش متحدّث'; td.classList.add('stalepx'); }
+    else if (l.session_open) {
+      var q = String(quoteAt).split(' '), nowm = cairoNow(), mins = null;
+      if (q[1]) { var hq = q[1].split(':'); mins = (nowm.hh * 60 + nowm.mm) - (+hq[0] * 60 + +hq[1]); }
+      if (mins != null && mins > 60) { kind = label + ' · مش متحدّث'; td.classList.add('stalepx'); }
     }
     meta.textContent = when ? when + ' · ' + kind : kind;
     td.appendChild(meta);
@@ -394,7 +391,10 @@
       rich(meta, '');
       return;
     }
-    var items = (live.items || []).filter(function (it) { return it.px != null; });
+    var items = (live.items || []).filter(function (it) {
+      if (it.px == null) return false;
+      return (it.kind || 'candidate') === 'candidate';
+    });
     if (!items.length) {
       var e = el('div', 'empty');
       e.appendChild(el('b', null, live.state === 'ok' ? 'مفيش سعر حالي متاح للسهم/الأسهم دي.' : 'مصدر الأسعار مش راد دلوقتي.'));

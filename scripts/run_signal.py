@@ -390,6 +390,20 @@ def intraday(now, today):
                                     px=px, level=lvl, name=w.get('name') or t)
     for i in items:
         i.setdefault('kind', 'candidate')
+    # عقد حقول السعر: وقت الاقتباس اللي المصدر قاله — مش وقت ما الجوب قرأ السعر
+    quote_at = ('%s %s' % (data_date, stamp_time)) if stamp_time else None
+    pkind = 'live' if live.get('session_open') else 'close'
+    plabel = (('سعر متأخر لحد ١٥ دقيقة' if live.get('session_open') else 'إغلاق رسمي') if quote_at else 'وقت الاقتباس غير معروف')
+    live['price_stamp'] = dict(asof=data_date, quote_at=quote_at, quote_time=stamp_time, kind=pkind,
+                               label_ar=plabel, generated_at=live.get('generated_at_cairo'),
+                               in_session=bool(live.get('session_open')),
+                               rule_ar='وقت الاقتباس هو اللي بيتكتب — مش وقت ما الجوب قرأ السعر')
+    for i in items:
+        i['last_price'] = i['px']
+        i['last_price_at'] = quote_at
+        i['last_price_generated_at'] = live.get('generated_at_cairo')
+        i['last_price_kind'] = pkind
+        i['last_price_label_ar'] = plabel
     live['crossings'] = {k: v for k, v in crossings.items() if v.get('date') == sess_key}
     live['items'] = items
     write_json(P_LIVE, live)
