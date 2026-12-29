@@ -444,6 +444,7 @@
         try { renderTopBar(sig, l); } catch (e) {}
         try { renderProfiles(sig); } catch (e) {}
         try { renderReview(sig, V7); } catch (e) {}
+        try { renderEval(sig, V7); } catch (e) {}
         try { renderWatch(sig); } catch (e) {}
       });
     }
@@ -732,11 +733,41 @@
       rich(src, v7.source_ar || '');
       box.appendChild(src);
     }
+  }
+
+  function renderEval(sig, v7) {
+    var box = $('eval'); if (!box) return;
+    box.innerHTML = '';
+    var rv = sig && sig.review;
+    var dt = $('eval-date');
+    if (dt) dt.textContent = (rv && rv.last_session) ? '— جلسة ' + arabicDate(rv.last_session) : '';
+    if (v7 && v7.verdict_ar) {
+      var vd = el('div', 'notice caveat');
+      rich(vd, v7.verdict_ar);
+      box.appendChild(vd);
+    }
+    var c = (v7 && v7.counts) || null;
+    if (c) {
+      var line = el('div', 'prof-stats');
+      function stt(k, v) { var d = el('div', 'ps'); d.appendChild(el('b', null, i(v))); d.appendChild(el('span', null, k)); line.appendChild(d); }
+      stt('اتنفذت', c.filled); stt('ضربت الهدف', c.target); stt('ضربت الوقف', c.stopped);
+      stt('مش اتنفذت', c.not_filled); stt('من غير بيانات', c.no_data);
+      box.appendChild(line);
+      if (v7.counts_basis_ar) { var cb = el('p', 'fine'); rich(cb, v7.counts_basis_ar); box.appendChild(cb); }
+    }
+    box.appendChild(el('h3', 'sub-h', 'تعديلات القواعد'));
+    var rc = el('div', 'empty');
+    rc.appendChild(el('b', null, 'تعديلات القواعد لسه مجتش من المحرك.'));
+    rc.appendChild(document.createTextNode(' مش هيتكتب تعديل من غير الرقم اللي سببه — أول ما النص يوصل من المحرك هيتعرض هنا بالرقم اللي وراه.'));
+    box.appendChild(rc);
+    var host = el('div', 'eval-engine');
+    host.id = 'eval-engine';
+    box.appendChild(host);
     renderEngineReview(sig);
   }
 
   function renderEngineReview(sig) {
-    var box = $('review-engine'); if (!box) return;
+    var box = $('eval-engine'); if (!box) return;
     box.innerHTML = '';
     var rv = sig.review;
     if (!rv) {
@@ -746,6 +777,7 @@
       box.appendChild(e0);
       return;
     }
+    box.appendChild(el('h3', 'sub-h', 'أرقام صفقات المحرك (base_2r)'));
     var sm = rv.summary || {}, st = sig.stats || {};
 
     var cmp = el('div', 'rev-cmp');
@@ -847,7 +879,7 @@
 
   /* ---------- سكشنات قابلة للطي ---------- */
   var COLLAPSE_KEY = 'egx_secs_v1';
-  var COLLAPSE_IDS = ['prof-card', 'watch-card', 'review-card', 'calc-card', 'stats-card', 'hist-card'];
+  var COLLAPSE_IDS = ['prof-card', 'eval-card', 'review-card', 'watch-card', 'calc-card', 'stats-card', 'hist-card'];
   function collapseState() {
     var s = null;
     try { s = JSON.parse(window.localStorage.getItem(COLLAPSE_KEY) || 'null'); } catch (e) {}
@@ -1088,6 +1120,7 @@
       safe(function () { startLivePolling(sig); });
       safe(renderProfiles, sig);
       safe(renderWatch, sig);
+      safe(function () { renderEval(sig, v7); });
       safe(function () { renderReview(sig, v7); });
       safe(function () { renderHistory(hist, sig); });
       safe(renderStats, sig);
