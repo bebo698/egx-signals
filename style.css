@@ -410,3 +410,5 @@ tr.hitrow td:first-child { box-shadow: inset -3px 0 0 0 var(--neon, #00ff88); }
 .tbl.bkt th, .tbl.bkt td { font-size: 11.5px; padding: 6px 7px; }
 .buckets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
 @media (max-width: 760px) { .buckets { grid-template-columns: 1fr 1fr; } }
+
+.stale-strip { background: rgba(255,90,90,.12); border: 1px solid rgba(255,90,90,.45); color: #ffb3b3; font-size: 12px; padding: 8px 12px; border-radius: 10px; margin: 6px 0 10px; }

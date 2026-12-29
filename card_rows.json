@@ -1,6 +1,17 @@
 {
  "date": "2026-12-29",
+ "bar_date": "2026-12-29",
  "session": "2026-12-30",
+ "target_session": "2026-12-30",
+ "target": {
+  "target_session": "2026-12-30",
+  "bar_date": "2026-12-29",
+  "target_session_label_ar": "مرشحي جلسة ٣٠ ديسمبر ٢٠٢٦",
+  "bar_date_label_ar": "أسعار إغلاق ٢٩ ديسمبر ٢٠٢٦",
+  "target_session_stale": false,
+  "sessions_late": 0,
+  "rule_ar": "الجلسة المستهدفة = أول جلسة تداول (أحد–خميس) بعد شمعة الإغلاق — محسوبة مش مكتوبة"
+ },
  "engine": "v9.9",
  "price_stamp": {
   "asof": "2026-12-29",
@@ -8,7 +19,7 @@
   "quote_time": "14:30",
   "kind": "close",
   "label_ar": "إغلاق ٢٩ ديسمبر ٢٠٢٦ · ١٤:٣٠",
-  "generated_at": "2026-12-29T18:49:05",
+  "generated_at": "2026-12-29T18:52:58",
   "in_session": false,
   "rule_ar": "وقت السعر هو وقته هو (١٤:٣٠ إغلاق الجلسة) — مش وقت ما الشغل شاف الرقم"
  },
@@ -2813,7 +2824,7 @@
    "quote_time": "14:30",
    "kind": "close",
    "label_ar": "إغلاق ٢٩ ديسمبر ٢٠٢٦ · ١٤:٣٠",
-   "generated_at": "2026-12-29T18:49:05",
+   "generated_at": "2026-12-29T18:52:58",
    "in_session": false,
    "rule_ar": "وقت السعر هو وقته هو (١٤:٣٠ إغلاق الجلسة) — مش وقت ما الشغل شاف الرقم"
   }
@@ -4055,7 +4066,7 @@
    "last_price_at": "2026-12-29T14:30:00+02:00",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق ٢٩ ديسمبر ٢٠٢٦ · ١٤:٣٠",
-   "last_price_generated_at": "2026-12-29T18:49:05"
+   "last_price_generated_at": "2026-12-29T18:52:58"
   },
   {
    "ticker": "AIFI",
@@ -4089,7 +4100,7 @@
    "last_price_at": "2026-12-29T14:30:00+02:00",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق ٢٩ ديسمبر ٢٠٢٦ · ١٤:٣٠",
-   "last_price_generated_at": "2026-12-29T18:49:05"
+   "last_price_generated_at": "2026-12-29T18:52:58"
   }
  ],
  "watch": {

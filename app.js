@@ -310,12 +310,21 @@
     if (!tabs || !body) return;
     tabs.innerHTML = ''; body.innerHTML = '';
     var list = profileList(sig);
-    var tgt = sig.target_session || (sig.analysis && sig.analysis.session) || null;
-    var bar = sig.data_date || (sig.analysis && sig.analysis.date) || null;
-    var te = $('sig-target'), se2 = $('sig-bar');
-    if (te) te.textContent = tgt ? arabicDate(tgt) : '—';
-    if (se2) rich(se2, bar ? 'أسعار إغلاق ' + arabicDate(bar) : '');
-    $('sig-date').textContent = '';
+    var tg = sig.target || {};
+    var te = $('sig-target'), se2 = $('sig-bar'), sd = $('sig-date');
+    if (te) te.textContent = tg.target_session_label_ar || '';
+    if (se2) rich(se2, tg.bar_date_label_ar || '');
+    if (sd) sd.textContent = '';
+    var strip = $('sig-stale');
+    if (strip) {
+      if (tg.target_session_stale) {
+        strip.hidden = false;
+        rich(strip, 'البيانات متأخرة ' + (tg.sessions_late != null ? tg.sessions_late + ' جلسة' : '') +
+          ' — الجلسة المستهدفة (' + (tg.target_session || '') + ') عدّت والملف لسه على شمعة ' + (tg.bar_date || '') + '.');
+      } else {
+        strip.hidden = true;
+      }
+    }
     if (!list.length) {
       var e = el('div', 'empty');
       e.appendChild(el('b', null, 'ملف التحليل لسه مافيهوش إعدادات.'));
