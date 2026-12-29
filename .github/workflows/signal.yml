@@ -79,8 +79,8 @@ jobs:
             echo "مفيش مولّد في الريبو (scripts/gen_card_rows.py) — المطابقة مش متاحة، المرجع المنشور هو card_rows.json"
           fi
 
-      # نشر الداتا على ريبو الداتا العام (GitHub Pages/raw) — commit الداتا مش بيعمل build على Vercel
-      - name: نشر الداتا على ريبو الداتا
+      # تحضير ريبو الداتا: clone + نحفظ نسخة live.json القديمة للمقارنة (تنبيهات اللمس)
+      - name: تحضير ريبو الداتا
         if: always() && steps.gate.outputs.mode != 'skip'
         continue-on-error: true
         env:
@@ -94,35 +94,7 @@ jobs:
           git clone -q "https://x-access-token:${DATA_REPO_TOKEN}@github.com/bebo698/egx-signals-data.git" /tmp/datarepo
           mkdir -p /tmp/prevdata
           cp /tmp/datarepo/live.json /tmp/prevdata/live.json 2>/dev/null || true
-          mkdir -p /tmp/datarepo/lessons
-          for f in live.json last_run.json signal.json history.json review_v7.json spike_research.json spike_candidates.json lessons.json; do
-            [ -f "data/$f" ] && cp "data/$f" /tmp/datarepo/$f
-          done
-          if [ -f data/lessons.json ]; then
-            python3 - <<'Z7QM'
-import json, pathlib, shutil
-root = pathlib.Path('/tmp/datarepo')
-try:
-    lessons = json.loads(pathlib.Path('data/lessons.json').read_text(encoding='utf-8'))
-except Exception:
-    lessons = []
-for L in lessons:
-    src = pathlib.Path(L.get('img') or '')
-    if src.exists():
-        shutil.copy(src, root / 'lessons' / src.name)
-Z7QM
-          fi
-          cd /tmp/datarepo
-          git config user.name "bebo698"
-          git config user.email "bebo698@users.noreply.github.com"
-          git add -A
-          if git diff --cached --quiet; then
-            echo "الداتا زي ما هي — مفيش نشر"
-            exit 0
-          fi
-          git commit -q -m "data: $(date -u +%Y-%m-%dT%H:%MZ)"
-          git push -q origin main
-          echo "الداتا اتنشرت"
+          echo "ريبو الداتا جاهز"
 
       # تنبيه تليجرام عند لمس سعر التأكيد — بيشتغل بس لما الـsecrets موجودين،
       # وبيبعت في نفس الرن اللي لمس فيه السعر، مش على شيدول تاني.
@@ -177,6 +149,45 @@ Z7QM
 
       # مفيش commit على ريبو الموقع — أي push هنا بيعمل build على Vercel،
       # والداتا بتروح ريبو الداتا. لو الملف اتغير بيتبعت هناك بس.
+      # نشر الداتا على ريبو الداتا العام — commit الداتا مش بيعمل build على Vercel
+      - name: نشر الداتا على ريبو الداتا
+        if: always() && steps.gate.outputs.mode != 'skip'
+        continue-on-error: true
+        run: |
+          if [ ! -d /tmp/datarepo ]; then
+            echo "مفيش ريبو داتا — تخطي النشر"
+            exit 0
+          fi
+          mkdir -p /tmp/datarepo/lessons
+          for f in live.json last_run.json signal.json history.json review_v7.json spike_research.json spike_candidates.json lessons.json; do
+            [ -f "data/$f" ] && cp "data/$f" /tmp/datarepo/$f
+          done
+          if [ -f data/lessons.json ]; then
+            python3 - <<'Z7QM'
+import json, pathlib, shutil
+root = pathlib.Path('/tmp/datarepo')
+try:
+    lessons = json.loads(pathlib.Path('data/lessons.json').read_text(encoding='utf-8'))
+except Exception:
+    lessons = []
+for L in lessons:
+    src = pathlib.Path(L.get('img') or '')
+    if src.exists():
+        shutil.copy(src, root / 'lessons' / src.name)
+Z7QM
+          fi
+          cd /tmp/datarepo
+          git config user.name "bebo698"
+          git config user.email "bebo698@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "الداتا زي ما هي — مفيش نشر"
+            exit 0
+          fi
+          git commit -q -m "data: $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q origin main
+          echo "الداتا اتنشرت"
+
       - name: فشل الـjob لو المحرك فشل
         if: steps.engine.outcome == 'failure'
         run: |
