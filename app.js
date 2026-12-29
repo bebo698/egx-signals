@@ -1781,6 +1781,7 @@
       if ($('lessons-note')) rich($('lessons-note'), 'كل درس: شارت الحالة، أرقام القياس، والنص التحليلي. الأوامر — لما تكون موجودة — محسوبة بقاعدة النموذج، مش أوامر اتنفذت.');
       structureHeads();
       initPagers();
+      setTimeout(fitVisibleSection, 80);
     });
   }
 
@@ -1863,6 +1864,7 @@
       });
     }
     buildSubnav();
+    setTimeout(fitVisibleSection, 40);
     if (!noHash) {
       try { history.replaceState(null, '', '#' + id); } catch (e) {}
       var sec = target;
@@ -1953,6 +1955,27 @@
     show(cur);
     host.setAttribute('data-paginated', '1');
     setTimeout(function () { host.__applying = false; }, 150);
+  }
+
+  /* شبكة أمان: أي سكشن لسه فايض عن الشاشة → صفحات بعنصر واحد */
+  function fitSection(sec) {
+    if (!sec || sec.hidden) return;
+    if (sec.scrollHeight - sec.clientHeight <= 4) return;
+    var host = sec.querySelector('.sec-body') || sec;
+    if (host.getAttribute('data-fit') === '1') return;
+    var kids = [].slice.call(host.children).filter(function (c) {
+      return !(c.className + '').match(/pgbar|blk-head|sec-body/);
+    });
+    if (kids.length < 2) return;
+    host.setAttribute('data-fit', '1');
+    applyPager(host, 1, 'children');
+  }
+
+  function fitVisibleSection() {
+    var vis = [].slice.call(document.querySelectorAll('main.wrap > section')).filter(function (s) {
+      return getComputedStyle(s).display !== 'none';
+    });
+    if (vis.length) fitSection(vis[0]);
   }
 
   function initPagers() {
