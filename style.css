@@ -388,3 +388,9 @@ tr.hitrow td:first-child { box-shadow: inset -3px 0 0 0 var(--neon, #00ff88); }
 .topbar b { color: #dfeee6; font-weight: 700; }
 .topbar .warn b, .topbar .warn { color: var(--amber); }
 @media (max-width: 560px) { .topbar { font-size: 11px; gap: 4px 10px; } }
+
+/* ---------- بطاقات تعديلات القواعد ---------- */
+.fbcard { border: 1px solid var(--line2); border-radius: 12px; padding: 10px 12px; margin: 8px 0; background: rgba(255,255,255,.02); }
+.fbhead { font-size: 13.5px; font-weight: 800; color: #e6f5ee; margin-bottom: 4px; }
+.fbline { font-size: 12.5px; color: var(--muted); margin: 3px 0; line-height: 1.7; }
+.fblab { color: #9fb6a9; font-weight: 700; }

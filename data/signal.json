@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "mode": "daily",
- "generated_at_utc": "2026-12-29T16:29:55Z",
- "generated_at_cairo": "2026-12-29 18:29",
+ "generated_at_utc": "2026-12-29T16:16:15Z",
+ "generated_at_cairo": "2026-12-29 18:16",
  "engine": {
   "version": "v9.7",
   "pattern": "اختراق قمة 52 أسبوع بفوليوم 1.5×",
@@ -397,6 +397,49 @@
    "caveat_ar": "٧٧.٥٪ على ٨٠ صفقة في ٩ سنين — ثقة إحصائية ضعيفة (t=1.45). ٩ إشارات في السنة، وبيفضل فاضي أسابيع (آخر إشارة ١١ أكتوبر)."
   }
  ],
+ "analysis": {
+  "date": "2026-12-29",
+  "session": "2026-12-30",
+  "engine": "v9.7",
+  "notes": "الدخول على إغلاق الإشارة (قاعدة موحّدة ٢٩ ديسمبر). مفيش أرقام غير مقاسة.",
+  "field_notes": {
+   "level": "أعلى إغلاق في آخر ٢٥٢ جلسة قبل اليوم — نفس الرقم اللي الفلتر بيقارن بيه",
+   "above_level_pct": "(الإغلاق ÷ level − ١) × ١٠٠ — شرط النمط ≥ ٠",
+   "vol_ratio": "فوليوم اليوم ÷ متوسط ٢٠ جلسة — شرط النمط ≥ ١.٥",
+   "to52_pct": "للمراقبة: المسافة تحت القمة (سالبة) · need_pct = الحركة المطلوبة للوصول",
+   "why": "نص جاهز للعرض مبني على نفس الحقول — مش حساب تاني"
+  }
+ },
+ "counts": {
+  "دخول": 27,
+  "مراقبة": 7,
+  "لا نمط": 1,
+  "ممنوع": 93
+ },
+ "scan": {
+  "universe": 129,
+  "evaluated": 128,
+  "excluded": [
+   "CRST"
+  ],
+  "verified_count": 56
+ },
+ "history": {
+  "sessions": 1,
+  "signals": 2,
+  "closed": 0,
+  "open": 2,
+  "target": 0,
+  "stop": 0,
+  "timeout": 0,
+  "avg_ret_pct": null,
+  "win_pct": null
+ },
+ "last_good": null,
+ "attempts": [],
+ "data_stamp_cairo": "2026-12-29 14:29:59",
+ "source": "eac-finance.com",
+ "source_note": "مصدر مجاني غير رسمي · تأخير معلن ١٥ دقيقة",
  "review": {
   "last_session": "2026-12-29",
   "positions": [
@@ -1631,47 +1674,196 @@
    ]
   }
  ],
- "analysis": {
+ "session_eval": {
   "date": "2026-12-29",
-  "session": "2026-12-30",
-  "engine": "v9.7",
-  "notes": "الدخول على إغلاق الإشارة (قاعدة موحّدة ٢٩ ديسمبر). مفيش أرقام غير مقاسة.",
-  "field_notes": {
-   "level": "أعلى إغلاق في آخر ٢٥٢ جلسة قبل اليوم — نفس الرقم اللي الفلتر بيقارن بيه",
-   "above_level_pct": "(الإغلاق ÷ level − ١) × ١٠٠ — شرط النمط ≥ ٠",
-   "vol_ratio": "فوليوم اليوم ÷ متوسط ٢٠ جلسة — شرط النمط ≥ ١.٥",
-   "to52_pct": "للمراقبة: المسافة تحت القمة (سالبة) · need_pct = الحركة المطلوبة للوصول",
-   "why": "نص جاهز للعرض مبني على نفس الحقول — مش حساب تاني"
+  "basis": "كارت الجلسة (5 سهم) · R لكل سهم = (دخول − وقف) ÷ دخول · التكلفة ٠.٣٪ · التسعير على إغلاق الجلسة",
+  "source": "كارت الصبح v7 — مبني على إغلاق ٢٨ ديسمبر (٣ أنماط: دايفرجنس RSI · شمعة ابتلاع · قاع مزدوج)",
+  "counts": {
+   "total": 5,
+   "filled": 2,
+   "target": 0,
+   "stop": 0,
+   "not_filled": 2,
+   "no_data": 1
+  },
+  "net": {
+   "r_gross": -0.119,
+   "r_net": -0.213,
+   "pct_gross": -0.385,
+   "pct_net": -0.685,
+   "per_trade_note": "R محسوب بمخاطرة كل سهم نفسه، مش ٥٪ مفترضة"
+  },
+  "verdict_ar": "خسارة — صغيرة وغير محسومة: ولا صفقة اتقفلت، الأرقام تسعير على الإغلاق",
+  "context": {
+   "last_12": {
+    "n": 12,
+    "win": 1,
+    "loss": 11,
+    "avg_r": -0.901
+   },
+   "log_30": {
+    "sessions": 30,
+    "signals": 51,
+    "target": 12,
+    "stop": 33,
+    "open": 4,
+    "time": 2
+   },
+   "full": {
+    "signals": 2573,
+    "win_pct": 45.9,
+    "expectancy_R": 0.279,
+    "t": 9.74,
+    "per_year": 286,
+    "periods": {
+     "2018-21": 0.34,
+     "2022-24": 0.2,
+     "2025-26": 0.32
+    }
+   },
+   "context_ar": "آخر ١٢ مقفولة ١ فوز/١١ خسارة بمتوسط −0.901R · السجل الكامل ٢,٥٧٣ إشارة بفوز ٤٥٫٩٪ و+0.279R (t=9.74)"
+  },
+  "feedback": [
+   {
+    "date": "2026-12-29",
+    "rule_ar": "الدخول = إغلاق الإشارة بدل كسر مستوى التأكيد +٠.٥٪",
+    "forced_by_ar": "نفس السهم كان له سعرين في نفس اليوم: AIFI 2.904 على الكارت مقابل 2.870 على الموقع (فرق ١.٢٪)، والقياس +0.278R كان محسوب على أساس الإغلاق",
+    "numbers_ar": "2.904 مقابل 2.870 · +0.278R على قاعدة الإغلاق",
+    "evidence_after_ar": "أول دليل بعد التبني: ٢ من ٥ أسهم ما اتنفذوش بـ٠.١٪ و٠.٣٪ · وبقاعدة الإغلاق كان متوسط الخمسة +0.155٪ بدل −0.385٪"
+   },
+   {
+    "date": "2026-12-29",
+    "rule_ar": "المقاومة = أعلى هاي سابق في ٢٥٢ جلسة (من غير شمعة النهاردة) بدل «أقرب قمة»",
+    "forced_by_ar": "أقرب قمة طلعت فتلة شمعة في نفس موجة الصعود، مش عرض بيع: ICFC 30.790 شمعة ٨ ديسمبر قافلة 29.65 · AIFI 2.880 شمعة ٢٨ ديسمبر قافلة 2.840",
+    "numbers_ar": "30.790 (+١.٠٪) و2.880 (+٠.٣٪) مقابل 31.000 (+١.٧٪) و2.900 (+١.١٪)",
+    "evidence_after_ar": "شمعة النهاردة كانت مستبعدة أصلًا — الغلط كان في التعريف مش في النافذة"
+   }
+  ],
+  "rules_changed": 2,
+  "feedback_note_ar": "كل قاعدة اتغيّرت ومعاها الرقم اللي فرضها.",
+  "not_attributed_ar": "مراجعة وقف ATR متجدولة ١١ يناير بطلب من المستخدم ٢٨ ديسمبر — مش رد فعل على نتيجة آخر ١٢."
+ },
+ "session_stocks": {
+  "date": "2026-12-29",
+  "title_ar": "أسهم جلسة اليوم",
+  "source": "كارت الصبح v7 — مبني على إغلاق ٢٨ ديسمبر (٣ أنماط: دايفرجنس RSI · شمعة ابتلاع · قاع مزدوج)",
+  "source_kind": "seed",
+  "count": 5,
+  "filled": 2,
+  "not_filled": 2,
+  "no_data": 1,
+  "names": [
+   {
+    "ticker": "MBSC",
+    "name": "Misr Beni Suef Cement",
+    "entry": 320.34,
+    "stop": 309.59,
+    "target": 341.83,
+    "status": "not_filled",
+    "risk_pct": null,
+    "fill_kind": null,
+    "fill_price": null,
+    "close": 316.98,
+    "pnl_pct": null,
+    "pnl_net_pct": null,
+    "hit_stop": false,
+    "hit_target": false,
+    "gap_pct": -0.11,
+    "comment_ar": "ما اتنفذش — أعلى 320.000 أقل من الدخول 320.340 بـ٠٫١٪"
+   },
+   {
+    "ticker": "CLHO",
+    "name": "Cleopatra Hospital Company",
+    "entry": 13.59,
+    "stop": 12.08,
+    "target": 16.61,
+    "status": "no_data",
+    "risk_pct": null,
+    "fill_kind": null,
+    "fill_price": null,
+    "close": null,
+    "pnl_pct": null,
+    "pnl_net_pct": null,
+    "hit_stop": false,
+    "hit_target": false,
+    "gap_pct": null,
+    "comment_ar": "مفيش شمعة ٢٩ ديسمبر ٢٠٢٦ — البيانات لسه على ٢٨ ديسمبر ٢٠٢٦"
+   },
+   {
+    "ticker": "OIH",
+    "name": "Orascom Investment Holding",
+    "entry": 1.568,
+    "stop": 1.465,
+    "target": 1.774,
+    "status": "open",
+    "risk_pct": 6.57,
+    "fill_kind": "لمس",
+    "fill_price": 1.568,
+    "close": 1.56,
+    "pnl_pct": -0.51,
+    "pnl_net_pct": -0.81,
+    "hit_stop": false,
+    "hit_target": false,
+    "gap_pct": null,
+    "comment_ar": "اتنفذ عند 1.568 · قفل 1.560 · −0.51٪ · لسه مفتوح (وقف 1.465 · هدف 1.774)"
+   },
+   {
+    "ticker": "HELI",
+    "name": "Heliopolis Housing",
+    "entry": 6.532,
+    "stop": 5.96,
+    "target": 7.676,
+    "status": "not_filled",
+    "risk_pct": null,
+    "fill_kind": null,
+    "fill_price": null,
+    "close": 6.4,
+    "pnl_pct": null,
+    "pnl_net_pct": null,
+    "hit_stop": false,
+    "hit_target": false,
+    "gap_pct": -0.34,
+    "comment_ar": "ما اتنفذش — أعلى 6.510 أقل من الدخول 6.532 بـ٠٫٣٪"
+   },
+   {
+    "ticker": "GBCO",
+    "name": "GB Corp",
+    "entry": 19.35,
+    "stop": 18.14,
+    "target": 21.78,
+    "status": "open",
+    "risk_pct": 6.25,
+    "fill_kind": "لمس",
+    "fill_price": 19.35,
+    "close": 19.3,
+    "pnl_pct": -0.26,
+    "pnl_net_pct": -0.56,
+    "hit_stop": false,
+    "hit_target": false,
+    "gap_pct": null,
+    "comment_ar": "اتنفذ عند 19.350 · قفل 19.300 · −0.26٪ · لسه مفتوح (وقف 18.140 · هدف 21.780)"
+   }
+  ],
+  "note_ar": "خطط كارت الجلسة ونتيجتها — قسم منفصل، مش مراكز مفتوحة ومش داخل في مرشحي النموذج.",
+  "price_stamp": {
+   "asof": "2026-12-29",
+   "quote_at": "2026-12-29T14:30:00+02:00",
+   "quote_time": "14:30",
+   "kind": "close",
+   "label_ar": "إغلاق ٢٩ ديسمبر ٢٠٢٦ · ١٤:٣٠",
+   "generated_at": "2026-12-29T18:29:45",
+   "in_session": false,
+   "rule_ar": "وقت السعر هو وقته هو (١٤:٣٠ إغلاق الجلسة) — مش وقت ما الشغل شاف الرقم"
   }
  },
- "counts": {
-  "دخول": 27,
-  "مراقبة": 7,
-  "لا نمط": 1,
-  "ممنوع": 93
- },
- "scan": {
-  "universe": 129,
-  "evaluated": 128,
-  "excluded": [
-   "CRST"
-  ],
-  "verified_count": 56
- },
- "history": {
-  "sessions": 1,
-  "signals": 2,
-  "closed": 0,
-  "open": 2,
-  "target": 0,
-  "stop": 0,
-  "timeout": 0,
-  "avg_ret_pct": null,
-  "win_pct": null
- },
- "last_good": null,
- "attempts": [],
- "data_stamp_cairo": "2026-12-29 14:29:59",
- "source": "eac-finance.com",
- "source_note": "مصدر مجاني غير رسمي · تأخير معلن ١٥ دقيقة"
+ "price_stamp": {
+  "asof": "2026-12-29",
+  "quote_at": "2026-12-29T14:30:00+02:00",
+  "quote_time": "14:30",
+  "kind": "close",
+  "label_ar": "إغلاق ٢٩ ديسمبر ٢٠٢٦ · ١٤:٣٠",
+  "generated_at": "2026-12-29T18:29:45",
+  "in_session": false,
+  "rule_ar": "وقت السعر هو وقته هو (١٤:٣٠ إغلاق الجلسة) — مش وقت ما الشغل شاف الرقم"
+ }
 }

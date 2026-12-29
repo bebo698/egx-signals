@@ -738,32 +738,82 @@
   function renderEval(sig, v7) {
     var box = $('eval'); if (!box) return;
     box.innerHTML = '';
-    var rv = sig && sig.review;
+    var se = (sig && sig.session_eval) || null;
     var dt = $('eval-date');
-    if (dt) dt.textContent = (rv && rv.last_session) ? '— جلسة ' + arabicDate(rv.last_session) : '';
-    if (v7 && v7.verdict_ar) {
-      var vd = el('div', 'notice caveat');
-      rich(vd, v7.verdict_ar);
-      box.appendChild(vd);
+    if (dt) dt.textContent = (se && se.date) ? '— جلسة ' + arabicDate(se.date) : ((sig && sig.review && sig.review.last_session) ? '— جلسة ' + arabicDate(sig.review.last_session) : '');
+    if (!se) {
+      var e0 = el('div', 'empty');
+      e0.appendChild(el('b', null, 'تقييم الجلسة لسه مش منزّل.'));
+      e0.appendChild(document.createTextNode(' بيظهر أول ما ملف التحليل يحمل بلوك session_eval.'));
+      box.appendChild(e0);
+      renderEngineReview(sig);
+      return;
     }
-    var c = (v7 && v7.counts) || null;
-    if (c) {
-      var line = el('div', 'prof-stats');
-      function stt(k, v) { var d = el('div', 'ps'); d.appendChild(el('b', null, i(v))); d.appendChild(el('span', null, k)); line.appendChild(d); }
-      stt('اتنفذت', c.filled); stt('ضربت الهدف', c.target); stt('ضربت الوقف', c.stopped);
-      stt('مش اتنفذت', c.not_filled); stt('من غير بيانات', c.no_data);
-      box.appendChild(line);
-      if (v7.counts_basis_ar) { var cb = el('p', 'fine'); rich(cb, v7.counts_basis_ar); box.appendChild(cb); }
+    if (se.verdict_ar) { var vd = el('div', 'notice caveat'); rich(vd, se.verdict_ar); box.appendChild(vd); }
+    var c = se.counts || {}, nw = se.net || {};
+    var line = el('div', 'prof-stats');
+    function stt(k, v) { var d = el('div', 'ps'); d.appendChild(el('b', null, i(v))); d.appendChild(el('span', null, k)); line.appendChild(d); }
+    stt('اتنفذت', c.filled); stt('ضربت الهدف', c.target); stt('ضربت الوقف', c.stop);
+    stt('مش اتنفذت', c.not_filled); stt('من غير بيانات', c.no_data);
+    box.appendChild(line);
+    var nl = el('div', 'rev-cmp');
+    function side(lab, val, sub, cls) {
+      var d = el('div', 'rev-side' + (cls ? ' ' + cls : ''));
+      d.appendChild(el('span', 'rev-lab', lab));
+      d.appendChild(el('b', 'rev-val', val));
+      if (sub) d.appendChild(el('span', 'rev-sub', sub));
+      nl.appendChild(d);
     }
-    box.appendChild(el('h3', 'sub-h', 'تعديلات القواعد'));
-    var rc = el('div', 'empty');
-    rc.appendChild(el('b', null, 'تعديلات القواعد لسه مجتش من المحرك.'));
-    rc.appendChild(document.createTextNode(' مش هيتكتب تعديل من غير الرقم اللي سببه — أول ما النص يوصل من المحرك هيتعرض هنا بالرقم اللي وراه.'));
-    box.appendChild(rc);
-    var host = el('div', 'eval-engine');
-    host.id = 'eval-engine';
-    box.appendChild(host);
-    renderEngineReview(sig);
+    side('صافي R للجلسة', nw.r_net == null ? '—' : n(nw.r_net, 3) + 'R',
+      'خام ' + (nw.r_gross == null ? '—' : n(nw.r_gross, 3) + 'R'), (nw.r_net != null && nw.r_net < 0) ? 'down' : 'up');
+    side('صافي النسبة للصفقة', nw.pct_net == null ? '—' : pct(nw.pct_net),
+      'خام ' + (nw.pct_gross == null ? '—' : pct(nw.pct_gross)), (nw.pct_net != null && nw.pct_net < 0) ? 'down' : 'up');
+    box.appendChild(nl);
+    if (nw.per_trade_note) { var pn = el('p', 'fine'); rich(pn, nw.per_trade_note); box.appendChild(pn); }
+    if (se.basis) { var bs = el('p', 'fine'); rich(bs, se.basis); box.appendChild(bs); }
+
+    var cx = se.context || {};
+    if (cx.context_ar || cx.last_12 || cx.full) {
+      box.appendChild(el('h3', 'sub-h', 'السياق — جلسة واحدة مش صورة'));
+      var cl = el('div', 'rev-cmp');
+      var l12 = cx.last_12 || {}, fu = cx.full || {};
+      var d1 = el('div', 'rev-side down');
+      d1.appendChild(el('span', 'rev-lab', 'آخر ' + i(l12.n) + ' صفقة مقفولة'));
+      d1.appendChild(el('b', 'rev-val', l12.avg_r == null ? '—' : n(l12.avg_r, 3) + 'R'));
+      d1.appendChild(el('span', 'rev-sub', 'فوز ' + i(l12.win) + ' / خسارة ' + i(l12.loss)));
+      cl.appendChild(d1);
+      var d2 = el('div', 'rev-side up');
+      d2.appendChild(el('span', 'rev-lab', 'السجل الكامل'));
+      d2.appendChild(el('b', 'rev-val', fu.expectancy_R == null ? '—' : n(fu.expectancy_R, 3) + 'R'));
+      d2.appendChild(el('span', 'rev-sub', i(fu.signals) + ' إشارة · فوز ' + (fu.win_pct == null ? '—' : n(fu.win_pct, 1) + '٪')));
+      cl.appendChild(d2);
+      box.appendChild(cl);
+      if (cx.context_ar) { var ca = el('p', 'fine'); rich(ca, cx.context_ar); box.appendChild(ca); }
+    }
+
+    var fb = se.feedback || [];
+    box.appendChild(el('h3', 'sub-h', 'تعديلات القواعد' + (se.rules_changed != null ? ' — ' + i(se.rules_changed) : '')));
+    if (!fb.length) {
+      var e1 = el('div', 'empty');
+      e1.appendChild(el('b', null, 'الجلسة دي مغيّرتش أي قاعدة.'));
+      e1.appendChild(document.createTextNode(' صفر تعديل — مش كل جلسة لازم تطلع منها درس.'));
+      box.appendChild(e1);
+    } else {
+      fb.forEach(function (f, k) {
+        var cd = el('div', 'fbcard');
+        var hd = el('div', 'fbhead');
+        hd.appendChild(el('b', null, i(k + 1) + '. '));
+        rich(hd, f.rule_ar || '');
+        cd.appendChild(hd);
+        if (f.forced_by_ar) { var p = el('p', 'fbline'); p.appendChild(el('span', 'fblab', 'اللي فرضها: ')); rich(p, f.forced_by_ar); cd.appendChild(p); }
+        if (f.numbers_ar) { var p2 = el('p', 'fbline'); p2.appendChild(el('span', 'fblab', 'الأرقام: ')); rich(p2, f.numbers_ar); cd.appendChild(p2); }
+        if (f.evidence_after_ar) { var p3 = el('p', 'fbline'); p3.appendChild(el('span', 'fblab', 'الدليل بعد التبني: ')); rich(p3, f.evidence_after_ar); cd.appendChild(p3); }
+        box.appendChild(cd);
+      });
+    }
+    if (se.feedback_note_ar) { var fn = el('p', 'fine'); rich(fn, se.feedback_note_ar); box.appendChild(fn); }
+    if (se.not_attributed_ar) { var na = el('div', 'notice'); rich(na, se.not_attributed_ar); box.appendChild(na); }
+    if (se.source) { var src = el('p', 'fine'); rich(src, se.source); box.appendChild(src); }
   }
 
   function renderEngineReview(sig) {
