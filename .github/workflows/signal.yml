@@ -6,6 +6,8 @@ name: signal
 on:
   schedule:
     - cron: '*/15 7-14 * * 0-4'      # الأحد–الخميس · 07:00–14:59 UTC
+  push:
+    branches: [main]          # أي push على main = تشغيل يومي يدوي (للاختبار والتحديث)
   workflow_dispatch:
     inputs:
       mode:
@@ -34,7 +36,10 @@ jobs:
       - name: قرار الفاير (بوقت القاهرة)
         id: gate
         run: |
-          if [ -n "${{ inputs.mode }}" ]; then
+          if [ "${{ github.event_name }}" = "push" ]; then
+            echo "mode=daily" >> "$GITHUB_OUTPUT"
+            echo "cairo_now=push" >> "$GITHUB_OUTPUT"
+          elif [ -n "${{ inputs.mode }}" ]; then
             echo "mode=${{ inputs.mode }}" >> "$GITHUB_OUTPUT"
             echo "cairo_now=manual" >> "$GITHUB_OUTPUT"
           else
