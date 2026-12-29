@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "mode": "daily",
- "generated_at_utc": "2026-12-29T20:45:55Z",
- "generated_at_cairo": "2026-12-29 22:45",
+ "generated_at_utc": "2026-12-29T20:57:05Z",
+ "generated_at_cairo": "2026-12-29 22:56",
  "engine": {
   "version": "v9.7",
   "pattern": "اختراق قمة 52 أسبوع بفوليوم 1.5×",
