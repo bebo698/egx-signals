@@ -18,8 +18,7 @@ REQUIRED = [
     'VERSION', 'states.py', 'filters.py', 'patterns.py', 'names.py', 'dict.py',
     'prices6.json', 'qualify_v9.json', 'exclude.json', 'bibo/__init__.py', 'bibo/fetch.py',
     'bibo/exits.py', 'bibo/horizons.py', 'scripts/run_signal.py', 'scripts/session_gate.py',
-    'scripts/engine_lib.py', 'scripts/fetch_sources.py', 'web/index.html', 'web/app.js',
-    'web/style.css', 'web/vercel.json', 'site_config.json', '.github/workflows/signal.yml',
+    'scripts/engine_lib.py', 'scripts/fetch_sources.py', 'index.html', 'app.js', 'style.css', 'vercel.json', 'site_config.json', '.github/workflows/signal.yml',
 ]
 fails = []
 
@@ -49,21 +48,21 @@ rc = BH.verify(prices)
 chk(rc == 0, 'مخرج الجسر = مخرج states.py')
 
 print('٤) ملفات الموقع سليمة')
-for f in ('web/data/signal.json', 'web/data/history.json', 'web/data/live.json'):
+for f in ('data/signal.json', 'data/history.json', 'data/live.json'):
     p = os.path.join(ROOT, f)
     try:
         d = json.load(open(p, encoding='utf-8'))
         chk(isinstance(d, dict), '%s JSON صالح' % f)
     except Exception as e:
         chk(False, '%s JSON بايظ (%s)' % (f, e))
-sig = json.load(open(os.path.join(ROOT, 'web/data/signal.json'), encoding='utf-8'))
+sig = json.load(open(os.path.join(ROOT, 'data/signal.json'), encoding='utf-8'))
 cfg = json.load(open(os.path.join(ROOT, 'site_config.json'), encoding='utf-8'))
 chk(sig.get('engine', {}).get('config', {}).get('version') == cfg.get('version'),
     'نسخة الموقع في signal.json = نسخة site_config (%s)' % cfg.get('version'))
 chk(sig.get('data_date') == last, 'data_date في signal.json (%s) = آخر جلسة في البيانات' % sig.get('data_date'))
 chk(cfg['measured'].get('planning_r') is not None, 'رقم التوقع للتخطيط موجود (%sR) — مصدر واحد للهيرو والجدول' % cfg['measured'].get('planning_r'))
 chk(cfg['measured'].get('signals_per_year') is not None, 'رقم إشارات/سنة موجود (%s)' % cfg['measured'].get('signals_per_year'))
-hist = json.load(open(os.path.join(ROOT, 'web/data/history.json'), encoding='utf-8'))
+hist = json.load(open(os.path.join(ROOT, 'data/history.json'), encoding='utf-8'))
 hrows = {(h['date'], h['ticker']): h for h in (hist.get('entries') or [])}
 mismatch = []
 for srow in (sig.get('signals') or []):

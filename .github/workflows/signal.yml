@@ -89,7 +89,7 @@ jobs:
               finished_utc=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
               log_tail=log.strip().splitlines()[-25:],
           )
-          p = pathlib.Path('web/data/last_run.json')
+          p = pathlib.Path('data/last_run.json')
           p.parent.mkdir(parents=True, exist_ok=True)
           p.write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
           print('wrote', p)
@@ -111,5 +111,5 @@ jobs:
       - name: فشل الـjob لو المحرك فشل
         if: steps.engine.outcome == 'failure'
         run: |
-          echo "المحرك فشل — شوف web/data/last_run.json"
+          echo "المحرك فشل — شوف data/last_run.json"
           exit 1

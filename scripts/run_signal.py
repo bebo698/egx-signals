@@ -23,7 +23,7 @@ import fetch_sources as FS         # noqa: E402
 
 CAIRO = ZoneInfo('Africa/Cairo')
 SESSION_DAYS = {6, 0, 1, 2, 3}     # الأحد–الخميس (Mon=0)
-WEB = os.path.join(ROOT, 'web', 'data')
+WEB = os.path.join(ROOT, 'data')
 P_SIGNAL = os.path.join(WEB, 'signal.json')
 P_HISTORY = os.path.join(WEB, 'history.json')
 P_LIVE = os.path.join(WEB, 'live.json')
