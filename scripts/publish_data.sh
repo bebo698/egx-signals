@@ -54,9 +54,10 @@ if [ "$allow" != "1" ]; then
   exit 0
 fi
 
+note "DATA PATH: app-repo-fallback (الريبو العام فشل · mode=$MODE)"
 git add data/
 if git diff --cached --quiet; then
-  note "DATA PATH: app-repo (مفيش تغيير)"
+  note "DATA PATH: app-repo-fallback (مفيش تغيير)"
   exit 0
 fi
 git config user.name "bebo698"
