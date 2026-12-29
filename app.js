@@ -96,6 +96,47 @@
   }
 
   /* ---------- الواجهة ---------- */
+  /* ---------- شريط اليوم/آخر تحديث: القيم من ملف البيانات، مش من ساعة المتصفح ---------- */
+  function arTime(hhmmStr) {
+    var m = String(hhmmStr || '').match(/([0-9]{1,2}):([0-9]{2})/);
+    if (!m) return '';
+    var h = +m[1], mi = m[2], suf = h >= 12 ? 'م' : 'ص';
+    var h12 = h % 12; if (!h12) h12 = 12;
+    return h12 + ':' + mi + ' ' + suf;
+  }
+  function weekdayAr(iso) {
+    if (!iso) return '';
+    var d = new Date(iso + 'T00:00:00Z');
+    if (isNaN(d)) return '';
+    return new Intl.DateTimeFormat('ar-EG', { weekday: 'long', timeZone: 'UTC' }).format(d);
+  }
+  function renderTopBar(sig, live) {
+    var box = $('topbar'); if (!box) return;
+    box.innerHTML = '';
+    function item(lab, val, cls) {
+      var sp = el('span', 'tb-item' + (cls ? ' ' + cls : ''));
+      sp.appendChild(el('span', 'tb-lab', lab + ' '));
+      sp.appendChild(el('b', null, val));
+      box.appendChild(sp);
+    }
+    var dd = (sig && sig.data_date) || (sig && sig.analysis && sig.analysis.date) || null;
+    if (dd) item('اليوم:', weekdayAr(dd) + ' ' + arabicDate(dd));
+    else item('اليوم:', 'تاريخ الجلسة مش في الملف', 'warn');
+    var gen = (sig && sig.generated_at_cairo) || null;
+    if (gen) {
+      var gp = String(gen).split(' ');
+      item('آخر تحديث للبيانات:', (gp[1] ? arTime(gp[1]) : '') + (gp[0] ? ' · ' + gp[0] : ''));
+    } else {
+      item('آخر تحديث للبيانات:', 'مش متاح', 'warn');
+    }
+    var stamp = (live && live.data_stamp_cairo) || (sig && sig.data_stamp_cairo) || null;
+    if (stamp) {
+      var sp2 = String(stamp).split(' ');
+      item('آخر سعر من المصدر:', (sp2[1] ? arTime(sp2[1]) : '') + (sp2[0] ? ' · ' + sp2[0] : ''));
+    }
+    if (live && live.state && live.state !== 'ok') item('مصدر السعر:', 'مش راد — آخر رقم معروض بتاريخه', 'warn');
+  }
+
   function renderHero(sig) {
     var cfg = (sig.engine && sig.engine.config) || {};
     var h = cfg.hero || {}, m = cfg.measured || {};
@@ -278,12 +319,7 @@
       tr.appendChild(el('td', 'num', riskV == null ? '—' : n(riskV, 1) + '%'));
       var tdd = el('td');
       if (s.provisional) tdd.appendChild(el('span', 'pill prov', 'أولية'));
-      if (s.legacy) {
-        var lgp = el('span', 'pill legacy', 'قديم');
-        if (s.legacy_note) lgp.title = s.legacy_note;
-        tdd.appendChild(document.createTextNode(' '));
-        tdd.appendChild(lgp);
-      }
+
       if (s.verified != null) {
         tdd.appendChild(document.createTextNode(' '));
         tdd.appendChild(el('span', 'pill ver', s.verified ? 'بيانات متحققة' : 'بيانات غير متحققة'));
@@ -405,6 +441,7 @@
         if (!l) return;
         window.__live = l;
         try { renderLiveCard(l, sig); } catch (e) {}
+        try { renderTopBar(sig, l); } catch (e) {}
         try { renderProfiles(sig); } catch (e) {}
         try { renderReview(sig, V7); } catch (e) {}
         try { renderWatch(sig); } catch (e) {}
@@ -581,7 +618,7 @@
         var tc = el('td', 'num');
         tc.appendChild(document.createTextNode(x.ticker));
         if (x.legacy) {
-          var lp = el('span', 'pill legacy', 'قديم');
+          var lp = el('span', 'pill legacy', 'أرقام كارت الصبح');
           if (x.legacy_note) lp.title = x.legacy_note;
           tc.appendChild(document.createTextNode(' '));
           tc.appendChild(lp);
@@ -620,7 +657,7 @@
     });
     box.appendChild(t);
     var fn = el('p', 'fine');
-    rich(fn, 'كل صف جاي من ملف التحليل زي ما هو (log في card_rows.json) — التاريخ والسعر والنتيجة وسبب الخروج. الصفوف اللي عليها «قديم» أرقامها من كارت النسخة القديمة ومتحسبتش على قواعد النموذج الحالي.');
+    rich(fn, 'كل صف جاي من ملف التحليل زي ما هو (log في card_rows.json) — التاريخ والسعر والنتيجة وسبب الخروج. الصفوف اللي عليها «أرقام كارت الصبح» اتعرضت في كارت الصبح بأرقام النسخة القديمة (دخول بكسر مستوى التأكيد)، والأرقام القديمة مكتوبة تحتها بالظبط.');
     box.appendChild(fn);
   }
 
@@ -1044,6 +1081,7 @@
       window.__live = live;
       function safe(fn, arg) { try { fn(arg); } catch (e) { if (window.console) console.error(e); } }
       safe(paintStatus, sig);
+      safe(function () { renderTopBar(sig, live); });
       safe(renderHero, sig);
       safe(renderClass, sig);
       safe(function () { renderRule(sig.engine && sig.engine.config); });

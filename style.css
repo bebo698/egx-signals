@@ -376,3 +376,15 @@ td.pxcell.stalepx .pxmeta { color: var(--amber); }
 tr.hitrow td { background: rgba(0, 255, 136, .07); }
 tr.hitrow td:first-child { box-shadow: inset -3px 0 0 0 var(--neon, #00ff88); }
 .pill.hit { color: #04150c; background: linear-gradient(180deg, #4dffa6, #23d97e); box-shadow: 0 0 12px rgba(46, 232, 138, .5); font-weight: 800; }
+
+/* ---------- شريط اليوم/آخر تحديث ---------- */
+.topbar {
+  display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center;
+  margin: 0 0 10px; padding: 8px 12px; border-radius: 12px;
+  background: rgba(0, 255, 136, .05); border: 1px solid var(--line2);
+  font-size: 12px; color: var(--muted);
+}
+.topbar .tb-lab { color: var(--muted); }
+.topbar b { color: #dfeee6; font-weight: 700; }
+.topbar .warn b, .topbar .warn { color: var(--amber); }
+@media (max-width: 560px) { .topbar { font-size: 11px; gap: 4px 10px; } }
