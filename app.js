@@ -1896,9 +1896,8 @@
   }
 
   function applyPager(host, per) {
-    if (!host || host.getAttribute('data-paginated') === '1' && host.__items && host.__items.length) {
-      /* إعادة حساب على نفس العناصر */
-    }
+    if (!host) return;
+    host.__applying = true;
     var items = pagerItems(host);
     if (!items.length) return;
     var pages = Math.ceil(items.length / per);
@@ -1930,6 +1929,7 @@
     host.appendChild(bar);
     show(cur);
     host.setAttribute('data-paginated', '1');
+    setTimeout(function () { host.__applying = false; }, 150);
   }
 
   function initPagers() {
@@ -1939,11 +1939,8 @@
       applyPager(host, p.per);
       if (host.__watcher) host.__watcher.disconnect();
       var t = null;
-      host.__watcher = new MutationObserver(function (muts) {
-        var external = muts.some(function (m) {
-          return !(m.target && m.target.className && (m.target.className + '').match(/pgbar/));
-        });
-        if (!external) return;
+      host.__watcher = new MutationObserver(function () {
+        if (host.__applying) return;
         clearTimeout(t);
         t = setTimeout(function () { host.__page = 0; applyPager(host, p.per); }, 60);
       });
