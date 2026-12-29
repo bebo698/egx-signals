@@ -101,7 +101,10 @@ footer p{margin:0 0 8px}
 
 /* جداول عريضة على الموبايل: سكرول أفقي بدل القص */
 @media (max-width: 760px) {
-  #signals, #watch, #history { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+  main, .wrap, .card { min-width: 0; max-width: 100%; }
+  #signals, #watch, #history, #stats { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
   #signals .tbl, #watch .tbl, #history .tbl { min-width: 640px; }
+  #stats .tbl { min-width: 0; }
   .tbl tr.whyrow .why, .tbl tr.whyrow .pos { font-size: 12px; }
 }
