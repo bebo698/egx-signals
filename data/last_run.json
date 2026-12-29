@@ -2,16 +2,17 @@
  "event": "push",
  "mode": "daily",
  "engine_outcome": "success",
- "run_id": "52607657309",
- "sha": "e2b768f",
- "finished_utc": "2026-12-29T20:31:15Z",
+ "run_id": "52607794281",
+ "sha": "3fb31d7",
+ "finished_utc": "2026-12-29T20:32:03Z",
  "log_tail": [
   "OK 2026-12-29 · إشارات النمط المؤهل: 2 · الحالات: {'دخول': 27, 'مراقبة': 7, 'لا نمط': 1, 'ممنوع': 93}",
   "تليجرام: البوت @egx1_signals_bot",
   "تليجرام: chat id محفوظ من قبل = 807719797",
   "تليجرام: chat id اتحفظ في data/telegram_chat.json",
   "تليجرام: مفيش لمسة جديدة — مفيش تنبيهات",
-  "ملخص: بره نافذة الإغلاق (22:31 القاهرة) — مفيش رسالة",
-  "DATA PATH: data-repo (مفيش DATA_REPO_TOKEN)"
+  "ملخص: بره نافذة الإغلاق (22:32 القاهرة) — مفيش رسالة",
+  "DATA PATH: data-repo (مفيش DATA_REPO_TOKEN)",
+  "DATA PATH: app-repo-fallback (الريبو العام فشل · mode=daily)"
  ]
 }
