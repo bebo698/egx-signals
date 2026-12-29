@@ -153,22 +153,23 @@ def main():
         print(text)
         return 0
 
-    test = '--test' in sys.argv
-    now = datetime.datetime.utcnow() + datetime.timedelta(hours=2)   # القاهرة (+٢ شتا)
-    if test:
-        print('ملخص: وضع التجربة — الحمايات متخطية للرسالة دي بس')
-    if not test and now.weekday() not in SESSIONS:
+    try:
+        from zoneinfo import ZoneInfo
+        now = datetime.datetime.now(ZoneInfo('Africa/Cairo'))
+    except Exception:
+        now = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=2)
+    if now.weekday() not in SESSIONS:
         print('ملخص: مش يوم جلسة — مفيش رسالة')
         return 0
     mins = now.hour * 60 + now.minute
-    if not test and not (CLOSE_H * 60 + CLOSE_M <= mins <= CLOSE_H * 60 + CLOSE_M + WINDOW_MIN):
+    if not (CLOSE_H * 60 + CLOSE_M <= mins <= CLOSE_H * 60 + CLOSE_M + WINDOW_MIN):
         print('ملخص: بره نافذة الإغلاق (%02d:%02d القاهرة) — مفيش رسالة' % (now.hour, now.minute))
         return 0
-    if not test and (card.get('date') or '') != now.strftime('%Y-%m-%d'):
+    if (card.get('date') or '') != now.strftime('%Y-%m-%d'):
         print('ملخص: ملف التحليل مش بتاع النهاردة — مفيش رسالة')
         return 0
     sent = load(SENT, {}) or {}
-    if not test and sent.get('date') == card.get('date'):
+    if sent.get('date') == card.get('date'):
         print('ملخص: اتبعت خلاص للجلسة دي — مفيش تكرار')
         return 0
 
@@ -182,7 +183,7 @@ def main():
 
     ok, note = send(token, chat_id, text)
     print('ملخص: %s %s' % ('اتبعت' if ok else 'فشل', note))
-    if ok and not test:
+    if ok:
         try:
             with open(SENT, 'w', encoding='utf-8') as f:
                 json.dump({'date': card.get('date'), 'chat_id': chat_id}, f, ensure_ascii=False)
