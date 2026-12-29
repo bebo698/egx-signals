@@ -98,3 +98,10 @@ footer p{margin:0 0 8px}
 .rule { font-size:13px; color:#2d3748; line-height:1.85; background:#f7f9fc; border:1px solid #e6e9ef; border-radius:10px; padding:10px 12px; margin:0 0 8px; }
 .rulenote { margin:0 0 12px; }
 .excluded { margin-top:12px; line-height:1.9; color:#6b7280; }
+
+/* جداول عريضة على الموبايل: سكرول أفقي بدل القص */
+@media (max-width: 760px) {
+  #signals, #watch, #history { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  #signals .tbl, #watch .tbl, #history .tbl { min-width: 640px; }
+  .tbl tr.whyrow .why, .tbl tr.whyrow .pos { font-size: 12px; }
+}
