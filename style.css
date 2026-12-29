@@ -591,9 +591,55 @@ details.more > *:not(summary) { padding-bottom: 6px; }
 main.wrap > section { margin: 0 0 18px; }
 main.wrap > section.card { display: block; }
 
-/* ---------- مفيش سكرول للصفحة: التبويب بياكل مساحة الشاشة ---------- */
-html, body { height: 100%; }
-body { overflow: hidden; }
-main.wrap { height: 100%; max-height: 100%; display: flex; flex-direction: column; }
-main.wrap > section { flex: 1 1 auto; min-height: 0; overflow: auto; margin: 0 0 10px; }
-main.wrap > header, main.wrap > .topbar, main.wrap > .coverage, main.wrap > .banner, main.wrap > .topnav, main.wrap > footer { flex: 0 0 auto; }
+/* ---------- عمود فليكس بارتفاع الشاشة: مفيش سكرول للصفحة ---------- */
+html, body { height: 100dvh; max-height: 100dvh; overflow: hidden; }
+main.wrap {
+  height: 100dvh; max-height: 100dvh;
+  display: flex; flex-direction: column; min-height: 0;
+  padding: 12px 16px 10px;
+}
+main.wrap > * { flex: 0 0 auto; min-height: 0; }
+main.wrap > section {
+  flex: 1 1 auto; min-height: 0;
+  overflow-y: auto; overflow-x: hidden;
+  margin: 6px 0 0;
+}
+main.wrap > header { flex: 0 0 auto; }
+main.wrap > .coverage, main.wrap > .banner { margin-top: 6px; }
+main.wrap > footer { margin-top: 8px; padding-top: 8px; }
+main.wrap > footer p { font-size: 11px; line-height: 1.6; margin: 0 0 3px; }
+
+/* شريط تبويبات واحد — عمره ما يلف لسطر تاني */
+.topnav {
+  flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden;
+  margin: 8px 0 0; padding: 6px 2px; gap: 5px;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.topnav::-webkit-scrollbar { display: none; }
+.topnav a { flex: 0 0 auto; font-size: 12.5px; padding: 6px 12px; }
+.topnav a.on { box-shadow: none; }
+
+/* الصف التاني: سكشنات البلوك المفتوح */
+.subnav {
+  display: flex; flex-wrap: nowrap; gap: 5px; overflow-x: auto; overflow-y: hidden;
+  margin: 6px 0 0; padding: 0 2px 2px; scrollbar-width: none;
+}
+.subnav::-webkit-scrollbar { display: none; }
+.sub-chip {
+  flex: 0 0 auto; font-size: 11.5px; font-weight: 600; text-decoration: none;
+  color: var(--muted); background: rgba(255, 255, 255, .03);
+  border: 1px solid var(--line2); border-radius: 8px; padding: 4px 10px;
+}
+.sub-chip.on { color: var(--neon, #00ff88); border-color: rgba(46, 232, 138, .45); background: rgba(0, 255, 136, .08); }
+
+/* السكشن جوه المساحة المتاحة */
+main.wrap > section.card { display: flex; flex-direction: column; }
+main.wrap > section.card > .blk-head { position: static; flex: 0 0 auto; }
+main.wrap > section.card > h2 { position: static; flex: 0 0 auto; }
+
+@media (max-height: 640px) {
+  main.wrap { padding: 8px 12px 6px; }
+  main.wrap > header h1 { font-size: 20px; }
+  main.wrap > .coverage, main.wrap > footer { display: none; }
+  .topnav { margin-top: 4px; }
+}

@@ -1629,7 +1629,8 @@
       head.appendChild(el('span', 'bh-name', v.blk.label));
       head.appendChild(el('span', 'bh-pos', 'تبويب ' + (k + 1) + ' من ' + total));
     });
-    buildTabs();
+    buildTopTabs();
+    if (TAB_STATE.cur) showSection(TAB_STATE.cur, true);
   }
 
   /* ---------- دروس تحليلية ---------- */
@@ -1773,7 +1774,6 @@
       if ($('lessons-count')) $('lessons-count').textContent = '· ' + list.length + ' درس';
       if ($('lessons-note')) rich($('lessons-note'), 'كل درس: شارت الحالة، أرقام القياس، والنص التحليلي. الأوامر — لما تكون موجودة — محسوبة بقاعدة النموذج، مش أوامر اتنفذت.');
       structureHeads();
-      if (TAB_STATE.cur) showTab(TAB_STATE.cur, true);
     });
   }
 
@@ -1784,7 +1784,7 @@
     'lessons-card': 'دروس تحليلية', 'calc-card': 'حاسبة الدخول', 'stats-card': 'الأرقام المقيسة',
     'spike-card': 'الانفجارات', 'hist-card': 'السجل', 'rule-card': 'الشرط المؤهل'
   };
-  var TAB_STATE = { list: [], cur: null };
+  var TAB_STATE = { list: [], block: null, cur: null };
 
   function visibleSections() {
     var vis = [];
@@ -1798,54 +1798,86 @@
     return vis;
   }
 
-  function buildTabs() {
+  function sectionsOf(bid) {
+    return TAB_STATE.list.filter(function (v) { return v.blk.id === bid; }).map(function (v) { return v.sec; });
+  }
+
+  function blockLabel(bid) {
+    var out = bid;
+    BLOCKS.forEach(function (b) { if (b.id === bid) out = b.label; });
+    return out;
+  }
+
+  function buildTopTabs() {
     var nav = $('topnav');
     if (!nav) return;
-    var vis = visibleSections();
-    TAB_STATE.list = vis;
+    TAB_STATE.list = visibleSections();
     nav.textContent = '';
-    var lastBlk = null;
-    vis.forEach(function (v) {
-      if (v.blk.id !== lastBlk) {
-        nav.appendChild(el('span', 'tn-grp', v.blk.label));
-        lastBlk = v.blk.id;
-      }
-      var a = el('a', null, TAB_LABELS[v.sec.id] || v.sec.id);
-      a.href = '#' + v.sec.id;
-      a.setAttribute('data-target', v.sec.id);
-      if (v.sec.id === TAB_STATE.cur) a.classList.add('on');
-      a.addEventListener('click', function (ev) { ev.preventDefault(); showTab(v.sec.id); });
+    var seen = [];
+    TAB_STATE.list.forEach(function (v) { if (seen.indexOf(v.blk.id) < 0) seen.push(v.blk.id); });
+    seen.forEach(function (bid) {
+      var secs = sectionsOf(bid);
+      var a = el('a', null, blockLabel(bid));
+      a.href = '#' + (secs.length ? secs[0].id : bid);
+      a.setAttribute('data-block', bid);
+      if (bid === TAB_STATE.block) a.classList.add('on');
+      a.addEventListener('click', function (ev) { ev.preventDefault(); showBlock(bid); });
       nav.appendChild(a);
     });
   }
 
-  function showTab(id, noHash) {
-    var vis = TAB_STATE.list.length ? TAB_STATE.list : visibleSections();
-    var target = null;
-    vis.forEach(function (v) { if (v.sec.id === id) target = v.sec; });
+  function buildSubnav() {
+    var sub = $('subnav');
+    if (!sub) return;
+    sub.textContent = '';
+    var secs = sectionsOf(TAB_STATE.block);
+    if (secs.length < 2) { sub.hidden = true; return; }
+    sub.hidden = false;
+    secs.forEach(function (sec) {
+      var a = el('a', 'sub-chip', TAB_LABELS[sec.id] || sec.id);
+      a.href = '#' + sec.id;
+      if (sec.id === TAB_STATE.cur) a.classList.add('on');
+      a.addEventListener('click', function (ev) { ev.preventDefault(); showSection(sec.id); });
+      sub.appendChild(a);
+    });
+  }
+
+  function showSection(id, noHash) {
+    var target = null, blk = null;
+    TAB_STATE.list.forEach(function (v) { if (v.sec.id === id) { target = v.sec; blk = v.blk; } });
     if (!target) return;
-    vis.forEach(function (v) { v.sec.style.display = (v.sec === target) ? '' : 'none'; });
     TAB_STATE.cur = id;
+    TAB_STATE.block = blk.id;
+    TAB_STATE.list.forEach(function (v) { v.sec.style.display = (v.sec === target) ? '' : 'none'; });
     var nav = $('topnav');
     if (nav) {
       [].slice.call(nav.querySelectorAll('a')).forEach(function (a) {
-        a.classList.toggle('on', a.getAttribute('data-target') === id);
+        a.classList.toggle('on', a.getAttribute('data-block') === blk.id);
       });
     }
+    buildSubnav();
     if (!noHash) {
       try { history.replaceState(null, '', '#' + id); } catch (e) {}
-      window.scrollTo(0, 0);
+      var sec = target;
+      if (sec.scrollTop) sec.scrollTop = 0;
     }
   }
 
+  function showBlock(bid, noHash) {
+    var secs = sectionsOf(bid);
+    if (!secs.length) return;
+    showSection(secs[0].id, noHash);
+  }
+
   function initTabs() {
-    buildTabs();
+    buildTopTabs();
     var start = (location.hash || '').replace(/^#/, '');
     var ok = TAB_STATE.list.some(function (v) { return v.sec.id === start; });
-    showTab(ok ? start : (TAB_STATE.list.length ? TAB_STATE.list[0].sec.id : 'hero'), true);
+    if (ok) showSection(start, true);
+    else if (TAB_STATE.list.length) showBlock(TAB_STATE.list[0].blk.id, true);
     window.addEventListener('hashchange', function () {
       var h = (location.hash || '').replace(/^#/, '');
-      if (h) showTab(h, true);
+      if (h) showSection(h, true);
     });
   }
 
