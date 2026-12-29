@@ -962,6 +962,17 @@
       body.hidden = !open;
       btn.addEventListener('click', function () {
         var nowOpen = sec.getAttribute('data-open') !== '1';
+        if (nowOpen) {
+          COLLAPSE_IDS.forEach(function (other) {
+            if (other === id) return;
+            var o = document.getElementById(other);
+            if (!o || o.getAttribute('data-open') !== '1') return;
+            o.setAttribute('data-open', '0');
+            var ob = o.querySelector('.sec-body');
+            if (ob) ob.hidden = true;
+            saveCollapse(other, false);
+          });
+        }
         sec.setAttribute('data-open', nowOpen ? '1' : '0');
         body.hidden = !nowOpen;
         saveCollapse(id, nowOpen);
