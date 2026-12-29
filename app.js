@@ -271,11 +271,14 @@
       tr.appendChild(el('td', 'num', px(s.entry)));
       tr.appendChild(el('td', 'num', px(s.stop)));
       tr.appendChild(el('td', 'num', px(s.target)));
-      tr.appendChild(el('td', 'num', n(s.risk, 1) + '%'));
+      var riskV = (s.risk != null) ? s.risk : act.stop_pct;
+      tr.appendChild(el('td', 'num', riskV == null ? '—' : n(riskV, 1) + '%'));
       var tdd = el('td');
       if (s.provisional) tdd.appendChild(el('span', 'pill prov', 'أولية'));
-      tdd.appendChild(document.createTextNode(' '));
-      tdd.appendChild(el('span', 'pill ver', s.verified ? 'بيانات متحققة' : 'بيانات غير متحققة'));
+      if (s.verified != null) {
+        tdd.appendChild(document.createTextNode(' '));
+        tdd.appendChild(el('span', 'pill ver', s.verified ? 'بيانات متحققة' : 'بيانات غير متحققة'));
+      }
       tr.appendChild(tdd);
       tb.appendChild(tr);
       if (s.why) {
