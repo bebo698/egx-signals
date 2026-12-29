@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261230k">
+<link rel="stylesheet" href="style.css?v=20261230l">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a1420'/%3E%3Cpath d='M6 22l6-8 5 5 9-11' stroke='%2300ff88' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -34,18 +34,28 @@
   <div class="banner" id="banner" hidden></div>
 
   <nav class="topnav" id="topnav" aria-label="أقسام الصفحة">
-    <a href="#prof-card" data-target="prof-card" class="on">مرشحي الجلسة القادمة</a>
-    <a href="#eval-card" data-target="eval-card">تقييم الجلسة السابقة</a>
+    <span class="tn-grp">لقطة السوق</span>
+    <a href="#hero" data-target="hero" class="on">الملخص</a>
+    <a href="#live-card" data-target="live-card">السعر الحالي</a>
+    <a href="#cls-card" data-target="cls-card">تصنيف الجلسة</a>
+    <span class="tn-grp">المرشحون</span>
+    <a href="#prof-card" data-target="prof-card">مرشحي الجلسة</a>
+    <a href="#spikec-card" data-target="spikec-card">مرشحي الانفجار</a>
+    <span class="tn-grp">المتابعة</span>
     <a href="#review-card" data-target="review-card">أسهم جلسة اليوم</a>
+    <a href="#eval-card" data-target="eval-card">تقييم الجلسة السابقة</a>
     <a href="#watch-card" data-target="watch-card">تحت المراقبة</a>
+    <span class="tn-grp">الدروس</span>
+    <a href="#lessons-card" data-target="lessons-card">دروس تحليلية</a>
+    <span class="tn-grp">الأدوات والمنهج</span>
     <a href="#calc-card" data-target="calc-card">حاسبة الدخول</a>
     <a href="#stats-card" data-target="stats-card">الأرقام المقيسة</a>
-    <a href="#spike-card" data-target="spike-card">الانفجارات المفاجئة</a>
-    <a href="#spikec-card" data-target="spikec-card">مرشحي الانفجار</a>
+    <a href="#spike-card" data-target="spike-card">الانفجارات</a>
     <a href="#hist-card" data-target="hist-card">السجل</a>
+    <a href="#rule-card" data-target="rule-card">الشرط المؤهل</a>
   </nav>
 
-  <section class="hero">
+  <section class="hero" id="hero">
     <article class="card hero-main">
       <p class="card-k">التوقع المحافظ</p>
       <p class="big" id="hero-r">—</p>
@@ -64,42 +74,20 @@
     </article>
   </section>
 
-  <section class="card" id="cls-card" hidden>
+<section class="card" id="cls-card" hidden>
     <h2>تصنيف الجلسة <span class="muted" id="cls-total"></span></h2>
     <div class="buckets" id="buckets"></div>
     <p class="fine" id="cls-note"></p>
   </section>
 
-  <section class="card">
-    <h2>الشرط المؤهل</h2>
-    <p class="lead" id="rule-name">—</p>
-    <ol class="cond" id="rule-conditions"></ol>
-    <p class="fine">فلاتر تنفيذ بتتطبق كمان (بتشيل السهم من الإشارة لو وقع في واحدة):</p>
-    <ul class="chips" id="rule-filters"></ul>
-    <div class="exec" id="rule-exec"></div>
-  </section>
-
-  <section class="card" id="live-card">
+<section class="card" id="live-card">
     <h2>السعر الحالي مقابل مستوى الاختراق</h2>
     <div class="notice" id="live-notice"></div>
     <div id="live-body"><div class="empty">بنجيب آخر سعر…</div></div>
     <p class="fine" id="live-meta"></p>
   </section>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-  <section class="card" id="prof-card">
+<section class="card" id="prof-card">
     <h2><span id="sig-target">—</span> <span class="muted" id="sig-date"></span></h2>
     <p class="fine barline" id="sig-bar"></p>
     <div class="banner stale-strip" id="sig-stale" hidden></div>
@@ -108,22 +96,33 @@
     <p class="fine" id="sig-note"></p>
   </section>
 
-  <section class="card" id="eval-card">
-    <h2>تقييم الجلسة السابقة <span class="muted" id="eval-date"></span></h2>
-    <div id="eval"></div>
+<section class="card" id="spikec-card">
+    <h2><span id="spikec-label">—</span></h2>
+    <div id="spikec"></div>
   </section>
 
-  <section class="card" id="review-card">
+<section class="card" id="review-card">
     <h2>أسهم جلسة اليوم <span class="muted" id="rev-date"></span></h2>
     <div id="review"></div>
   </section>
 
-  <section class="card" id="watch-card">
+<section class="card" id="eval-card">
+    <h2>تقييم الجلسة السابقة <span class="muted" id="eval-date"></span></h2>
+    <div id="eval"></div>
+  </section>
+
+<section class="card" id="watch-card">
     <h2>تحت المراقبة <span class="muted">أقرب الأسهم لشرط الاختراق — مش إشارات</span></h2>
     <div id="watch"></div>
   </section>
 
-  <section class="card" id="calc-card">
+  <section class="card" id="lessons-card" hidden>
+    <h2>دروس تحليلية <span class="muted" id="lessons-count"></span></h2>
+    <p class="fine" id="lessons-note"></p>
+    <div id="lessons"></div>
+  </section>
+
+<section class="card" id="calc-card">
     <h2>حاسبة الدخول <span class="muted">بالمبلغ المتاح</span></h2>
     <div class="calc-in">
       <label for="amount">المبلغ المتاح (جنيه)</label>
@@ -134,7 +133,7 @@
     <p class="fine" id="calc-note">ده حساب رياضي على أرقام الإشارة، مش توصية بحجم مركز معين.</p>
   </section>
 
-  <section class="card" id="stats-card">
+<section class="card" id="stats-card">
     <h2>الأرقام المقيسة</h2>
     <p class="fine" id="stats-note"></p>
     <table class="tbl nums" id="stats"></table>
@@ -142,26 +141,68 @@
     <p class="fine" id="update-rule"></p>
   </section>
 
-  <section class="card" id="spike-card">
+<section class="card" id="spike-card">
     <h2>الانفجارات المفاجئة <span class="muted" id="spike-sub"></span></h2>
-    <div id="spike"></div>
+    <details class="more"><summary>افتح تفاصيل الانفجارات</summary><div id="spike"></div></details>
   </section>
 
-  <section class="card" id="spikec-card">
-    <h2><span id="spikec-label">—</span></h2>
-    <div id="spikec"></div>
-  </section>
-
-  <section class="card" id="hist-card">
+<section class="card" id="hist-card">
     <h2>السجل <span class="muted" id="hist-range"></span></h2>
-    <div id="history"></div>
+    <details class="more"><summary>افتح السجل الكامل</summary><div id="history"></div></details>
   </section>
+
+<section class="card" id="rule-card">
+    <h2>الشرط المؤهل</h2>
+    <p class="lead" id="rule-name">—</p>
+    <ol class="cond" id="rule-conditions"></ol>
+    <p class="fine">فلاتر تنفيذ بتتطبق كمان (بتشيل السهم من الإشارة لو وقع في واحدة):</p>
+    <ul class="chips" id="rule-filters"></ul>
+    <div class="exec" id="rule-exec"></div>
+  </section>
+
+
+  
+
+  
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
 
   <footer>
     <p id="disclaimer"></p>
     <p class="fine" id="foot-meta"></p>
   </footer>
 </main>
-<script src="app.js?v=20261230k"></script>
+<script src="app.js?v=20261230l"></script>
 </body>
 </html>

@@ -1584,6 +1584,180 @@
 
   /* ---------- الهيدر الثابت + تعلّم السكشن النشط ---------- */
   /* ---------- باجر أفقي: السكشنات صفحة واحدة بتتبدّل يمين وشمال ---------- */
+  /* ---------- هيكل الصفحة: بلوكات ---------- */
+  var BLOCKS = [
+    { id: 'snapshot', label: 'لقطة السوق', pages: ['hero', 'cls-card', 'live-card'] },
+    { id: 'candidates', label: 'المرشحون', pages: ['prof-card', 'spikec-card'] },
+    { id: 'followup', label: 'المتابعة والتقييم', pages: ['review-card', 'eval-card', 'watch-card'] },
+    { id: 'lessons', label: 'دروس تحليلية', pages: ['lessons-card'] },
+    { id: 'tools', label: 'الأدوات والمنهج', pages: ['calc-card', 'stats-card', 'spike-card', 'hist-card', 'rule-card'] }
+  ];
+
+  function structureHeads() {
+    var vis = [];
+    BLOCKS.forEach(function (b) {
+      b.pages.forEach(function (id) {
+        var sec = $(id);
+        if (!sec || sec.hidden) return;
+        vis.push({ blk: b, sec: sec });
+      });
+    });
+    var total = vis.length;
+    vis.forEach(function (v, k) {
+      var head = null, kids = v.sec.children;
+      for (var i = 0; i < kids.length; i++) { if (kids[i].className === 'blk-head') { head = kids[i]; break; } }
+      if (!head) { head = el('div', 'blk-head'); v.sec.insertBefore(head, v.sec.firstChild); }
+      head.textContent = '';
+      head.appendChild(el('span', 'bh-name', v.blk.label));
+      head.appendChild(el('span', 'bh-pos', 'صفحة ' + (k + 1) + ' من ' + total));
+    });
+  }
+
+  /* ---------- دروس تحليلية ---------- */
+  function lessonCard(L) {
+    var card = el('article', 'lesson');
+
+    var top = el('div', 'lesson-top');
+    var side = el('div');
+    var tk = el('div', 'lesson-tk');
+    tk.appendChild(document.createTextNode((L.name || '') + ' '));
+    if (L.tk) tk.appendChild(ltr(String(L.tk)));
+    side.appendChild(tk);
+    if (L.title) side.appendChild(el('div', 'lesson-date', L.title));
+    top.appendChild(side);
+
+    var right = el('div');
+    right.style.textAlign = 'left';
+    if (L.px != null && L.px !== '') {
+      var line = el('div', 'lesson-tk');
+      line.appendChild(ltr(String(L.px)));
+      if (L.chg) {
+        var ch = el('span');
+        ch.textContent = ' ' + L.chg;
+        ch.style.color = (L.cls === 'up' ? 'var(--green, #2ee88a)' : (L.cls === 'down' ? '#ff8a8a' : 'var(--muted2)'));
+        line.appendChild(ch);
+      }
+      right.appendChild(line);
+    }
+    if (L.kicker) right.appendChild(el('div', 'lesson-date', L.kicker));
+    top.appendChild(right);
+    card.appendChild(top);
+
+    if (L.img) {
+      var box = el('div', 'lesson-chart');
+      var img = el('img');
+      img.src = L.img;
+      img.alt = (L.title || L.name || 'شارت') + ' — ' + (L.tk || '');
+      img.loading = 'lazy';
+      box.appendChild(img);
+      card.appendChild(box);
+    }
+
+    var body = el('div', 'lesson-body');
+
+    if (L.case) {
+      var c = L.case;
+      var caseP = el('p', 'fine lesson-case');
+      var bits = [];
+      if (c.t || c.name) bits.push('الحالة: ' + [c.t, c.name].filter(Boolean).join(' — '));
+      if (c.date) bits.push('من ' + arabicDate(c.date));
+      if (c.entry != null) bits.push('دخول ' + n(c.entry, 2));
+      if (c.exit != null) bits.push('خروج ' + n(c.exit, 2));
+      if (c.ret != null) bits.push(pct(c.ret));
+      if (c.days != null) bits.push(c.days + ' جلسة');
+      if (c.pnl != null) bits.push('أثر ' + i(c.pnl) + ' جنيه');
+      rich(caseP, bits.join(' · '));
+      body.appendChild(caseP);
+      if (c.note) { var cn = el('p', 'fine'); rich(cn, c.note); body.appendChild(cn); }
+    }
+
+    if (L.orders) {
+      var ord = el('div', 'lesson-orders');
+      [['الدخول', L.orders.entry], ['الوقف', L.orders.stop], ['الهدف', L.orders.target]].forEach(function (o) {
+        if (o[1] == null) return;
+        var d = el('div');
+        var b = el('b');
+        b.appendChild(ltr(n(o[1], 2)));
+        d.appendChild(b);
+        d.appendChild(el('span', o[0]));
+        ord.appendChild(d);
+      });
+      if (ord.children.length) body.appendChild(ord);
+      if (L.orders.note) {
+        var warn = el('p', 'lesson-warn');
+        rich(warn, L.orders.note);
+        body.appendChild(warn);
+      }
+    }
+
+    if (L.metric) {
+      var m = L.metric;
+      var mrow = el('div', 'lesson-metric');
+      var a = el('div', 'lm-a');
+      a.appendChild(el('span', null, m.a_lab || ''));
+      var av = el('b');
+      av.appendChild(ltr(String(m.a_val == null ? '—' : m.a_val)));
+      a.appendChild(av);
+      mrow.appendChild(a);
+      var b2 = el('div', 'lm-b');
+      b2.appendChild(el('span', null, m.b_lab || ''));
+      var bv = el('b');
+      bv.appendChild(ltr(String(m.b_val == null ? '—' : m.b_val)));
+      b2.appendChild(bv);
+      mrow.appendChild(b2);
+      body.appendChild(mrow);
+    }
+
+    if (L.principle) { var p1 = el('p'); rich(p1, L.principle); body.appendChild(p1); }
+    if (L.conclusion) { var p2 = el('p', 'lesson-concl'); rich(p2, L.conclusion); body.appendChild(p2); }
+    if (L.exercise) {
+      var ex = el('p', 'lesson-ex');
+      var exb = el('b', null, 'تمرين: ');
+      ex.appendChild(exb);
+      var exspan = el('span');
+      rich(exspan, L.exercise);
+      ex.appendChild(exspan);
+      body.appendChild(ex);
+    }
+    if (L.verdict) { var vd = el('p', 'lesson-verdict'); rich(vd, L.verdict); body.appendChild(vd); }
+
+    var meta = [];
+    if (L.src) meta.push(L.src);
+    if (L.orders && L.orders.risk_pct != null) meta.push('وقف ' + n(L.orders.risk_pct, 0) + '%');
+    if (meta.length) { var mp = el('p', 'fine lesson-meta'); rich(mp, meta.join(' · ')); body.appendChild(mp); }
+
+    card.appendChild(body);
+    return card;
+  }
+
+  function initLessons() {
+    var sec = $('lessons-card'), host = $('lessons');
+    if (!sec || !host) return Promise.resolve();
+    return getJSON('data/lessons.json').then(function (d) {
+      var list = Array.isArray(d) ? d.filter(function (x) { return x && (x.principle || x.img); }) : [];
+      if (!list.length) { sec.hidden = true; return; }
+      sec.hidden = false;
+      host.textContent = '';
+      var newest = list.slice().reverse();
+      var grid = el('div', 'lessons-grid');
+      newest.slice(0, 3).forEach(function (L) { grid.appendChild(lessonCard(L)); });
+      host.appendChild(grid);
+      if (newest.length > 3) {
+        var more = el('details', 'more');
+        more.appendChild(el('summary', null, 'كل الدروس (' + newest.length + ')'));
+        var g2 = el('div', 'lessons-grid');
+        g2.style.marginTop = '12px';
+        newest.slice(3).forEach(function (L) { g2.appendChild(lessonCard(L)); });
+        more.appendChild(g2);
+        host.appendChild(more);
+      }
+      if ($('lessons-count')) $('lessons-count').textContent = '· ' + list.length + ' درس';
+      if ($('lessons-note')) rich($('lessons-note'), 'كل درس: شارت الحالة، أرقام القياس، والنص التحليلي. الأوامر — لما تكون موجودة — محسوبة بقاعدة النموذج، مش أوامر اتنفذت.');
+      structureHeads();
+      if (window.__pager && window.__pager.fit) window.__pager.fit();
+    });
+  }
+
   function initPager() {
     var main = document.querySelector('main.wrap');
     if (!main || document.getElementById('pager')) return;
@@ -1729,6 +1903,8 @@
       safe(function () { renderSpikeCand(spikec); });
       safe(function () { bindCalc(sig); });
       safe(renderFoot, sig);
+      safe(initLessons);
+      safe(structureHeads);
       safe(initPager);
       safe(initCollapse);
       safe(initTopNav);
