@@ -81,13 +81,30 @@ def main():
     if not token:
         print('تليجرام: TELEGRAM_BOT_TOKEN مش موجود — مفيش إرسال')
         return 0
+    me = call(token, 'getMe', {})
+    if me.get('ok'):
+        print('تليجرام: البوت @%s' % (me.get('result') or {}).get('username'))
+    else:
+        print('تليجرام: getMe فشل — %s' % (me.get('description') or me.get('error')))
+
     resolved = False
     if not chat_id:
+        saved = load(os.path.join(ROOT, 'data', 'telegram_chat.json')) or {}
+        if saved.get('chat_id'):
+            chat_id = str(saved['chat_id'])
+            print('تليجرام: chat id محفوظ من قبل = %s' % chat_id)
         chat_id, _ = resolve_chat_id(token)
         if not chat_id:
             print('تليجرام: chat id مش موجود — تخطي الإرسال (الموقع مش متأثر)')
             return 0
         resolved = True
+        try:
+            with open(os.path.join(ROOT, 'data', 'telegram_chat.json'), 'w', encoding='utf-8') as f:
+                json.dump({'chat_id': chat_id, 'bot': (me.get('result') or {}).get('username'),
+                           'note': 'معرف محادثة عادي مش سر — السر هو التوكن'}, f, ensure_ascii=False, indent=1)
+            print('تليجرام: chat id اتحفظ في data/telegram_chat.json')
+        except Exception as e:
+            print('تليجرام: مش قادر أحفظ الـchat id — %s' % e)
 
     live = load(LIVE) or {}
     cur = live.get('crossings') or {}
