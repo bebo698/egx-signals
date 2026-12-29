@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "mode": "daily",
- "generated_at_utc": "2026-12-29T16:07:42Z",
- "generated_at_cairo": "2026-12-29 18:07",
+ "generated_at_utc": "2026-12-29T16:08:23Z",
+ "generated_at_cairo": "2026-12-29 18:08",
  "engine": {
   "version": "v9.7",
   "pattern": "اختراق قمة 52 أسبوع بفوليوم 1.5×",
@@ -57,6 +57,25 @@
  "data_date": "2026-12-29",
  "signals": [
   {
+   "ticker": "ICFC",
+   "name": "International Company For Fertilizers & Chemicals",
+   "close": 30.49,
+   "entry": 30.49,
+   "stop": 28.97,
+   "target": 33.54,
+   "risk": 5.0,
+   "why": "كسر 29.980 (+١٫٧٪) · فوليوم ٢٫٤٣× المتوسط · متوسط ٢٠ صاعد +١٫١٪ · سيولة ٢٧٫٢ مليون · ٢,٨١٧ جلسة",
+   "level": 29.98,
+   "above_level_pct": 1.7,
+   "vol_ratio": 2.43,
+   "position": {
+    "shares": 657,
+    "value_egp": 20032
+   },
+   "verified": true,
+   "provisional": true
+  },
+  {
    "ticker": "AIFI",
    "name": "Atlas For Investment and Food Industries",
    "close": 2.87,
@@ -64,32 +83,13 @@
    "stop": 2.727,
    "target": 3.157,
    "risk": 5.0,
-   "why": "كسر 2.840 (+١.١٪) · فوليوم ٢.٠٥× المتوسط · متوسط ٢٠ صاعد +٢.٤٪ · سيولة ٢٤.٤ مليون · ٣,٣٦١ جلسة",
+   "why": "كسر 2.840 (+١٫١٪) · فوليوم ٢٫٠٥× المتوسط · متوسط ٢٠ صاعد +٢٫٤٪ · سيولة ٢٤٫٤ مليون · ٣,٣٦١ جلسة",
    "level": 2.84,
    "above_level_pct": 1.06,
    "vol_ratio": 2.05,
    "position": {
-    "shares": 6990,
-    "value_egp": 20060
-   },
-   "verified": true,
-   "provisional": true
-  },
-  {
-   "ticker": "ICFC",
-   "name": "International Company For Fertilizers",
-   "close": 30.49,
-   "entry": 30.49,
-   "stop": 28.97,
-   "target": 33.54,
-   "risk": 5.0,
-   "why": "كسر 29.980 (+١.٧٪) · فوليوم ٢.٤٣× المتوسط · متوسط ٢٠ صاعد +١.١٪ · سيولة ٢٧.٢ مليون · ٢,٨١٧ جلسة",
-   "level": 29.98,
-   "above_level_pct": 1.7,
-   "vol_ratio": 2.43,
-   "position": {
-    "shares": 657,
-    "value_egp": 20030
+    "shares": 6993,
+    "value_egp": 20070
    },
    "verified": true,
    "provisional": true
@@ -97,11 +97,27 @@
  ],
  "watch": {
   "rule": "عدّى فلتر التنفيذ (سيولة 20ج ≥5M · بلا جلسة صفرية · flow ≥1 · إغلاق في أعلى نصف المدى) + فوليوم ≥1× متوسط 20 + بعيد عن قمة 52 ≤15% + مش في exclude + مش من المرشحين المؤهلين — مرتّب بالمسافة من القمة تصاعديًا",
-  "rule_note": "العدد متغيّر بالقاعدة: وسيط 3 في آخر 40 جلسة · أقل 0 · أعلى 12 · النهاردة 3",
-  "count": 3,
+  "rule_note": "العدد متغيّر بالقاعدة — مش رقم ثابت، وبيطلع من البيانات كل جلسة",
+  "count": 4,
   "items": [
    {
     "rank": 1,
+    "ticker": "ARAB",
+    "name": "Arab Developers Holding",
+    "sector": "Real Estate",
+    "close": 0.292,
+    "high52": 0.3,
+    "to52_pct": -2.67,
+    "vol_ratio": 1.49,
+    "ma20_slope_pct": 1.75,
+    "level": 0.3,
+    "need_pct": 2.74,
+    "turnover20_m": 153.3,
+    "flow": 1.52,
+    "asof": "2026-12-29"
+   },
+   {
+    "rank": 2,
     "ticker": "COSG",
     "name": "Cairo Oils & Soap",
     "sector": "Food, Beverages and Tobacco",
@@ -117,7 +133,7 @@
     "asof": "2026-12-29"
    },
    {
-    "rank": 2,
+    "rank": 3,
     "ticker": "KABO",
     "name": "El Nasr Clothes & Textiles (Kabo)",
     "sector": "Textile & Durables",
@@ -133,7 +149,7 @@
     "asof": "2026-12-29"
    },
    {
-    "rank": 3,
+    "rank": 4,
     "ticker": "ALCN",
     "name": "Alexandria Containers and goods",
     "sector": "Shipping & Transportation Services",
@@ -151,8 +167,12 @@
   ],
   "excluded": [
    {
+    "ticker": "CRST",
+    "reason": "في exclude.json (ممنوع)"
+   },
+   {
     "ticker": "SNFC",
-    "reason": "آخر شمعة ٢٨ ديسمبر — الملف الرسمي لسه مش عندنا، مفيش قرار على شمعة ناقصة"
+    "reason": "آخر شمعة 2026-12-28 — مش جلسة اليوم (2026-12-29)"
    }
   ]
  },
@@ -162,18 +182,38 @@
   "per_year": 286,
   "win_pct": 45.9,
   "expectancy_R": 0.279,
-  "t": 9.73,
+  "t": 9.74,
   "periods": {
    "2018-21": 0.34,
    "2022-24": 0.2,
    "2025-26": 0.32
   },
-  "basis": "عائد خام بعد تكلفة 0.3٪ · R = 5٪ من سعر الدخول · 129 سهم · 2018+ · دخول على إغلاق الإشارة"
+  "basis": "عائد خام بعد تكلفة 0.3٪ · R = 5٪ من سعر الدخول · دخول على إغلاق الإشارة"
  },
  "funnel": {
   "universe": 129,
-  "passed_exec": 22,
+  "passed_exec": 32,
   "qualified": 2
+ },
+ "classification": {
+  "total": 128,
+  "qualified": {
+   "count": 2,
+   "rule": "نمط «اختراق قمة 52 أسبوع بفوليوم 1.5×»: إغلاق > أعلى إغلاق في ٢٥٢ جلسة + فوليوم ≥1.5× متوسط 20 + سيولة 20ج ≥5M + flow ≥1 + الإغلاق في أعلى نصف المدى ≥0.50"
+  },
+  "watch": {
+   "count": 4,
+   "rule": "عدّى فلاتر التنفيذ + فوليوم ≥1× متوسط 20 + ≤15٪ تحت قمة 52 — نفس ليستة watch.items، مش رقم تاني"
+  },
+  "no_pattern": {
+   "count": 37,
+   "rule": "عدّى فلاتر التنفيذ بس مفيش نمط مؤهل النهاردة ومش في المراقبة"
+  },
+  "blocked": {
+   "count": 85,
+   "rule": "فشل في فلتر تنفيذ واحد على الأقل: سيولة 20ج <5M · flow <1 · الإغلاق في النصف السفلي من المدى"
+  },
+  "note": "«قرب» و«لم يطابق» مش موجودين في الكود — مش بنعرضهم. القرب من متوسط ٢٠ اللي في states.py مش معروض للمستخدم: النموذج قاسه −0.25R بـt=−6.71."
  },
  "analysis": {
   "date": "2026-12-29",
@@ -201,18 +241,6 @@
    "CRST"
   ],
   "verified_count": 56
- },
- "classification": {
-  "qualified_signals": 2,
-  "other_pattern_signals": 25,
-  "watch": 7,
-  "no_pattern": 1,
-  "blocked": 93,
-  "evaluated": 128,
-  "universe": 129,
-  "excluded": [
-   "CRST"
-  ]
  },
  "history": {
   "sessions": 1,

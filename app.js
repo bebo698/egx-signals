@@ -159,6 +159,57 @@
   }
 
   function renderClass(sig) {
+    var sec = $('cls-card'), box = $('buckets'), note = $('cls-note');
+    var cls = sig.classification;
+    if (!cls || cls.total == null) {
+      // مفيش تصنيف في ملف التحليل = مفيش بانل. مش بنعدّ حاجة بنفسنا.
+      if (sec) sec.hidden = true;
+      return;
+    }
+    if (sec) sec.hidden = false;
+    var defs = [
+      ['qualified', 'دخول النمط المؤهل', 'entry'],
+      ['watch', 'مراقبة', 'watch'],
+      ['no_pattern', 'بلا نمط', 'none'],
+      ['blocked', 'ممنوع', 'ban']
+    ];
+    box.innerHTML = '';
+    var total = 0;
+    defs.forEach(function (d) {
+      var b = cls[d[0]] || {};
+      var v = b.count || 0;
+      total += v;
+      var cell = el('div', 'bucket ' + d[2]);
+      cell.appendChild(el('div', 'k', d[1]));
+      cell.appendChild(el('span', 'n', String(v)));
+      if (b.rule) cell.appendChild(el('span', 'd', b.rule));
+      box.appendChild(cell);
+    });
+    $('cls-total').textContent = '— ' + cls.total + ' سهم';
+    var parts = [];
+    if (cls.note) parts.push(cls.note);
+    parts.push('المجموع ' + total + ' من ' + cls.total + '. الأرقام دي جاية من ملف التحليل زي أي رقم تاني على الموقع.');
+    rich(note, parts.join(' · '));
+  }
+
+  function renderRule(cfg) {
+    var r = (cfg && cfg.pattern_rule) || {};
+    $('rule-name').textContent = r.name || '—';
+    var ol = $('rule-conditions'); ol.innerHTML = '';
+    (r.conditions || []).forEach(function (c) { ol.appendChild(el('li', null, c)); });
+    var ul = $('rule-filters'); ul.innerHTML = '';
+    (r.exec_filters || []).forEach(function (c) { ul.appendChild(el('li', null, c)); });
+    var ex = $('rule-exec'); ex.innerHTML = '';
+    (r.execution || []).forEach(function (t) {
+      var k = t.split('،')[0].split(':')[0], v = t.slice(t.indexOf(':') + 1).trim();
+      var d = el('div');
+      d.appendChild(el('b', null, k));
+      d.appendChild(document.createTextNode(v || t));
+      ex.appendChild(d);
+    });
+  }
+
+  function renderClass(sig) {
     var lg = sig.last_good;
     var staleNow = sig.state !== 'ok';
     var cls = sig.classification || null;

@@ -127,8 +127,15 @@ for srow in (sig.get('signals') or []):
         if abs(float(h[k]) - float(srow[k])) > 1e-9:
             mismatch.append('%s %s: السجل %s ≠ الإشارة %s' % (srow['ticker'], k, h[k], srow[k]))
 chk(not mismatch, 'أرقام السجل = أرقام جدول الإشارات' + ('' if not mismatch else ': ' + ' · '.join(mismatch)))
-chk(len(sig.get('signals') or []) == sig.get('classification', {}).get('qualified_signals'),
-    'عدد الإشارات في الجدول = عدّاد النمط المؤهل (%d)' % len(sig.get('signals') or []))
+cl = sig.get('classification') or {}
+chk(len(sig.get('signals') or []) == ((cl.get('qualified') or {}).get('count')),
+    'عدد الإشارات في الجدول = بَكِت qualified في ملف التحليل (%d)' % len(sig.get('signals') or []))
+chk(cl == (card.get('classification') or {}), 'بانل التصنيف منقول حرفيًا من ملف التحليل')
+if cl:
+    bsum = sum((cl.get(k) or {}).get('count') or 0 for k in ('qualified', 'watch', 'no_pattern', 'blocked'))
+    chk(bsum == cl.get('total'), 'مجموع البَكِتات = %s (المجموع المحسوب %d)' % (cl.get('total'), bsum))
+    chk((cl.get('watch') or {}).get('count') == len((card.get('watch') or {}).get('items') or []),
+        'عدد «مراقبة» = طول ليستة تحت المراقبة (%d)' % len((card.get('watch') or {}).get('items') or []))
 
 print()
 if fails:
