@@ -1,0 +1,16 @@
+# Vercel بينشر الموقع بس. الملفات دي مالهاش لازمة على النت ومينفعش تكون متاحة للتحميل.
+prices6.json
+prices_work.json
+official56.json
+official*.json
+qualify_v9.json
+exclude.json
+egx30_daily.json
+eac_today.json
+states_today.json
+*.py
+bibo/
+scripts/
+.github/
+*.md
+VERSION
