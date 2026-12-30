@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "mode": "daily",
- "generated_at_utc": "2026-12-30T11:10:24Z",
- "generated_at_cairo": "2026-12-30 13:10",
+ "generated_at_utc": "2026-12-30T11:13:54Z",
+ "generated_at_cairo": "2026-12-30 13:13",
  "engine": {
   "version": "v9.7",
   "config": {
@@ -52,7 +52,7 @@
  "state": "stale",
  "stale_reason": "ملف التحليل بتاع 2026-12-29 — مش جلسة النهاردة (2026-12-30)",
  "attempts": [],
- "data_stamp_cairo": "2026-12-30 12:55:16",
+ "data_stamp_cairo": "2026-12-30 12:57:25",
  "source": "eac-finance.com",
  "source_note": "مصدر مجاني غير رسمي · تأخير معلن ١٥ دقيقة",
  "last_good": null

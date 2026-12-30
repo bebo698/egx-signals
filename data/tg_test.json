@@ -1,0 +1,28 @@
+{
+ "at_cairo": "2026-12-30 11:13",
+ "token_present": true,
+ "chat_id": "807719797",
+ "status": 200,
+ "ok": true,
+ "message_id": 29,
+ "response": {
+  "ok": true,
+  "result": {
+   "message_id": 29,
+   "from": {
+    "id": 9271759613,
+    "is_bot": true,
+    "first_name": "egx_signals_bot",
+    "username": "egx1_signals_bot"
+   },
+   "chat": {
+    "id": 807719797,
+    "first_name": "Abdelrahman salah",
+    "username": "Abelrahmansalah",
+    "type": "private"
+   },
+   "date": 1798629235,
+   "text": "اختبار: البوت شغال — ٣٠ ديسمبر"
+  }
+ }
+}
