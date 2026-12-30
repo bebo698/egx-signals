@@ -1,40 +1,40 @@
 {
- "when": "2026-12-30 17:21",
+ "when": "2026-12-30 17:24",
  "ok": true,
  "steps": [
   {
    "step": "fetch",
    "required": false,
    "ok": true,
-   "seconds": 2.5,
+   "seconds": 4.0,
    "last": "append_bar: added=129 skipped=0 stale=0 date=2026-12-30"
   },
   {
    "step": "card",
    "required": true,
    "ok": true,
-   "seconds": 8.8,
+   "seconds": 13.4,
    "last": "تصنيف: مؤهل 0 · مراقبة 5 · بلا نمط 44 · مستبعد 79 = 128"
   },
   {
    "step": "prebreak",
    "required": false,
    "ok": true,
-   "seconds": 0.7,
+   "seconds": 0.9,
    "last": "  DSCW   1.430 · فوليوم 1.52x · cpos 0.80 · حركة +2.88٪"
   },
   {
    "step": "spike_research",
    "required": false,
    "ok": true,
-   "seconds": 1.0,
+   "seconds": 1.5,
    "last": "السطر ده بيتحسب كل تشغيل — لو المحرك رن تاني، بيرجع بنفس الشكل مش بيتمسح."
   },
   {
    "step": "spike_candidates",
    "required": true,
    "ok": true,
-   "seconds": 2.5,
+   "seconds": 4.1,
    "last": "  SNFC   درجة 3 · حركة -0.85٪ · قيمة 1.5× · عن قمة٦٠ -5.2٪ · بناء السيولة ≥ ٢× · انفجار سابق في ٦٠ جلسة · فوق متوسط ٢٠ جلسة بـ٣٪ أو أكتر"
   },
   {
@@ -42,7 +42,7 @@
    "required": false,
    "ok": true,
    "seconds": 0.0,
-   "last": "خط أساس — مفيش تنبيه"
+   "last": "مفيش تغيير — مفيش تنبيه"
   }
  ],
  "outputs": [
