@@ -761,3 +761,16 @@ main.wrap #prof-card .tab { padding: 5px 10px; font-size: 11.5px; }
   .lesson-chart img { max-height: 26vh; }
   .lesson-ex, .lesson-verdict { font-size: 11px !important; }
 }
+
+/* المحتوى بياخد المساحة الباقية فعلاً (كان بيتقلّص فبيطلع بره البانل) */
+main.wrap > section > .sec-content,
+main.wrap > section > .sec-body { flex: 1 1 auto; min-height: 0; }
+@media (max-height: 640px) {
+  .lesson-chart img { max-height: 14vh; }
+  .lesson-top { padding: 7px 10px; }
+  .lesson-metric { margin: 3px 0 6px; }
+  #prof-card .prof-stats { display: none; }
+}
+@media (max-width: 760px) {
+  .lesson-chart img { max-height: 16vh; }
+}
