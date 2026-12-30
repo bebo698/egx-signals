@@ -110,6 +110,9 @@
   "hi:ISMQ": true,
   "hi:CCAP": true,
   "hi:BONY": true,
-  "hi:OIH": true
+  "hi:OIH": true,
+  "lo:MBSC": true,
+  "lo:HELI": true,
+  "hi:GBCO": true
  }
 }
