@@ -774,3 +774,21 @@ main.wrap > section > .sec-body { flex: 1 1 auto; min-height: 0; }
 @media (max-width: 760px) {
   .lesson-chart img { max-height: 16vh; }
 }
+
+/* ---------- شاشات قصيرة جدًا (578×432): الشريط العلوي بيتقلّص ---------- */
+@media (max-height: 540px) {
+  main.wrap { padding: 6px 10px 4px; }
+  main.wrap > .topbar, main.wrap > .coverage, main.wrap > .banner { display: none; }
+  main.wrap > header { margin: 0; }
+  main.wrap > header .sub { display: none; }
+  main.wrap > header h1 { font-size: 16px; }
+  main.wrap > header .logo svg { width: 24px; height: 24px; }
+  main.wrap > .topnav { margin: 4px 0 0; padding: 3px 0; gap: 4px; }
+  main.wrap > .topnav a { font-size: 11px; padding: 4px 9px; }
+  main.wrap > section { margin: 4px 0 0; }
+  main.wrap > section > .blk-head { display: none; }
+  main.wrap > section.card > h2 { font-size: 12.5px; padding: 3px 10px; }
+  main.wrap > footer { margin: 4px 0 0; padding: 3px 0 0; }
+  main.wrap > footer p { font-size: 9px; line-height: 1.3; margin: 0; }
+  main.wrap .card { padding: 8px 10px; }
+}
