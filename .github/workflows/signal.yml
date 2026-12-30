@@ -172,6 +172,13 @@ jobs:
           echo "$BODY"
           gh issue create --title "نشر الداتا فشل — $(date -u +%Y-%m-%dT%H:%MZ)" --body "$BODY" || true
 
+      # اختبار البوت: بيتبعت لما رسالة الكوميت تحتوي tg-test. بيحفظ رد تليجرام في data/tg_test.json
+      - name: اختبار البوت (تليجرام)
+        if: contains(github.event.head_commit.message, 'tg-test') || inputs.test_telegram == 'true'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: python3 scripts/tg_test.py 2>&1 | tee -a /tmp/run.log
+
       # أثر مرئي لكل رن: marker بيتكتب دايمًا (حتى لو الـgate قال skip)،
       # والكوميت رسالته بتبدأ بـsignal: عشان الـjob ما يعملش loop على نفسه.
       - name: تسجيل الرن في الريبو
