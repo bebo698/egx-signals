@@ -738,3 +738,9 @@ main.wrap #prof-card .tab { padding: 5px 10px; font-size: 11.5px; }
   main.wrap #cls-card > .sec-content { zoom: 0.93; }
   main.wrap #prof-card > .sec-content { zoom: 0.97; }
 }
+
+@media (max-height: 640px) {
+  main.wrap #cls-card > .sec-content { zoom: 0.87; }
+  main.wrap #prof-card > .sec-content { zoom: 0.93; }
+  main.wrap #cls-card .fine:last-child, main.wrap #prof-card .fine:last-child { margin-bottom: 0; }
+}
