@@ -735,13 +735,9 @@ main.wrap #prof-card .tab { padding: 5px 10px; font-size: 11.5px; }
 }
 
 @media (max-height: 640px) {
-  main.wrap #cls-card > .sec-content { zoom: 0.93; }
-  main.wrap #prof-card > .sec-content { zoom: 0.97; }
 }
 
 @media (max-height: 640px) {
-  main.wrap #cls-card > .sec-content { zoom: 0.87; }
-  main.wrap #prof-card > .sec-content { zoom: 0.93; }
   main.wrap #cls-card .fine:last-child, main.wrap #prof-card .fine:last-child { margin-bottom: 0; }
 }
 
@@ -769,7 +765,6 @@ main.wrap > section > .sec-body { flex: 1 1 auto; min-height: 0; }
   .lesson-chart img { max-height: 14vh; }
   .lesson-top { padding: 7px 10px; }
   .lesson-metric { margin: 3px 0 6px; }
-  #prof-card .prof-stats { display: none; }
 }
 @media (max-width: 760px) {
   .lesson-chart img { max-height: 16vh; }
@@ -798,7 +793,6 @@ main.wrap > section > .sec-body { flex: 1 1 auto; min-height: 0; }
   main.wrap > header h1 { font-size: 15px; }
   main.wrap .tbl th, main.wrap .tbl td { padding: 2px 4px; font-size: 10.5px; line-height: 1.3; }
   #profile-body .tbl, #prof-card .tbl { min-width: 0 !important; width: 100%; }
-  .lesson-case, .lesson-metric { display: none; }
   .lesson-chart img { max-height: 5vh; }
   .subnav[hidden] { display: none !important; }
 }
@@ -826,3 +820,9 @@ main.wrap > section > .sec-body { flex: 1 1 auto; min-height: 0; }
 @media (max-width: 600px) {
   .lesson-chart img { max-height: 40vh; }
 }
+
+/* الكارت بياخد ارتفاعه الحقيقي — مفيش قص */
+main.wrap .card, main.wrap .buckets > *, main.wrap .hero .card, main.wrap .lesson, main.wrap .ps {
+  max-height: none !important; overflow: visible !important;
+}
+main.wrap .lesson-chart { overflow: hidden; }

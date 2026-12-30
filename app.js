@@ -1956,14 +1956,14 @@
   var PAGERS = [
     { host: 'live-body', per: 1 },
     { host: 'profile-body', per: 1 },
-    { host: 'spikec', per: 3 },
-    { host: 'watch', per: 2 },
-    { host: 'history', per: 3 },
+    { host: 'spikec', per: 1 },
+    { host: 'watch', per: 1 },
+    { host: 'history', per: 1 },
     { host: 'spike', per: 1 },
-    { host: 'review', per: 3 },
+    { host: 'review', per: 1 },
     { host: 'lessons', per: 1 },
-    { host: 'eval', per: 3 },
-    { host: 'hero', per: 3, mode: 'content' },
+    { host: 'eval', per: 1 },
+    { host: 'hero', per: 1, mode: 'content' },
     { host: 'rule-card', per: 2, mode: 'content' }
   ];
 
