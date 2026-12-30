@@ -1879,6 +1879,7 @@
       });
     }
     buildSubnav();
+    setTimeout(function () { repaginateSection(target); }, 60);
     if (!noHash) {
       try { history.replaceState(null, '', '#' + id); } catch (e) {}
       var sec = target;
@@ -1892,12 +1893,25 @@
     showSection(secs[0].id, noHash);
   }
 
+  var __rsz = null;
+  function onResize() {
+    clearTimeout(__rsz);
+    __rsz = setTimeout(function () {
+      var vis = [].slice.call(document.querySelectorAll('main.wrap > section')).filter(function (s) {
+        return getComputedStyle(s).display !== 'none';
+      });
+      if (vis.length) repaginateSection(vis[0]);
+    }, 180);
+  }
+
   function initTabs() {
     buildTopTabs();
     var start = (location.hash || '').replace(/^#/, '');
     var ok = TAB_STATE.list.some(function (v) { return v.sec.id === start; });
     if (ok) showSection(start, true);
     else if (TAB_STATE.list.length) showBlock(TAB_STATE.list[0].blk.id, true);
+    window.addEventListener('resize', onResize);
+    window.addEventListener('orientationchange', onResize);
     window.addEventListener('hashchange', function () {
       var h = (location.hash || '').replace(/^#/, '');
       if (h) showSection(h, true);
