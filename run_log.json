@@ -1,19 +1,19 @@
 {
- "when": "2026-12-30 17:39",
+ "when": "2026-12-30 19:56",
  "ok": true,
  "steps": [
   {
    "step": "fetch",
    "required": false,
    "ok": true,
-   "seconds": 2.2,
+   "seconds": 2.7,
    "last": "append_bar: added=129 skipped=0 stale=0 date=2026-12-30"
   },
   {
    "step": "card",
    "required": true,
    "ok": true,
-   "seconds": 15.5,
+   "seconds": 16.2,
    "last": "تصنيف: مؤهل 0 · مراقبة 5 · بلا نمط 44 · مستبعد 79 = 128"
   },
   {
@@ -34,15 +34,15 @@
    "step": "spike_candidates",
    "required": true,
    "ok": true,
-   "seconds": 3.7,
+   "seconds": 3.9,
    "last": "  SNFC   درجة 3 · حركة -0.85٪ · قيمة 1.5× · عن قمة٦٠ -5.2٪ · بناء السيولة ≥ ٢× · انفجار سابق في ٦٠ جلسة · فوق متوسط ٢٠ جلسة بـ٣٪ أو أكتر"
   },
   {
    "step": "push",
    "required": false,
-   "ok": true,
+   "ok": false,
    "seconds": 0.0,
-   "last": "مفيش تغيير — مفيش تنبيه"
+   "last": "session: HTTP 401 {\"ok\": false, \"error\": \"مفتاح الجهاز غلط أو ناقص (X-Bebo-Key).\"}"
   }
  ],
  "outputs": [
