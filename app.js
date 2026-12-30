@@ -1840,7 +1840,7 @@
   }
 
   function compactChrome() {
-    return window.innerHeight <= 540;
+    return window.innerHeight <= 540 || window.innerWidth <= 600;
   }
 
   function buildTopTabs() {

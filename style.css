@@ -810,3 +810,12 @@ main.wrap > section > .sec-body { flex: 1 1 auto; min-height: 0; }
   main.wrap .card { padding: 6px 9px; }
   main.wrap > section.card > h2 { font-size: 12px; padding: 2px 8px; margin-bottom: 2px; }
 }
+
+
+@media (max-width: 600px) {
+  main.wrap > header { margin: 0; padding: 0; min-height: 0; }
+  main.wrap > header h1 { font-size: 13px; line-height: 1.2; }
+  main.wrap > header .status { font-size: 10px; padding: 2px 8px; }
+  main.wrap .card { padding: 6px 9px; }
+  main.wrap > section.card > h2 { font-size: 12px; padding: 2px 8px; margin-bottom: 2px; }
+}
