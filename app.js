@@ -1444,6 +1444,80 @@
       box.appendChild(an);
     }
 
+    /* مجموعة «قبل الاختراق» — من sc.prebreak في نفس الملف.
+       مفيش رقم بيتحسب هنا: كل خانة بتتطبع زي ما هي من الملف.
+       الأعمدة بتيجي من columns_ar، والحقول بترتيبها الثابت في الملف. */
+    var pb = sc.prebreak;
+    if (pb && (pb.rows || []).length) {
+      box.appendChild(el('h4', 'spk-group', pb.label_ar || 'قبل الاختراق'));
+      if (pb.caveat_ar) {
+        var pcv = el('div', 'notice caveat');
+        rich(pcv, pb.caveat_ar);
+        box.appendChild(pcv);
+      }
+      var pm = [];
+      if (pb.count != null) pm.push(i(pb.count) + ' سهم');
+      if (pb.universe_scored != null) pm.push('من ' + i(pb.universe_scored) + ' سهم اتفحصوا');
+      if (pb.as_of_bar) pm.push('شمعة ' + pb.as_of_bar);
+      if (pb.for_session) pm.push('لجلسة ' + pb.for_session);
+      if (pm.length) {
+        var pmLine = el('p', 'spk-strong');
+        rich(pmLine, pm.join(' · '));
+        box.appendChild(pmLine);
+      }
+      if (pb.rule_ar) {
+        var prLine = el('p', 'fine');
+        rich(prLine, pb.rule_ar);
+        box.appendChild(prLine);
+      }
+      var FIELDS = ['rank', 'ticker', 'close', 'vol_x', 'cpos', 'move_pct', 'vs_52w_close_pct', 'need_to_high_pct'];
+      var pcols = (pb.columns_ar || []).slice();
+      if (!pcols.length) pcols = FIELDS.slice();
+      var pt = el('table', 'tbl spk-tbl cand-tbl');
+      pt.innerHTML = '<thead><tr>' + pcols.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr></thead>';
+      var ptb = el('tbody');
+      (pb.rows || []).forEach(function (r) {
+        var tr = el('tr');
+        FIELDS.slice(0, pcols.length).forEach(function (f) {
+          var v = r[f];
+          var td;
+          if (f === 'ticker') {
+            td = el('td', 'name');
+            td.appendChild(el('b', 'tk', v || ''));
+          } else if (f === 'rank') {
+            td = el('td', 'num', i(v));
+          } else if (f === 'close') {
+            td = el('td', 'num', v == null ? '—' : n(v, 2));
+          } else if (f === 'vol_x') {
+            td = el('td', 'num', v == null ? '—' : n(v, 2) + '×');
+          } else if (f === 'cpos') {
+            td = el('td', 'num', v == null ? '—' : n(v, 2));
+          } else if (f === 'move_pct') {
+            td = el('td', v > 0 ? 'num up' : (v < 0 ? 'num down' : 'num'), v == null ? '—' : pct(v));
+          } else {
+            td = el('td', 'num', v == null ? '—' : n(v, 1) + '٪');
+          }
+          tr.appendChild(td);
+        });
+        ptb.appendChild(tr);
+      });
+      pt.appendChild(ptb);
+      box.appendChild(pt);
+      if ((pb.excluded_events || []).length) {
+        var pex = el('p', 'fine');
+        var exBits = pb.excluded_events.map(function (e) {
+          return (e.ticker || '') + ' ' + (e.date || '') + (e.detail_ar ? ' — ' + e.detail_ar : '');
+        });
+        rich(pex, 'اتشال من المجموعة (حدث حقوق): ' + exBits.join(' · '));
+        box.appendChild(pex);
+      }
+      if (pb.measured && pb.measured.r3_pct != null) {
+        var pmz = el('p', 'fine');
+        rich(pmz, 'المقاس على الشرط ده: بعد ٣ جلسات ' + pct(pb.measured.r3_pct) + ' بعد التكلفة · خط الأساس ' + pct(pb.measured.baseline_r3_pct));
+        box.appendChild(pmz);
+      }
+    }
+
     if ((sc.score_reference || []).length) {
       var sh = el('h4', 'spk-group', 'الاحتمال حسب الدرجة');
       box.appendChild(sh);
