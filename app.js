@@ -1773,9 +1773,17 @@
         top.appendChild(c);
       }
     });
+    var notes = el('article', 'lesson lesson-notes');
+    var longs = el('article', 'lesson lesson-text');
+    [].slice.call(body.children).forEach(function (c) {
+      var cls = (c.className || '').toString();
+      if (cls.indexOf('lesson-ex') >= 0 || cls.indexOf('lesson-warn') >= 0) notes.appendChild(c);
+      else longs.appendChild(c);
+    });
     var out = [];
     if (top.children.length) out.push(top);
-    if (body.children.length) out.push(body);
+    if (notes.children.length) out.push(notes);
+    if (longs.children.length) out.push(longs);
     return out;
   }
 
@@ -1920,16 +1928,17 @@
 
   /* ---------- صفحات جوه التبويب: مفيش سكرول ---------- */
   var PAGERS = [
-    { host: 'live-body', per: 6 },
-    { host: 'profile-body', per: 1, mode: 'children' },
-    { host: 'spikec', per: 6 },
-    { host: 'watch', per: 3 },
-    { host: 'history', per: 5 },
+    { host: 'live-body', per: 2 },
+    { host: 'profile-body', per: 2 },
+    { host: 'spikec', per: 3 },
+    { host: 'watch', per: 2 },
+    { host: 'history', per: 3 },
     { host: 'spike', per: 1 },
-    { host: 'review', per: 5 },
+    { host: 'review', per: 3 },
     { host: 'lessons', per: 1 },
-    { host: 'eval', per: 4 },
-    { host: 'rule-conditions', per: 3 }
+    { host: 'eval', per: 3 },
+    { host: 'hero', per: 3, mode: 'content' },
+    { host: 'rule-card', per: 2, mode: 'content' }
   ];
 
   function pagerItems(host, mode) {
@@ -1983,7 +1992,24 @@
     host.appendChild(bar);
     show(cur);
     host.setAttribute('data-paginated', '1');
-    setTimeout(function () { host.__applying = false; }, 150);
+
+    /* عدد الصفوف مش رقم ثابت: نقيس المساحة بعد ما التخطيط يستقر ونقلّل لحد ما يدخل */
+    function adjust() {
+      var sec = host;
+      while (sec && sec.tagName !== 'SECTION') sec = sec.parentNode;
+      if (!sec || !sec.clientHeight) return;
+      var guard = 0;
+      while (sec.scrollHeight - sec.clientHeight > 2 && per > 1 && guard < 40) {
+        per -= 1;
+        pages = Math.max(1, Math.ceil(items.length / per));
+        if (cur >= pages) cur = pages - 1;
+        show(cur);
+        guard++;
+      }
+    }
+    adjust();
+    setTimeout(adjust, 50);
+    setTimeout(function () { adjust(); host.__applying = false; }, 220);
   }
 
   function contentHost(sec) {
@@ -2022,9 +2048,26 @@
     if (vis.length) fitSection(vis[0]);
   }
 
+  function pagerHost(p) {
+    var sec = $(p.host);
+    if (!sec) return null;
+    if (p.mode === 'content') return sec.querySelector('.sec-content') || sec;
+    return sec;
+  }
+
+  function repaginateSection(sec) {
+    if (!sec) return;
+    PAGERS.forEach(function (p) {
+      var host = pagerHost(p);
+      if (!host || !sec.contains(host)) return;
+      host.__page = 0;
+      applyPager(host, p.per, p.mode === 'content' ? 'children' : p.mode);
+    });
+  }
+
   function initPagers() {
     PAGERS.forEach(function (p) {
-      var host = $(p.host);
+      var host = pagerHost(p);
       if (!host) return;
       applyPager(host, p.per, p.mode);
       if (host.__watcher) host.__watcher.disconnect();
