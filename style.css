@@ -706,3 +706,9 @@ main.wrap > section > .blk-head { margin: -4px 0 8px; }
   main.wrap #prof-card .prof-stats .ps span { font-size: 9px; }
   main.wrap #prof-card .caveat { display: none; }
 }
+
+@media (max-height: 640px) {
+  .lesson-chart img { max-height: 30vh; }
+  .lesson-orders b { font-size: 13px; }
+  .lesson-body p { font-size: 11.5px; }
+}

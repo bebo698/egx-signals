@@ -1938,26 +1938,34 @@
     return kids;
   }
 
+  function sectionOf(host) {
+    var n = host;
+    while (n && n !== document.body) {
+      if (n.tagName === 'SECTION') return n;
+      n = n.parentNode;
+    }
+    return null;
+  }
+
+  function chromeHeight(sec, host) {
+    if (!sec) return 0;
+    var h = 0;
+    [].slice.call(sec.children).forEach(function (c) {
+      if (c === host || c.contains(host)) return;
+      if ((c.className + '').match(/pgbar/)) return;
+      h += c.getBoundingClientRect().height;
+    });
+    return h;
+  }
+
   function applyPager(host, per, mode) {
     if (!host) return;
     host.__applying = true;
     var items = pagerItems(host, mode);
-    if (!items.length) return;
-    var pages = Math.ceil(items.length / per);
+    if (!items.length) { host.__applying = false; return; }
+    var sec = sectionOf(host);
     var old = host.querySelector(':scope > .pgbar');
     if (old) old.remove();
-    var cur = Math.min(host.__page || 0, pages - 1);
-
-    function show(p) {
-      cur = p;
-      host.__page = p;
-      items.forEach(function (it, i) {
-        it.style.display = (i >= p * per && i < (p + 1) * per) ? '' : 'none';
-      });
-      info.textContent = 'صفحة ' + (p + 1) + ' من ' + pages;
-      prev.disabled = (p === 0);
-      next.disabled = (p >= pages - 1);
-    }
 
     var bar = el('div', 'pgbar');
     var prev = el('button', 'pg-btn', '›');
@@ -1966,52 +1974,44 @@
     prev.type = 'button'; next.type = 'button';
     prev.setAttribute('aria-label', 'الصفحة اللي قبلها');
     next.setAttribute('aria-label', 'الصفحة اللي بعدها');
-    prev.addEventListener('click', function () { if (cur > 0) show(cur - 1); });
-    next.addEventListener('click', function () { if (cur < pages - 1) show(cur + 1); });
+
+    var pages = 1, cur = 0, size = per;
+
+    function render() {
+      pages = Math.max(1, Math.ceil(items.length / size));
+      if (cur >= pages) cur = pages - 1;
+      items.forEach(function (it, i) {
+        it.style.display = (i >= cur * size && i < (cur + 1) * size) ? '' : 'none';
+      });
+      info.textContent = pages > 1 ? ('صفحة ' + (cur + 1) + ' من ' + pages) : '';
+      bar.style.display = pages > 1 ? '' : 'none';
+      prev.disabled = (cur === 0);
+      next.disabled = (cur >= pages - 1);
+    }
+
+    prev.addEventListener('click', function () { if (cur > 0) { cur--; render(); } });
+    next.addEventListener('click', function () { if (cur < pages - 1) { cur++; render(); } });
+
     bar.appendChild(prev); bar.appendChild(info); bar.appendChild(next);
     host.appendChild(bar);
-    show(cur);
     host.setAttribute('data-paginated', '1');
+    cur = 0;
+    render();
+
+    /* عدد الصفوف مش رقم ثابت: بنقيس المساحة المتاحة ونقلّل لحد ما يدخل */
+    if (sec) {
+      var guard = 0;
+      while (sec.scrollHeight - sec.clientHeight > 2 && size > 1 && guard < 30) {
+        size -= 1;
+        render();
+        guard++;
+      }
+    }
     setTimeout(function () { host.__applying = false; }, 150);
   }
 
-  function contentHost(sec) {
-    var body = sec.querySelector(':scope > .sec-body');
-    if (body) return body;
-    var wrap = sec.querySelector(':scope > .sec-content');
-    if (wrap) return wrap;
-    wrap = el('div', 'sec-content');
-    [].slice.call(sec.children).forEach(function (c) {
-      if ((c.className + '').match(/blk-head/)) return;
-      if (c.tagName === 'H2') return;
-      wrap.appendChild(c);
-    });
-    sec.appendChild(wrap);
-    return wrap;
-  }
-
-  /* شبكة أمان: أي سكشن لسه فايض عن الشاشة → صفحات بعنصر واحد */
-  function fitSection(sec) {
-    if (!sec || sec.hidden) return;
-    if (sec.scrollHeight - sec.clientHeight <= 4) return;
-    var host = contentHost(sec);
-    if (host.getAttribute('data-fit') === '1') return;
-    var kids = [].slice.call(host.children).filter(function (c) {
-      return !(c.className + '').match(/pgbar|blk-head|sec-body/);
-    });
-    if (kids.length < 2) return;
-    host.setAttribute('data-fit', '1');
-    applyPager(host, 1, 'children');
-  }
-
-  function fitVisibleSection() {
-    var vis = [].slice.call(document.querySelectorAll('main.wrap > section')).filter(function (s) {
-      return getComputedStyle(s).display !== 'none';
-    });
-    if (vis.length) fitSection(vis[0]);
-  }
-
   function initPagers() {
+    window.__repaginate = initPagers;
     PAGERS.forEach(function (p) {
       var host = $(p.host);
       if (!host) return;
