@@ -109,6 +109,7 @@
   "lo:FCMD": true,
   "hi:ISMQ": true,
   "hi:CCAP": true,
-  "hi:BONY": true
+  "hi:BONY": true,
+  "hi:OIH": true
  }
 }
