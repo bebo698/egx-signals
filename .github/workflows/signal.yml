@@ -157,6 +157,15 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python3 scripts/session_summary.py 2>&1 | tee -a /tmp/run.log
 
+      # تنبيه على موبايل صاحب الحساب — تغيير حقيقي بس، ومش بيوقف الرن لو فشل
+      - name: تنبيه الموبايل (بيبو)
+        if: always() && steps.gate.outputs.mode != 'skip'
+        continue-on-error: true
+        env:
+          BEBO_PUSH_KEY: ${{ secrets.BEBO_PUSH_KEY }}
+          BEBO_PUSH_URL: https://bebo-cloud.vercel.app/api/v1/push/notify
+        run: python3 scripts/notify_push.py 2>&1 | tee -a /tmp/run.log
+
       - name: تسجيل حالة التشغيل (بتتكتب حتى لو المحرك فشل)
         if: always() && steps.gate.outputs.mode != 'skip'
         env:
