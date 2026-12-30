@@ -2632,28 +2632,35 @@
     /* المرشحين — بس لو التبويب شغال */
     if (on && (sm.candidates || []).length) {
       box.appendChild(el('h4', 'spk-group', sm.candidates_note_ar || 'مرشحي النموذج التاني'));
-      var ct = el('table', 'tbl side-tbl');
-      ct.innerHTML = '<thead><tr><th>السهم</th><th>إغلاق</th><th>وقف</th><th>هدف</th>'
-        + '<th>قوة نسبية (نقطة ٪)</th><th>عائد ٢٠ج ٪</th><th>موضع الإغلاق ٪</th>'
-        + '<th>فوليوم ×</th><th>قيمة التداول (م)</th></tr></thead>';
-      var cb = el('tbody');
+      /* كارت لكل سهم: كل رقم جنبه اسمه — مفيش أعمدة تتزحلق ولا تتلخبط */
+      var list = el('div', 'side-cands');
       (sm.candidates || []).forEach(function (r) {
-        var tr = el('tr');
-        tr.appendChild(el('td', 'name', r.ticker || ''));
-        tr.appendChild(el('td', 'num', n(r.close, 3)));
-        tr.appendChild(el('td', 'num', n(r.stop, 3)));
-        tr.appendChild(el('td', 'num', n(r.target, 3)));
-        tr.appendChild(el('td', 'num', n(r.rs_pp, 2)));
-        tr.appendChild(el('td', 'num', n(r.r20_pct, 1)));
-        tr.appendChild(el('td', 'num', n(r.cpos_pct, 0)));
-        tr.appendChild(el('td', 'num', n(r.vol_x, 2) + '×'));
-        tr.appendChild(el('td', 'num', n(r.turnover_m, 1)));
-        cb.appendChild(tr);
+        var c = el('div', 'side-cand');
+        var hd = el('div', 'side-cand-hd');
+        hd.appendChild(el('b', 'tk', r.ticker || ''));
+        var tgt = (r.target != null && r.close != null) ? ('هدف ' + n(r.target, 3)) : '';
+        if (tgt) hd.appendChild(el('span', 'muted', tgt));
+        c.appendChild(hd);
+        var grid = el('div', 'side-cand-grid');
+        [
+          ['إغلاق', r.close == null ? '—' : n(r.close, 3)],
+          ['وقف', r.stop == null ? '—' : n(r.stop, 3)],
+          ['هدف', r.target == null ? '—' : n(r.target, 3)],
+          ['قوة نسبية', r.rs_pp == null ? '—' : n(r.rs_pp, 2) + '٪'],
+          ['عائد ٢٠ج', r.r20_pct == null ? '—' : n(r.r20_pct, 1) + '٪'],
+          ['موضع الإغلاق', r.cpos_pct == null ? '—' : n(r.cpos_pct, 0) + '٪'],
+          ['فوليوم', r.vol_x == null ? '—' : n(r.vol_x, 2) + '×'],
+          ['تداول (م)', r.turnover_m == null ? '—' : n(r.turnover_m, 1)]
+        ].forEach(function (kv) {
+          var d = el('div', 'side-kv');
+          d.appendChild(el('span', 'k', kv[0]));
+          d.appendChild(el('b', 'v', kv[1]));
+          grid.appendChild(d);
+        });
+        c.appendChild(grid);
+        list.appendChild(c);
       });
-      ct.appendChild(cb);
-      var wrap = el('div', 'tbl-scroll');
-      wrap.appendChild(ct);
-      box.appendChild(wrap);
+      box.appendChild(list);
     }
   }
 
