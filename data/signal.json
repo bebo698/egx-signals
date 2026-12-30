@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "mode": "daily",
- "generated_at_utc": "2026-12-30T15:30:04Z",
- "generated_at_cairo": "2026-12-30 17:29",
+ "generated_at_utc": "2026-12-30T15:33:44Z",
+ "generated_at_cairo": "2026-12-30 17:33",
  "engine": {
   "version": "v9.7",
   "pattern": "اختراق قمة 52 أسبوع بفوليوم 1.5×",
@@ -4252,7 +4252,7 @@
    "quote_time": "14:30",
    "kind": "close",
    "label_ar": "إغلاق ٣٠ ديسمبر ٢٠٢٦ · ١٤:٣٠",
-   "generated_at": "2026-12-30T17:29:46",
+   "generated_at": "2026-12-30T17:33:20",
    "in_session": false,
    "rule_ar": "وقت السعر هو وقته هو (١٤:٣٠ إغلاق الجلسة) — مش وقت ما الشغل شاف الرقم"
   }
@@ -4272,7 +4272,7 @@
   "quote_time": "14:30",
   "kind": "close",
   "label_ar": "إغلاق ٣٠ ديسمبر ٢٠٢٦ · ١٤:٣٠",
-  "generated_at": "2026-12-30T17:29:46",
+  "generated_at": "2026-12-30T17:33:20",
   "in_session": false,
   "rule_ar": "وقت السعر هو وقته هو (١٤:٣٠ إغلاق الجلسة) — مش وقت ما الشغل شاف الرقم"
  },
