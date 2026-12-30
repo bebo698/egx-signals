@@ -73,13 +73,16 @@ def main():
     # بعد ما prices_merged.json اتكتب في خطوة الكارت
     steps.append(_step('prebreak', [PY, 'prebreak_candidates.py'], False))
     steps.append(_step('spike_research', [PY, 'spike_research.py'], False))
+    # مرشحي الانفجار: نفس شمعة الجلسة، بيتحسب من prices_merged.json اللي الكارت كتبه فوق
+    steps.append(_step('spike_candidates', [PY, 'spike_candidates.py'], True))
 
     failed = [s['step'] for s in steps if not s['ok']]
     log = dict(when=datetime.now().strftime('%Y-%m-%d %H:%M'),
                ok=not failed, steps=steps,
                outputs=['card_rows.json', 'prices_merged.json']
                        + ([] if any(s['step'] == 'prebreak' and not s['ok'] for s in steps) else ['prebreak_candidates.json'])
-                       + ([] if any(s['step'] == 'spike_research' and not s['ok'] for s in steps) else ['spike_research.json']))
+                       + ([] if any(s['step'] == 'spike_research' and not s['ok'] for s in steps) else ['spike_research.json'])
+                       + ([] if any(s['step'] == 'spike_candidates' and not s['ok'] for s in steps) else ['data/spike_candidates.json']))
     json.dump(log, open(os.path.join(BASE, 'run_log.json'), 'w'), ensure_ascii=False, indent=1)
     if failed:
         print('خلص مع فشل في: %s — الكارت اتبني، والموقع هيشتغل من غير المجموعة دي النهاردة.'
