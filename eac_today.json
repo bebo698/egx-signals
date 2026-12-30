@@ -7,8 +7,8 @@
   "prev": 6.56,
   "high": 6.61,
   "low": 6.54,
-  "volume": 265347.0,
-  "turnover": 1743631.67
+  "volume": 272371.0,
+  "turnover": 1789792.35
  },
  {
   "t": "AMER",
@@ -18,8 +18,8 @@
   "prev": 3.91,
   "high": 4.02,
   "low": 3.91,
-  "volume": 23859850.0,
-  "turnover": 94894984.12
+  "volume": 23915496.0,
+  "turnover": 95114785.82
  },
  {
   "t": "ACAMD",
@@ -29,8 +29,8 @@
   "prev": 1.71,
   "high": 1.77,
   "low": 1.72,
-  "volume": 34383592.0,
-  "turnover": 60190142.78
+  "volume": 34846839.0,
+  "turnover": 60996192.56
  },
  {
   "t": "ARAB",
@@ -40,8 +40,8 @@
   "prev": 0.29,
   "high": 0.3,
   "low": 0.29,
-  "volume": 261321226.0,
-  "turnover": 76512325.0
+  "volume": 268321226.0,
+  "turnover": 78549325.0
  },
  {
   "t": "ADRI",
@@ -80,12 +80,12 @@
   "t": "BONY",
   "name": "Bonyan for Development and Trade",
   "sector": "Real Estate",
-  "last": 4.01,
+  "last": 4.02,
   "prev": 4.04,
   "high": 4.07,
   "low": 4.01,
-  "volume": 1215581.0,
-  "turnover": 4901730.09
+  "volume": 1285771.0,
+  "turnover": 5183891.99
  },
  {
   "t": "DAPH",
@@ -102,12 +102,12 @@
   "t": "MAAL",
   "name": "Egyptian Gulf Marseilia For Real Estate Investment",
   "sector": "Real Estate",
-  "last": 5.76,
+  "last": 5.75,
   "prev": 5.75,
   "high": 5.84,
   "low": 5.75,
-  "volume": 897310.0,
-  "turnover": 5199810.42
+  "volume": 922310.0,
+  "turnover": 5343603.73
  },
  {
   "t": "AREH",
@@ -128,8 +128,8 @@
   "prev": 1.98,
   "high": 2.03,
   "low": 1.99,
-  "volume": 1593039.0,
-  "turnover": 3202032.55
+  "volume": 1603039.0,
+  "turnover": 3222332.55
  },
  {
   "t": "ELKA",
@@ -146,12 +146,12 @@
   "t": "OBRI",
   "name": "El Obour Real Estate Investment",
   "sector": "Real Estate",
-  "last": 22.25,
+  "last": 22.26,
   "prev": 22.17,
   "high": 22.44,
   "low": 22.15,
-  "volume": 107599.0,
-  "turnover": 2400251.27
+  "volume": 109399.0,
+  "turnover": 2440319.27
  },
  {
   "t": "ELSH",
@@ -172,19 +172,19 @@
   "prev": 1.4,
   "high": 1.45,
   "low": 1.41,
-  "volume": 14945122.0,
-  "turnover": 21350281.01
+  "volume": 14965867.0,
+  "turnover": 21379599.49
  },
  {
   "t": "EMFD",
   "name": "Emaar Misr for Development",
   "sector": "Real Estate",
-  "last": 11.97,
+  "last": 11.91,
   "prev": 11.9,
-  "high": 11.97,
+  "high": 12.0,
   "low": 11.82,
-  "volume": 352770.0,
-  "turnover": 4204758.42
+  "volume": 864775.0,
+  "turnover": 10340905.4
  },
  {
   "t": "FIRE",
@@ -201,12 +201,12 @@
   "t": "GIHD",
   "name": "Gharbia Islamic Housing Development",
   "sector": "Real Estate",
-  "last": 52.0,
+  "last": 51.87,
   "prev": 52.2,
   "high": 53.0,
   "low": 51.86,
-  "volume": 136465.0,
-  "turnover": 7136319.4
+  "volume": 136665.0,
+  "turnover": 7146697.25
  },
  {
   "t": "CCRS",
@@ -223,23 +223,23 @@
   "t": "HELI",
   "name": "Heliopolis Housing",
   "sector": "Real Estate",
-  "last": 6.4,
+  "last": 6.38,
   "prev": 6.4,
   "high": 6.42,
   "low": 6.34,
-  "volume": 1490888.0,
-  "turnover": 9497604.14
+  "volume": 1491448.0,
+  "turnover": 9501178.14
  },
  {
   "t": "ICID",
   "name": "International Co For Investment & Development",
   "sector": "Real Estate",
-  "last": 21.71,
+  "last": 21.96,
   "prev": 22.27,
   "high": 22.74,
   "low": 21.62,
-  "volume": 589619.0,
-  "turnover": 12891258.18
+  "volume": 594184.0,
+  "turnover": 12991490.58
  },
  {
   "t": "IDRE",
@@ -256,12 +256,12 @@
   "t": "MASR",
   "name": "Madinet Masr For Housing and Development",
   "sector": "Real Estate",
-  "last": 6.14,
+  "last": 6.13,
   "prev": 6.05,
   "high": 6.16,
   "low": 6.05,
-  "volume": 2677001.0,
-  "turnover": 16357888.02
+  "volume": 2746853.0,
+  "turnover": 16786080.78
  },
  {
   "t": "MENA",
@@ -278,12 +278,12 @@
   "t": "NARE",
   "name": "Naeem Real Estate Holding Group",
   "sector": "Real Estate",
-  "last": 12.77,
+  "last": 12.61,
   "prev": 12.56,
   "high": 12.85,
-  "low": 12.65,
-  "volume": 25599.0,
-  "turnover": 326104.91
+  "low": 12.61,
+  "volume": 30782.0,
+  "turnover": 391584.25
  },
  {
   "t": "NHPS",
@@ -300,12 +300,12 @@
   "t": "ORHD",
   "name": "Orascom Development Egypt",
   "sector": "Real Estate",
-  "last": 10.41,
+  "last": 10.39,
   "prev": 10.27,
   "high": 10.41,
   "low": 10.22,
-  "volume": 4905521.0,
-  "turnover": 50797957.37
+  "volume": 5104960.0,
+  "turnover": 52872107.23
  },
  {
   "t": "PHDC",
@@ -315,19 +315,19 @@
   "prev": 11.1,
   "high": 11.15,
   "low": 11.04,
-  "volume": 1596983.0,
-  "turnover": 17708648.49
+  "volume": 1606675.0,
+  "turnover": 17816035.85
  },
  {
   "t": "PRDC",
   "name": "Pioneers Properties For Urban Development - PRE Group",
   "sector": "Real Estate",
-  "last": 6.46,
+  "last": 6.5,
   "prev": 6.38,
   "high": 6.54,
   "low": 6.37,
-  "volume": 993410.0,
-  "turnover": 6416113.54
+  "volume": 995410.0,
+  "turnover": 6429113.54
  },
  {
   "t": "OCDI",
@@ -344,12 +344,12 @@
   "t": "TMGH",
   "name": "T M G Holding",
   "sector": "Real Estate",
-  "last": 86.29,
+  "last": 86.22,
   "prev": 85.51,
   "high": 86.9,
   "low": 85.6,
-  "volume": 1371613.0,
-  "turnover": 118248107.07
+  "volume": 1375829.0,
+  "turnover": 118611595.0
  },
  {
   "t": "TANM",
@@ -403,8 +403,8 @@
   "prev": 6.23,
   "high": 6.31,
   "low": 6.24,
-  "volume": 2780058.0,
-  "turnover": 17458746.65
+  "volume": 2783058.0,
+  "turnover": 17477616.65
  },
  {
   "t": "ALXD",
@@ -469,30 +469,30 @@
   "prev": 0.34,
   "high": 0.34,
   "low": 0.34,
-  "volume": 42563189.0,
-  "turnover": 14389838.05
+  "volume": 42588924.0,
+  "turnover": 14398510.75
  },
  {
   "t": "AFMC",
   "name": "Alexandria Flour Mills",
   "sector": "Food, Beverages and Tobacco",
-  "last": 123.0,
+  "last": 123.1,
   "prev": 121.21,
-  "high": 123.0,
+  "high": 123.14,
   "low": 120.5,
-  "volume": 40237.0,
-  "turnover": 4914046.02
+  "volume": 41062.0,
+  "turnover": 5015554.32
  },
  {
   "t": "DOMT",
   "name": "Arabian Food Industries DOMTY",
   "sector": "Food, Beverages and Tobacco",
-  "last": 23.63,
+  "last": 23.87,
   "prev": 23.14,
   "high": 24.25,
   "low": 23.27,
-  "volume": 300591.0,
-  "turnover": 7127126.31
+  "volume": 301338.0,
+  "turnover": 7144948.1
  },
  {
   "t": "COSG",
@@ -502,19 +502,19 @@
   "prev": 1.83,
   "high": 1.86,
   "low": 1.79,
-  "volume": 27241986.0,
-  "turnover": 49586512.12
+  "volume": 27354211.0,
+  "turnover": 49791883.87
  },
  {
   "t": "POUL",
   "name": "Cairo Poultry",
   "sector": "Food, Beverages and Tobacco",
-  "last": 6.37,
+  "last": 6.36,
   "prev": 6.33,
   "high": 6.38,
   "low": 6.29,
-  "volume": 2135011.0,
-  "turnover": 13539673.15
+  "volume": 2136707.0,
+  "turnover": 13550460.81
  },
  {
   "t": "SUGR",
@@ -542,23 +542,23 @@
   "t": "EAST",
   "name": "Eastern Company",
   "sector": "Food, Beverages and Tobacco",
-  "last": 32.33,
+  "last": 32.45,
   "prev": 32.36,
   "high": 32.66,
   "low": 32.3,
-  "volume": 105750.0,
-  "turnover": 3421497.43
+  "volume": 105900.0,
+  "turnover": 3426359.93
  },
  {
   "t": "EFID",
   "name": "Edita Food Industries S.A.E",
   "sector": "Food, Beverages and Tobacco",
-  "last": 22.9,
+  "last": 22.83,
   "prev": 22.57,
   "high": 22.92,
   "low": 22.55,
-  "volume": 447015.0,
-  "turnover": 10179300.81
+  "volume": 447095.0,
+  "turnover": 10181129.25
  },
  {
   "t": "EPCO",
@@ -579,8 +579,8 @@
   "prev": 12.9,
   "high": 13.15,
   "low": 12.86,
-  "volume": 204978.0,
-  "turnover": 2661188.28
+  "volume": 205020.0,
+  "turnover": 2661734.28
  },
  {
   "t": "GSSC",
@@ -601,19 +601,19 @@
   "prev": 0.95,
   "high": 0.95,
   "low": 0.93,
-  "volume": 2287973.0,
-  "turnover": 2136932.03
+  "volume": 2288388.0,
+  "turnover": 2137317.98
  },
  {
   "t": "ISMA",
   "name": "Ismailia Misr Poultry",
   "sector": "Food, Beverages and Tobacco",
-  "last": 20.02,
+  "last": 20.29,
   "prev": 19.34,
   "high": 20.37,
   "low": 19.34,
-  "volume": 261123.0,
-  "turnover": 5233240.03
+  "volume": 263716.0,
+  "turnover": 5285682.9
  },
  {
   "t": "INFI",
@@ -623,19 +623,19 @@
   "prev": 140.0,
   "high": 140.59,
   "low": 139.0,
-  "volume": 25132.0,
-  "turnover": 3504952.83
+  "volume": 25236.0,
+  "turnover": 3519408.83
  },
  {
   "t": "JUFO",
   "name": "Juhayna Food Industries",
   "sector": "Food, Beverages and Tobacco",
-  "last": 21.02,
+  "last": 21.14,
   "prev": 20.75,
   "high": 21.2,
   "low": 20.75,
-  "volume": 579244.0,
-  "turnover": 12165835.04
+  "volume": 583696.0,
+  "turnover": 12259876.43
  },
  {
   "t": "LUTS",
@@ -645,19 +645,19 @@
   "prev": 0.57,
   "high": 0.58,
   "low": 0.55,
-  "volume": 217295192.0,
-  "turnover": 122711875.92
+  "volume": 218802900.0,
+  "turnover": 123541779.89
  },
  {
   "t": "MPCO",
   "name": "Mansourah Poultry",
   "sector": "Food, Beverages and Tobacco",
-  "last": 2.18,
+  "last": 2.19,
   "prev": 2.2,
   "high": 2.22,
   "low": 2.18,
-  "volume": 27330198.0,
-  "turnover": 60288044.06
+  "volume": 27348059.0,
+  "turnover": 60327126.04
  },
  {
   "t": "WCDF",
@@ -696,12 +696,12 @@
   "t": "MILS",
   "name": "North Cairo Mills",
   "sector": "Food, Beverages and Tobacco",
-  "last": 127.41,
+  "last": 128.5,
   "prev": 125.66,
   "high": 129.0,
   "low": 124.16,
-  "volume": 37215.0,
-  "turnover": 4740985.67
+  "volume": 37292.0,
+  "turnover": 4750880.17
  },
  {
   "t": "NEDA",
@@ -740,12 +740,12 @@
   "t": "SCFM",
   "name": "South Cairo & Giza Mills & Bakeries",
   "sector": "Food, Beverages and Tobacco",
-  "last": 182.51,
+  "last": 183.0,
   "prev": 182.06,
   "high": 184.1,
   "low": 181.62,
-  "volume": 2335.0,
-  "turnover": 428382.92
+  "volume": 2364.0,
+  "turnover": 433689.92
  },
  {
   "t": "ADPC",
@@ -755,19 +755,19 @@
   "prev": 2.97,
   "high": 2.99,
   "low": 2.93,
-  "volume": 195638.0,
-  "turnover": 581516.42
+  "volume": 215335.0,
+  "turnover": 640016.51
  },
  {
   "t": "UEFM",
   "name": "Upper Egypt Flour Mills",
   "sector": "Food, Beverages and Tobacco",
-  "last": 406.0,
+  "last": 407.99,
   "prev": 390.4,
   "high": 410.0,
   "low": 396.1,
-  "volume": 4108.0,
-  "turnover": 1648581.16
+  "volume": 4113.0,
+  "turnover": 1650621.11
  },
  {
   "t": "ELNA",
@@ -799,8 +799,8 @@
   "prev": 4.97,
   "high": 5.06,
   "low": 4.97,
-  "volume": 274451.0,
-  "turnover": 1374525.95
+  "volume": 294451.0,
+  "turnover": 1475525.95
  },
  {
   "t": "AMIA",
@@ -828,12 +828,12 @@
   "t": "AIHC",
   "name": "Arabia Investments Holding",
   "sector": "Non-bank financial services",
-  "last": 0.79,
+  "last": 0.8,
   "prev": 0.8,
   "high": 0.8,
   "low": 0.79,
-  "volume": 4661897.0,
-  "turnover": 3716947.89
+  "volume": 4677926.0,
+  "turnover": 3729701.98
  },
  {
   "t": "ASPI",
@@ -843,8 +843,8 @@
   "prev": 0.31,
   "high": 0.32,
   "low": 0.31,
-  "volume": 11906063.0,
-  "turnover": 3764559.04
+  "volume": 12077623.0,
+  "turnover": 3818772.0
  },
  {
   "t": "BINV",
@@ -865,8 +865,8 @@
   "prev": 2.05,
   "high": 2.07,
   "low": 2.04,
-  "volume": 30953708.0,
-  "turnover": 63619361.61
+  "volume": 30959749.0,
+  "turnover": 63631748.66
  },
  {
   "t": "CPME",
@@ -883,12 +883,12 @@
   "t": "ASABF",
   "name": "Certificates Of Odin Egyptian Equity Investment Fund-KASAB",
   "sector": "Non-bank financial services",
-  "last": 7.71,
+  "last": 7.7,
   "prev": 7.73,
   "high": 7.81,
   "low": 7.63,
-  "volume": 465048.0,
-  "turnover": 3605201.18
+  "volume": 475548.0,
+  "turnover": 3686051.18
  },
  {
   "t": "CICH",
@@ -909,19 +909,19 @@
   "prev": 3.96,
   "high": 4.04,
   "low": 3.96,
-  "volume": 336095.0,
-  "turnover": 1339116.51
+  "volume": 336521.0,
+  "turnover": 1340807.73
  },
  {
   "t": "HRHO",
   "name": "EFG Holding",
   "sector": "Non-bank financial services",
-  "last": 24.8,
+  "last": 24.85,
   "prev": 24.6,
   "high": 24.85,
   "low": 24.64,
-  "volume": 783335.0,
-  "turnover": 19390503.99
+  "volume": 805377.0,
+  "turnover": 19938116.79
  },
  {
   "t": "ETF",
@@ -931,19 +931,19 @@
   "prev": 58.46,
   "high": 58.6,
   "low": 58.12,
-  "volume": 10007.0,
-  "turnover": 584083.76
+  "volume": 10029.0,
+  "turnover": 585370.36
  },
  {
   "t": "EASB",
   "name": "Egyptian Arabian(Themar)Comp. For Securities&Bonds Brok. EAC",
   "sector": "Non-bank financial services",
-  "last": 4.68,
+  "last": 4.65,
   "prev": 4.6,
   "high": 4.81,
   "low": 4.6,
-  "volume": 504198.0,
-  "turnover": 2370273.81
+  "volume": 512865.0,
+  "turnover": 2410575.36
  },
  {
   "t": "EGREF",
@@ -953,8 +953,8 @@
   "prev": 22.08,
   "high": 22.27,
   "low": 22.02,
-  "volume": 30722.0,
-  "turnover": 680344.86
+  "volume": 31222.0,
+  "turnover": 691394.86
  },
  {
   "t": "AFDI",
@@ -993,34 +993,34 @@
   "t": "GRCA",
   "name": "Grand Investment Capital",
   "sector": "Non-bank financial services",
-  "last": 31.39,
+  "last": 31.5,
   "prev": 30.79,
   "high": 31.5,
   "low": 30.53,
-  "volume": 122246.0,
-  "turnover": 3815370.99
+  "volume": 125966.0,
+  "turnover": 3932260.73
  },
  {
   "t": "MLIC",
   "name": "Misr Life Insurance",
   "sector": "Non-bank financial services",
-  "last": 11.44,
+  "last": 11.45,
   "prev": 11.3,
   "high": 11.58,
   "low": 11.27,
-  "volume": 1313443.0,
-  "turnover": 14991458.24
+  "volume": 1327282.0,
+  "turnover": 15149914.79
  },
  {
   "t": "HALN",
   "name": "MNT Tech Holding For Financial Investments",
   "sector": "Non-bank financial services",
-  "last": 19.99,
+  "last": 19.91,
   "prev": 19.0,
   "high": 20.2,
   "low": 19.0,
-  "volume": 1066816.0,
-  "turnover": 21081770.15
+  "volume": 1069959.0,
+  "turnover": 21144444.12
  },
  {
   "t": "MOIN",
@@ -1059,12 +1059,12 @@
   "t": "ODIN",
   "name": "ODIN Investments",
   "sector": "Non-bank financial services",
-  "last": 2.12,
+  "last": 2.14,
   "prev": 2.01,
-  "high": 2.12,
+  "high": 2.14,
   "low": 2.03,
-  "volume": 4067216.0,
-  "turnover": 8453541.87
+  "volume": 4731960.0,
+  "turnover": 9872116.36
  },
  {
   "t": "EBSC",
@@ -1095,20 +1095,20 @@
   "last": 5.75,
   "prev": 5.77,
   "high": 5.81,
-  "low": 5.75,
-  "volume": 11376433.0,
-  "turnover": 65653008.72
+  "low": 5.74,
+  "volume": 11410214.0,
+  "turnover": 65847189.47
  },
  {
   "t": "RAYA",
   "name": "Raya Holding For Financial Investments",
   "sector": "Non-bank financial services",
-  "last": 6.22,
+  "last": 6.21,
   "prev": 6.17,
   "high": 6.31,
   "low": 6.13,
-  "volume": 3227913.0,
-  "turnover": 20070051.48
+  "volume": 3278283.0,
+  "turnover": 20383349.7
  },
  {
   "t": "SEIG",
@@ -1129,8 +1129,8 @@
   "prev": 8.68,
   "high": 8.95,
   "low": 8.66,
-  "volume": 1345360.0,
-  "turnover": 11872665.57
+  "volume": 1345860.0,
+  "turnover": 11877060.57
  },
  {
   "t": "TYCN",
@@ -1272,8 +1272,8 @@
   "prev": 0.46,
   "high": 0.48,
   "low": 0.46,
-  "volume": 56573793.0,
-  "turnover": 26747277.95
+  "volume": 57766067.0,
+  "turnover": 27308398.22
  },
  {
   "t": "CRST",
@@ -1283,19 +1283,19 @@
   "prev": 0.8,
   "high": 0.83,
   "low": 0.8,
-  "volume": 104696557.0,
-  "turnover": 85863813.25
+  "volume": 105011608.0,
+  "turnover": 86120981.11
  },
  {
   "t": "EALR",
   "name": "El Arabia for Land Reclamation",
   "sector": "Contracting & Construction Engineering",
-  "last": 276.99,
+  "last": 276.0,
   "prev": 275.05,
   "high": 278.12,
   "low": 275.0,
-  "volume": 2147.0,
-  "turnover": 594765.57
+  "volume": 2247.0,
+  "turnover": 622365.57
  },
  {
   "t": "ENGC",
@@ -1305,8 +1305,8 @@
   "prev": 33.91,
   "high": 34.18,
   "low": 33.65,
-  "volume": 21276.0,
-  "turnover": 723022.07
+  "volume": 22026.0,
+  "turnover": 748597.07
  },
  {
   "t": "AALR",
@@ -1327,8 +1327,8 @@
   "prev": 0.49,
   "high": 0.5,
   "low": 0.49,
-  "volume": 8460262.0,
-  "turnover": 4176741.02
+  "volume": 8685262.0,
+  "turnover": 4287711.02
  },
  {
   "t": "GPIM",
@@ -1338,8 +1338,8 @@
   "prev": 1.65,
   "high": 1.66,
   "low": 1.63,
-  "volume": 1416673.0,
-  "turnover": 2322351.68
+  "volume": 1487017.0,
+  "turnover": 2437715.84
  },
  {
   "t": "HBCO",
@@ -1360,8 +1360,8 @@
   "prev": 0.66,
   "high": 0.67,
   "low": 0.66,
-  "volume": 27110701.0,
-  "turnover": 17921503.02
+  "volume": 27111701.0,
+  "turnover": 17922160.02
  },
  {
   "t": "INEG",
@@ -1371,8 +1371,8 @@
   "prev": 0.32,
   "high": 0.33,
   "low": 0.32,
-  "volume": 6903111.0,
-  "turnover": 2242639.82
+  "volume": 6910874.0,
+  "turnover": 2245155.03
  },
  {
   "t": "KORA",
@@ -1382,30 +1382,30 @@
   "prev": 1.75,
   "high": 1.78,
   "low": 1.74,
-  "volume": 59479618.0,
-  "turnover": 104347718.82
+  "volume": 59558658.0,
+  "turnover": 104485248.42
  },
  {
   "t": "NCCW",
   "name": "Nasr Company for Civil Works",
   "sector": "Contracting & Construction Engineering",
-  "last": 5.51,
+  "last": 5.52,
   "prev": 5.59,
   "high": 5.66,
   "low": 5.48,
-  "volume": 2416363.0,
-  "turnover": 13463793.61
+  "volume": 2417648.0,
+  "turnover": 13470886.81
  },
  {
   "t": "ORAS",
   "name": "Orascom Construction PLC",
   "sector": "Contracting & Construction Engineering",
-  "last": 731.8,
+  "last": 731.78,
   "prev": 727.51,
   "high": 734.0,
   "low": 728.05,
-  "volume": 92840.0,
-  "turnover": 67834152.42
+  "volume": 93973.0,
+  "turnover": 68663213.49
  },
  {
   "t": "WKOL",
@@ -1455,12 +1455,12 @@
   "t": "AMES",
   "name": "Alexandria New Medical Center",
   "sector": "Health Care & Pharmaceuticals",
-  "last": 33.0,
+  "last": 33.15,
   "prev": 32.7,
   "high": 33.33,
   "low": 32.58,
-  "volume": 1108381.0,
-  "turnover": 36628077.81
+  "volume": 1130749.0,
+  "turnover": 37368500.51
  },
  {
   "t": "AXPH",
@@ -1499,12 +1499,12 @@
   "t": "CLHO",
   "name": "Cleopatra Hospital Company",
   "sector": "Health Care & Pharmaceuticals",
-  "last": 13.64,
+  "last": 13.61,
   "prev": 13.56,
-  "high": 13.64,
+  "high": 13.65,
   "low": 13.35,
-  "volume": 1671758.0,
-  "turnover": 22638745.41
+  "volume": 1677444.0,
+  "turnover": 22716321.24
  },
  {
   "t": "PHAR",
@@ -1514,8 +1514,8 @@
   "prev": 96.47,
   "high": 97.0,
   "low": 95.9,
-  "volume": 54807.0,
-  "turnover": 5277480.53
+  "volume": 54847.0,
+  "turnover": 5281336.53
  },
  {
   "t": "NIPH",
@@ -1525,19 +1525,19 @@
   "prev": 219.0,
   "high": 221.0,
   "low": 219.0,
-  "volume": 72853.0,
-  "turnover": 16019877.76
+  "volume": 72867.0,
+  "turnover": 16022957.48
  },
  {
   "t": "FCMD",
   "name": "Future Care for Medical Industries - FCMI",
   "sector": "Health Care & Pharmaceuticals",
-  "last": 8.93,
+  "last": 8.92,
   "prev": 8.51,
   "high": 9.04,
   "low": 8.5,
-  "volume": 3162216.0,
-  "turnover": 28161330.35
+  "volume": 3165681.0,
+  "turnover": 28192253.27
  },
  {
   "t": "BIOC",
@@ -1547,30 +1547,30 @@
   "prev": 315.66,
   "high": 319.39,
   "low": 316.3,
-  "volume": 34180.0,
-  "turnover": 10858447.43
+  "volume": 34483.0,
+  "turnover": 10954554.66
  },
  {
   "t": "ISPH",
   "name": "Ibnsina Pharma",
   "sector": "Health Care & Pharmaceuticals",
-  "last": 9.65,
+  "last": 9.69,
   "prev": 9.62,
   "high": 9.74,
   "low": 9.6,
-  "volume": 1080989.0,
-  "turnover": 10445008.82
+  "volume": 1082598.0,
+  "turnover": 10460600.03
  },
  {
   "t": "MCRO",
   "name": "Macro Group Pharmaceuticals -Macro Capital",
   "sector": "Health Care & Pharmaceuticals",
-  "last": 1.26,
+  "last": 1.27,
   "prev": 1.25,
   "high": 1.29,
   "low": 1.25,
-  "volume": 19623370.0,
-  "turnover": 24893495.67
+  "volume": 19645871.0,
+  "turnover": 24922071.94
  },
  {
   "t": "MEPA",
@@ -1591,8 +1591,8 @@
   "prev": 298.99,
   "high": 300.99,
   "low": 297.5,
-  "volume": 46598.0,
-  "turnover": 13898148.62
+  "volume": 46631.0,
+  "turnover": 13907982.62
  },
  {
   "t": "MIPH",
@@ -1609,12 +1609,12 @@
   "t": "NINH",
   "name": "Nozha International Hospital",
   "sector": "Health Care & Pharmaceuticals",
-  "last": 13.48,
+  "last": 13.47,
   "prev": 13.82,
   "high": 14.0,
-  "low": 13.48,
-  "volume": 1378287.0,
-  "turnover": 18718687.25
+  "low": 13.46,
+  "volume": 1392897.0,
+  "turnover": 18915352.74
  },
  {
   "t": "OCPH",
@@ -1657,8 +1657,8 @@
   "prev": 0.32,
   "high": 0.32,
   "low": 0.32,
-  "volume": 7497941.0,
-  "turnover": 2390939.93
+  "volume": 7861087.0,
+  "turnover": 2506620.36
  },
  {
   "t": "RMDA",
@@ -1668,8 +1668,8 @@
   "prev": 5.0,
   "high": 5.03,
   "low": 4.95,
-  "volume": 849599.0,
-  "turnover": 4239678.47
+  "volume": 849701.0,
+  "turnover": 4240188.47
  },
  {
   "t": "SIDC",
@@ -1701,19 +1701,19 @@
   "prev": 1.91,
   "high": 1.94,
   "low": 1.92,
-  "volume": 881325.0,
-  "turnover": 1700144.04
+  "volume": 890760.0,
+  "turnover": 1718353.59
  },
  {
   "t": "ELEC",
   "name": "Electro Cable Egypt",
   "sector": "Industrial Goods , Services and Automobiles",
-  "last": 1.04,
+  "last": 1.03,
   "prev": 0.89,
   "high": 1.05,
   "low": 0.92,
-  "volume": 145401032.0,
-  "turnover": 146741203.05
+  "volume": 145907953.0,
+  "turnover": 147266038.38
  },
  {
   "t": "SWDY",
@@ -1723,8 +1723,8 @@
   "prev": 110.5,
   "high": 111.4,
   "low": 110.5,
-  "volume": 42597.0,
-  "turnover": 4722528.26
+  "volume": 42599.0,
+  "turnover": 4722750.26
  },
  {
   "t": "GDWA",
@@ -1734,19 +1734,19 @@
   "prev": 0.5,
   "high": 0.52,
   "low": 0.51,
-  "volume": 23399388.0,
-  "turnover": 12065631.89
+  "volume": 23399436.0,
+  "turnover": 12065656.7
  },
  {
   "t": "GBCO",
   "name": "GB Corp",
   "sector": "Industrial Goods , Services and Automobiles",
-  "last": 19.31,
+  "last": 19.38,
   "prev": 19.3,
   "high": 19.45,
   "low": 19.19,
-  "volume": 1134661.0,
-  "turnover": 21909029.62
+  "volume": 1135505.0,
+  "turnover": 21925386.34
  },
  {
   "t": "IBCT",
@@ -1767,8 +1767,8 @@
   "prev": 5.62,
   "high": 5.75,
   "low": 5.65,
-  "volume": 846263.0,
-  "turnover": 4819355.93
+  "volume": 848085.0,
+  "turnover": 4829687.91
  },
  {
   "t": "RKAZ",
@@ -1778,8 +1778,8 @@
   "prev": 3.6,
   "high": 3.62,
   "low": 3.55,
-  "volume": 39526.0,
-  "turnover": 140754.47
+  "volume": 39527.0,
+  "turnover": 140758.05
  },
  {
   "t": "KNGC",
@@ -1811,63 +1811,63 @@
   "prev": 55.7,
   "high": 56.08,
   "low": 55.76,
-  "volume": 297354.0,
-  "turnover": 16617035.03
+  "volume": 297896.0,
+  "turnover": 16647327.35
  },
  {
   "t": "AMII",
   "name": "Arabian Metal Industries And Industrial Investments",
   "sector": "Building Materials",
-  "last": 8.16,
+  "last": 8.14,
   "prev": 8.18,
   "high": 8.24,
-  "low": 8.15,
-  "volume": 761756.0,
-  "turnover": 6226906.07
+  "low": 8.14,
+  "volume": 810180.0,
+  "turnover": 6621121.67
  },
  {
   "t": "PRCL",
   "name": "Ceramic & Porcelain",
   "sector": "Building Materials",
-  "last": 17.45,
+  "last": 17.49,
   "prev": 17.26,
   "high": 17.75,
   "low": 17.3,
-  "volume": 820563.0,
-  "turnover": 14421879.27
+  "volume": 821563.0,
+  "turnover": 14439369.27
  },
  {
   "t": "ECAP",
   "name": "El Ezz Porcelain (Gemma)",
   "sector": "Building Materials",
-  "last": 26.38,
+  "last": 26.07,
   "prev": 25.9,
   "high": 26.45,
   "low": 25.87,
-  "volume": 13764.0,
-  "turnover": 359813.24
+  "volume": 14114.0,
+  "turnover": 368937.74
  },
  {
   "t": "LCSW",
   "name": "Lecico Egypt",
   "sector": "Building Materials",
-  "last": 29.2,
+  "last": 29.05,
   "prev": 29.5,
   "high": 29.43,
-  "low": 29.11,
-  "volume": 705952.0,
-  "turnover": 20658434.93
+  "low": 29.01,
+  "volume": 760086.0,
+  "turnover": 22232506.46
  },
  {
   "t": "MBSC",
   "name": "Misr Beni Suef Cement",
   "sector": "Building Materials",
-  "last": 324.0,
+  "last": 323.02,
   "prev": 316.98,
   "high": 327.0,
   "low": 316.98,
-  "volume": 75412.0,
-  "turnover": 24323577.85
+  "volume": 75497.0,
+  "turnover": 24351034.55
  },
  {
   "t": "MCQE",
@@ -1877,8 +1877,8 @@
   "prev": 170.18,
   "high": 171.99,
   "low": 170.18,
-  "volume": 36718.0,
-  "turnover": 6289072.85
+  "volume": 37118.0,
+  "turnover": 6357543.45
  },
  {
   "t": "RUBX",
@@ -1895,12 +1895,12 @@
   "t": "SCEM",
   "name": "Sinai Cement",
   "sector": "Building Materials",
-  "last": 80.99,
+  "last": 80.75,
   "prev": 79.4,
   "high": 81.24,
   "low": 79.8,
-  "volume": 321141.0,
-  "turnover": 25872272.22
+  "volume": 321371.0,
+  "turnover": 25890844.72
  },
  {
   "t": "SVCE",
@@ -1910,19 +1910,19 @@
   "prev": 8.65,
   "high": 8.93,
   "low": 8.63,
-  "volume": 6723657.0,
-  "turnover": 59327421.26
+  "volume": 6727081.0,
+  "turnover": 59357723.66
  },
  {
   "t": "CERA",
   "name": "The Arab Ceramic CO.- Ceramica Remas",
   "sector": "Building Materials",
-  "last": 0.96,
+  "last": 0.95,
   "prev": 0.94,
   "high": 0.96,
   "low": 0.94,
-  "volume": 6468409.0,
-  "turnover": 6116104.72
+  "volume": 6479426.0,
+  "turnover": 6126590.74
  },
  {
   "t": "APPF",
@@ -1998,8 +1998,8 @@
   "prev": 24.65,
   "high": 25.08,
   "low": 24.71,
-  "volume": 250186.0,
-  "turnover": 6240165.36
+  "volume": 261584.0,
+  "turnover": 6525611.19
  },
  {
   "t": "MPRC",
@@ -2029,10 +2029,10 @@
   "sector": "IT , Media & Communication Services",
   "last": 18.11,
   "prev": 17.87,
-  "high": 18.16,
+  "high": 18.17,
   "low": 17.73,
-  "volume": 2358009.0,
-  "turnover": 42494388.66
+  "volume": 2378036.0,
+  "turnover": 42858177.63
  },
  {
   "t": "AMPI",
@@ -2053,30 +2053,30 @@
   "prev": 1.56,
   "high": 1.58,
   "low": 1.55,
-  "volume": 19279556.0,
-  "turnover": 30126079.81
+  "volume": 19279610.0,
+  "turnover": 30126164.59
  },
  {
   "t": "RACC",
   "name": "Raya Customer Experience",
   "sector": "IT , Media & Communication Services",
-  "last": 8.25,
+  "last": 8.23,
   "prev": 8.24,
   "high": 8.28,
   "low": 8.22,
-  "volume": 46513.0,
-  "turnover": 384009.15
+  "volume": 57008.0,
+  "turnover": 470479.79
  },
  {
   "t": "ETEL",
   "name": "Telecom Egypt",
   "sector": "IT , Media & Communication Services",
-  "last": 145.25,
+  "last": 145.0,
   "prev": 144.02,
   "high": 146.29,
   "low": 144.25,
-  "volume": 543142.0,
-  "turnover": 78730608.32
+  "volume": 559371.0,
+  "turnover": 81084806.72
  },
  {
   "t": "ADIB",
@@ -2086,8 +2086,8 @@
   "prev": 45.65,
   "high": 45.83,
   "low": 45.52,
-  "volume": 192744.0,
-  "turnover": 8803358.33
+  "volume": 193547.0,
+  "turnover": 8840054.38
  },
  {
   "t": "SAUD",
@@ -2097,30 +2097,30 @@
   "prev": 22.96,
   "high": 23.06,
   "low": 22.88,
-  "volume": 500771.0,
-  "turnover": 11507272.08
+  "volume": 504110.0,
+  "turnover": 11583735.18
  },
  {
   "t": "BQDC",
   "name": "Banque Du Caire",
   "sector": "Banks",
-  "last": 5.32,
+  "last": 5.31,
   "prev": 5.26,
   "high": 5.33,
   "low": 5.25,
-  "volume": 12933314.0,
-  "turnover": 68569583.96
+  "volume": 13263374.0,
+  "turnover": 70322247.67
  },
  {
   "t": "COMI",
   "name": "Commercial International Bank-Egypt (CIB)",
   "sector": "Banks",
-  "last": 127.38,
+  "last": 127.48,
   "prev": 128.0,
   "high": 128.25,
   "low": 127.37,
-  "volume": 503631.0,
-  "turnover": 64299792.16
+  "volume": 503717.0,
+  "turnover": 64310748.94
  },
  {
   "t": "CIEB",
@@ -2159,12 +2159,12 @@
   "t": "FAIT",
   "name": "Faisal Islamic Bank of Egypt - In EGP",
   "sector": "Banks",
-  "last": 48.85,
+  "last": 48.8,
   "prev": 48.58,
   "high": 48.95,
   "low": 48.06,
-  "volume": 34654.0,
-  "turnover": 1692296.28
+  "volume": 34736.0,
+  "turnover": 1696297.88
  },
  {
   "t": "FAITA",
@@ -2185,8 +2185,8 @@
   "prev": 97.02,
   "high": 97.88,
   "low": 97.02,
-  "volume": 22974.0,
-  "turnover": 2239259.77
+  "volume": 23024.0,
+  "turnover": 2244147.27
  },
  {
   "t": "QNBE",
@@ -2203,12 +2203,12 @@
   "t": "CANA",
   "name": "Suez Canal Bank S.A.E",
   "sector": "Banks",
-  "last": 30.41,
+  "last": 30.4,
   "prev": 30.4,
   "high": 30.54,
   "low": 30.24,
-  "volume": 102196.0,
-  "turnover": 3098343.2
+  "volume": 103318.0,
+  "turnover": 3132452.0
  },
  {
   "t": "UBEE",
@@ -2236,12 +2236,12 @@
   "t": "CAED",
   "name": "Cairo Educational Services",
   "sector": "Education Services",
-  "last": 93.74,
+  "last": 93.05,
   "prev": 90.1,
   "high": 95.6,
   "low": 90.5,
-  "volume": 228193.0,
-  "turnover": 21443325.56
+  "volume": 228329.0,
+  "turnover": 21456006.91
  },
  {
   "t": "CIRA",
@@ -2273,8 +2273,8 @@
   "prev": 19.72,
   "high": 20.13,
   "low": 19.77,
-  "volume": 807441.0,
-  "turnover": 16124242.82
+  "volume": 807926.0,
+  "turnover": 16133888.8
  },
  {
   "t": "MOED",
@@ -2284,8 +2284,8 @@
   "prev": 0.45,
   "high": 0.49,
   "low": 0.45,
-  "volume": 89511523.0,
-  "turnover": 42845459.04
+  "volume": 89540023.0,
+  "turnover": 42859142.54
  },
  {
   "t": "EEPM",
@@ -2299,114 +2299,15 @@
   "turnover": null
  },
  {
-  "t": "SPIN",
-  "name": "Alexandria Spinning & Weaving (SPINALEX)",
-  "sector": "Textile & Durables",
-  "last": 15.68,
-  "prev": 15.62,
-  "high": 15.7,
-  "low": 15.5,
-  "volume": 28401.0,
-  "turnover": 443834.0
- },
- {
-  "t": "ACGC",
-  "name": "Arab Cotton Ginning",
-  "sector": "Textile & Durables",
-  "last": 13.51,
-  "prev": 13.55,
-  "high": 13.59,
-  "low": 13.46,
-  "volume": 114481.0,
-  "turnover": 1544155.25
- },
- {
-  "t": "APSW",
-  "name": "ARAB POLVARA SPINNING & WEAVING CO.",
-  "sector": "Textile & Durables",
-  "last": 7.46,
-  "prev": 7.47,
-  "high": 7.54,
-  "low": 7.38,
-  "volume": 20394.0,
-  "turnover": 151849.68
- },
- {
-  "t": "CFGH",
-  "name": "Concrete Fashion Group For Commercial& Industrial Investment",
-  "sector": "Textile & Durables",
-  "last": 0.1,
-  "prev": 0.1,
-  "high": 0.11,
-  "low": 0.1,
-  "volume": 13450.0,
-  "turnover": 76134.07
- },
- {
-  "t": "DSCW",
-  "name": "Dice Sport & Casual Wear",
-  "sector": "Textile & Durables",
-  "last": 1.43,
-  "prev": 1.39,
-  "high": 1.43,
-  "low": 1.39,
-  "volume": 5763888.0,
-  "turnover": 8155868.65
- },
- {
-  "t": "KABO",
-  "name": "El Nasr Clothes & Textiles (Kabo)",
-  "sector": "Textile & Durables",
-  "last": 9.11,
-  "prev": 9.29,
-  "high": 9.29,
-  "low": 9.05,
-  "volume": 5185973.0,
-  "turnover": 47380109.79
- },
- {
-  "t": "GTWL",
-  "name": "Golden Textiles & Clothes Wool",
-  "sector": "Textile & Durables",
-  "last": 39.51,
-  "prev": 39.91,
-  "high": 40.24,
-  "low": 39.3,
-  "volume": 373087.0,
-  "turnover": 14821594.61
- },
- {
-  "t": "GTEX",
-  "name": "GTEX For Commercial And Industrial",
-  "sector": "Textile & Durables",
-  "last": 0.04,
-  "prev": 0.04,
-  "high": 0.04,
-  "low": 0.04,
-  "volume": 4800.0,
-  "turnover": 10072.65
- },
- {
-  "t": "ORWE",
-  "name": "Oriental Weavers",
-  "sector": "Textile & Durables",
-  "last": 23.39,
-  "prev": 23.28,
-  "high": 23.39,
-  "low": 23.24,
-  "volume": 104695.0,
-  "turnover": 2441146.9
- },
- {
   "t": "ABUK",
   "name": "Abou Kir Fertilizers",
   "sector": "Basic Resources",
-  "last": 70.31,
+  "last": 70.52,
   "prev": 69.9,
   "high": 70.88,
   "low": 69.82,
-  "volume": 167236.0,
-  "turnover": 11758970.62
+  "volume": 169620.0,
+  "turnover": 11927049.6
  },
  {
   "t": "ALUM",
@@ -2416,41 +2317,41 @@
   "prev": 18.8,
   "high": 19.1,
   "low": 18.45,
-  "volume": 82360.0,
-  "turnover": 1548667.14
+  "volume": 82721.0,
+  "turnover": 1555518.92
  },
  {
   "t": "ASCM",
   "name": "ASEC Company For Mining - ASCOM",
   "sector": "Basic Resources",
-  "last": 48.13,
+  "last": 48.24,
   "prev": 47.9,
   "high": 48.6,
   "low": 48.0,
-  "volume": 75167.0,
-  "turnover": 3631094.97
+  "volume": 75172.0,
+  "turnover": 3631336.17
  },
  {
   "t": "EGAL",
   "name": "Egypt Aluminum",
   "sector": "Basic Resources",
-  "last": 280.2,
+  "last": 279.33,
   "prev": 279.04,
   "high": 281.0,
   "low": 278.51,
-  "volume": 36772.0,
-  "turnover": 10290494.83
+  "volume": 37402.0,
+  "turnover": 10467013.67
  },
  {
   "t": "EGCH",
   "name": "Egyptian Chemical Industries (Kima)",
   "sector": "Basic Resources",
-  "last": 9.57,
+  "last": 9.58,
   "prev": 9.6,
   "high": 9.63,
   "low": 9.53,
-  "volume": 625320.0,
-  "turnover": 5990677.94
+  "volume": 625423.0,
+  "turnover": 5991664.68
  },
  {
   "t": "EFIC",
@@ -2467,12 +2368,12 @@
   "t": "IRON",
   "name": "Egyptian Iron & Steel",
   "sector": "Basic Resources",
-  "last": 23.97,
+  "last": 23.86,
   "prev": 23.91,
   "high": 24.2,
   "low": 23.6,
-  "volume": 66601.0,
-  "turnover": 1593121.9
+  "volume": 68601.0,
+  "turnover": 1640841.9
  },
  {
   "t": "FERC",
@@ -2489,12 +2390,12 @@
   "t": "ISMQ",
   "name": "Iron And Steel for Mines and Quarries",
   "sector": "Basic Resources",
-  "last": 6.6,
+  "last": 6.58,
   "prev": 6.55,
   "high": 6.63,
   "low": 6.56,
-  "volume": 214102.0,
-  "turnover": 1412071.18
+  "volume": 214103.0,
+  "turnover": 1412077.76
  },
  {
   "t": "KZPC",
@@ -2515,41 +2416,41 @@
   "prev": 42.2,
   "high": 42.65,
   "low": 41.5,
-  "volume": 63075.0,
-  "turnover": 2648197.6
+  "volume": 63526.0,
+  "turnover": 2666914.1
  },
  {
   "t": "MFPC",
   "name": "Misr Fertilizers Production Company - Mopco",
   "sector": "Basic Resources",
-  "last": 35.95,
+  "last": 35.9,
   "prev": 35.8,
   "high": 36.13,
   "low": 35.79,
-  "volume": 519340.0,
-  "turnover": 18629585.29
+  "volume": 519758.0,
+  "turnover": 18644591.49
  },
  {
   "t": "ATQA",
   "name": "Misr National Steel - Ataqa",
   "sector": "Basic Resources",
-  "last": 9.31,
+  "last": 9.32,
   "prev": 9.2,
   "high": 9.4,
   "low": 9.21,
-  "volume": 777920.0,
-  "turnover": 7243528.44
+  "volume": 779420.0,
+  "turnover": 7257518.44
  },
  {
   "t": "SKPC",
   "name": "Sidi Kerir Petrochemicals - SIDPEC",
   "sector": "Basic Resources",
-  "last": 14.2,
+  "last": 14.21,
   "prev": 14.21,
   "high": 14.25,
   "low": 14.12,
-  "volume": 576691.0,
-  "turnover": 8184765.46
+  "volume": 577691.0,
+  "turnover": 8198975.46
  },
  {
   "t": "EFAC",
@@ -2607,6 +2508,105 @@
   "turnover": null
  },
  {
+  "t": "SPIN",
+  "name": "Alexandria Spinning & Weaving (SPINALEX)",
+  "sector": "Textile & Durables",
+  "last": 15.56,
+  "prev": 15.62,
+  "high": 15.7,
+  "low": 15.5,
+  "volume": 31204.0,
+  "turnover": 487448.68
+ },
+ {
+  "t": "ACGC",
+  "name": "Arab Cotton Ginning",
+  "sector": "Textile & Durables",
+  "last": 13.51,
+  "prev": 13.55,
+  "high": 13.59,
+  "low": 13.46,
+  "volume": 114481.0,
+  "turnover": 1544155.25
+ },
+ {
+  "t": "APSW",
+  "name": "ARAB POLVARA SPINNING & WEAVING CO.",
+  "sector": "Textile & Durables",
+  "last": 7.46,
+  "prev": 7.47,
+  "high": 7.54,
+  "low": 7.38,
+  "volume": 20394.0,
+  "turnover": 151849.68
+ },
+ {
+  "t": "CFGH",
+  "name": "Concrete Fashion Group For Commercial& Industrial Investment",
+  "sector": "Textile & Durables",
+  "last": 0.1,
+  "prev": 0.1,
+  "high": 0.11,
+  "low": 0.1,
+  "volume": 13450.0,
+  "turnover": 76134.07
+ },
+ {
+  "t": "DSCW",
+  "name": "Dice Sport & Casual Wear",
+  "sector": "Textile & Durables",
+  "last": 1.42,
+  "prev": 1.39,
+  "high": 1.43,
+  "low": 1.39,
+  "volume": 5768900.0,
+  "turnover": 8163005.81
+ },
+ {
+  "t": "KABO",
+  "name": "El Nasr Clothes & Textiles (Kabo)",
+  "sector": "Textile & Durables",
+  "last": 9.11,
+  "prev": 9.29,
+  "high": 9.29,
+  "low": 9.05,
+  "volume": 5189597.0,
+  "turnover": 47413124.43
+ },
+ {
+  "t": "GTWL",
+  "name": "Golden Textiles & Clothes Wool",
+  "sector": "Textile & Durables",
+  "last": 39.52,
+  "prev": 39.91,
+  "high": 40.24,
+  "low": 39.3,
+  "volume": 374787.0,
+  "turnover": 14888763.61
+ },
+ {
+  "t": "GTEX",
+  "name": "GTEX For Commercial And Industrial",
+  "sector": "Textile & Durables",
+  "last": 0.04,
+  "prev": 0.04,
+  "high": 0.04,
+  "low": 0.04,
+  "volume": 4800.0,
+  "turnover": 10072.65
+ },
+ {
+  "t": "ORWE",
+  "name": "Oriental Weavers",
+  "sector": "Textile & Durables",
+  "last": 23.39,
+  "prev": 23.28,
+  "high": 23.39,
+  "low": 23.24,
+  "volume": 104695.0,
+  "turnover": 2441146.9
+ },
+ {
   "t": "BIGP",
   "name": "Barbary Investment Group ( BIG)",
   "sector": "Trade & Distributors",
@@ -2632,34 +2632,34 @@
   "t": "GOUR",
   "name": "Gourmet Egypt.Com Foods",
   "sector": "Trade & Distributors",
-  "last": 12.58,
+  "last": 12.59,
   "prev": 12.6,
   "high": 12.72,
   "low": 12.58,
-  "volume": 319398.0,
-  "turnover": 4033206.48
+  "volume": 321246.0,
+  "turnover": 4056472.8
  },
  {
   "t": "IFAP",
   "name": "International Agricultural Products",
   "sector": "Trade & Distributors",
-  "last": 17.3,
+  "last": 17.2,
   "prev": 17.1,
   "high": 17.49,
   "low": 17.1,
-  "volume": 675862.0,
-  "turnover": 11699072.06
+  "volume": 727926.0,
+  "turnover": 12595676.66
  },
  {
   "t": "ICFC",
   "name": "International Company For Fertilizers & Chemicals",
   "sector": "Trade & Distributors",
-  "last": 29.82,
+  "last": 29.85,
   "prev": 30.49,
   "high": 31.0,
   "low": 28.38,
-  "volume": 816766.0,
-  "turnover": 24767642.61
+  "volume": 817772.0,
+  "turnover": 24797702.63
  },
  {
   "t": "MFSC",
@@ -2676,12 +2676,12 @@
   "t": "MTIE",
   "name": "MM Group For Industry And International Trade",
   "sector": "Trade & Distributors",
-  "last": 6.74,
+  "last": 6.77,
   "prev": 6.61,
   "high": 6.8,
   "low": 6.63,
-  "volume": 1823671.0,
-  "turnover": 12294547.52
+  "volume": 1874107.0,
+  "turnover": 12635609.63
  },
  {
   "t": "SMFR",
@@ -2775,12 +2775,12 @@
   "t": "MHOT",
   "name": "Misr Hotels",
   "sector": "Travel & Leisure",
-  "last": 16.45,
+  "last": 16.52,
   "prev": 15.86,
   "high": 17.1,
   "low": 15.85,
-  "volume": 1145425.0,
-  "turnover": 19068236.33
+  "volume": 1152066.0,
+  "turnover": 19177561.91
  },
  {
   "t": "PHTV",
@@ -2900,8 +2900,8 @@
   "prev": 11.22,
   "high": 11.27,
   "low": 11.16,
-  "volume": 1338908.0,
-  "turnover": 15019357.54
+  "volume": 1339693.0,
+  "turnover": 15028175.38
  },
  {
   "t": "MOIL",
@@ -2911,8 +2911,8 @@
   "prev": 0.69,
   "high": 0.69,
   "low": 0.68,
-  "volume": 141498.0,
-  "turnover": 5214433.67
+  "volume": 149676.0,
+  "turnover": 5515856.16
  },
  {
   "t": "ENPI",
@@ -2988,19 +2988,19 @@
   "prev": 13.67,
   "high": 13.85,
   "low": 13.55,
-  "volume": 320700.0,
-  "turnover": 4380303.35
+  "volume": 324391.0,
+  "turnover": 4430316.4
  },
  {
   "t": "ALCN",
   "name": "Alexandria Containers and goods",
   "sector": "Shipping & Transportation Services",
-  "last": 30.03,
+  "last": 30.15,
   "prev": 30.25,
   "high": 30.36,
   "low": 30.0,
-  "volume": 39011.0,
-  "turnover": 1174583.21
+  "volume": 41761.0,
+  "turnover": 1257495.71
  },
  {
   "t": "CSAG",
@@ -3021,8 +3021,8 @@
   "prev": 11.47,
   "high": 11.48,
   "low": 11.42,
-  "volume": 167148.0,
-  "turnover": 1912845.87
+  "volume": 174148.0,
+  "turnover": 1992995.87
  },
  {
   "t": "DCCC",
@@ -3087,8 +3087,8 @@
   "prev": 0.31,
   "high": 0.31,
   "low": 0.31,
-  "volume": 8172246.0,
-  "turnover": 2540781.83
+  "volume": 8204055.0,
+  "turnover": 2550674.43
  },
  {
   "t": "EPPK",

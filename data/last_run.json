@@ -2,17 +2,19 @@
  "event": "push",
  "mode": "daily",
  "engine_outcome": "success",
- "run_id": "52738785030",
- "sha": "601272d",
- "finished_utc": "2026-12-30T11:17:50Z",
+ "run_id": "52739137833",
+ "sha": "b615225",
+ "finished_utc": "2026-12-30T11:20:20Z",
  "log_tail": [
   "بار: اتضاف 129 · اتجاهل 0 · قديم 0",
   "STALE: ملف التحليل بتاع 2026-12-29 — مش جلسة النهاردة (2026-12-30)",
+  "LIVE ok · 128 سعر · مصدر eac-finance.com",
+  "intraday_alerts: مفيش جديد — مفيش رسالة",
   "تليجرام: البوت @egx1_signals_bot",
   "تليجرام: chat id محفوظ من قبل = 807719797",
   "تليجرام: chat id اتحفظ في data/telegram_chat.json",
   "تليجرام: مفيش لمسة جديدة — مفيش تنبيهات",
-  "ملخص: بره نافذة الإغلاق (13:17 القاهرة) — مفيش رسالة",
+  "ملخص: بره نافذة الإغلاق (13:20 القاهرة) — مفيش رسالة",
   "DATA PATH: data-repo (مفيش DATA_REPO_TOKEN)",
   "DATA PATH: skipped (throttled · mode=daily)"
  ]
