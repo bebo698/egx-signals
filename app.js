@@ -1917,7 +1917,6 @@
     { host: 'review', per: 5 },
     { host: 'lessons', per: 1 },
     { host: 'eval', per: 4 },
-    { host: 'buckets', per: 2 },
     { host: 'rule-conditions', per: 3 }
   ];
 
