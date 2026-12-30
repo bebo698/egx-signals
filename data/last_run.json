@@ -2,17 +2,17 @@
  "event": "push",
  "mode": "daily",
  "engine_outcome": "success",
- "run_id": "52719101746",
- "sha": "bac67eb",
- "finished_utc": "2026-12-30T09:15:21Z",
+ "run_id": "52736369030",
+ "sha": "ae8b167",
+ "finished_utc": "2026-12-30T11:03:04Z",
  "log_tail": [
   "بار: اتضاف 129 · اتجاهل 0 · قديم 0",
   "STALE: ملف التحليل بتاع 2026-12-29 — مش جلسة النهاردة (2026-12-30)",
-  "تليجرام: البوت @egx1_signals_bot",
+  "تليجرام: getMe فشل — <urlopen error [Errno 104] Connection reset by peer>",
   "تليجرام: chat id محفوظ من قبل = 807719797",
   "تليجرام: chat id اتحفظ في data/telegram_chat.json",
   "تليجرام: مفيش لمسة جديدة — مفيش تنبيهات",
-  "ملخص: بره نافذة الإغلاق (11:15 القاهرة) — مفيش رسالة",
+  "ملخص: بره نافذة الإغلاق (13:03 القاهرة) — مفيش رسالة",
   "DATA PATH: data-repo (مفيش DATA_REPO_TOKEN)",
   "DATA PATH: skipped (throttled · mode=daily)"
  ]
