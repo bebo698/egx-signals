@@ -209,6 +209,7 @@ jobs:
           cat data/run_marker.json
           git config user.name "bebo698"
           git config user.email "bebo698@users.noreply.github.com"
+          git add data/ card_rows.json prices6.json eac_today.json run_log.json 2>/dev/null || true
           git add data/ card_rows.json prices6.json eac_today.json
           if git diff --cached --quiet; then echo "مفيش تغيير"; exit 0; fi
           git commit -q -m "signal: run $(date -u +%Y-%m-%dT%H:%MZ) [${{ github.event_name }}]"
