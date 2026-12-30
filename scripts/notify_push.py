@@ -34,6 +34,8 @@ RUNLOG = os.path.join(BASE, 'run_log.json')
 ENDPOINT = os.environ.get('BEBO_PUSH_URL', 'https://bebo-cloud.vercel.app/api/v1/push/notify')
 SITE = os.environ.get('SITE_BASE', 'https://bebo698.github.io/egx-signals/').rstrip('/') + '/'
 KEY = (os.environ.get('BEBO_PUSH_KEY') or '').strip()
+# مفتاح/سيرفر التنبيه لسه مش متظبط → بنوقف الإرسال بهدوء (سطر واحد في اللوج، مفيش فشل)
+DISABLED = (os.environ.get('BEBO_PUSH_DISABLED') or '').strip().lower() in ('1', 'true', 'yes')
 
 
 def load(path, default=None):
@@ -117,6 +119,16 @@ def main():
         return 0
     cur['prebreak'] = prebreak_state()
     prev = load(STATE)
+
+    if DISABLED:
+        # بنحدّث الحالة بهدوء عشان لما التنبيه يرجع مفيش «جلسة قديمة» تتبعت
+        try:
+            json.dump(cur, open(STATE, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        except Exception:
+            pass
+        print('push: متوقف لحد ما المفتاح يتظبط')
+        note_runlog(True, 'متوقف لحد ما المفتاح يتظبط')
+        return 0
 
     if not KEY:
         print('push: مفيش BEBO_PUSH_KEY — التنبيهات متوقفة (الرن بيكمّل عادي)')

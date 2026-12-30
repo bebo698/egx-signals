@@ -163,6 +163,7 @@ jobs:
         continue-on-error: true
         env:
           BEBO_PUSH_KEY: ${{ secrets.BEBO_PUSH_KEY }}
+          BEBO_PUSH_DISABLED: "1"   # متوقف لحد ما مفتاح التنبيه الصح يتظبط
           BEBO_PUSH_URL: https://bebo-cloud.vercel.app/api/v1/push/notify
         run: python3 scripts/notify_push.py 2>&1 | tee -a /tmp/run.log
 
