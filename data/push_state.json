@@ -1,0 +1,29 @@
+{
+ "bar_date": "2026-12-30",
+ "target_session": "2026-12-31",
+ "qualified_count": 0,
+ "watch": [
+  "COSG",
+  "FCMD",
+  "FWRY",
+  "ICFC",
+  "KABO"
+ ],
+ "qualified": [],
+ "prebreak": {
+  "as_of_bar": "2026-12-30",
+  "for_session": "2026-12-31",
+  "tickers": [
+   "CERA",
+   "DSCW",
+   "EMFD",
+   "FCMD",
+   "GDWA",
+   "KABO",
+   "MBSC",
+   "MOED",
+   "MPRC",
+   "VALU"
+  ]
+ }
+}
