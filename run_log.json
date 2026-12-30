@@ -1,19 +1,19 @@
 {
- "when": "2026-12-30 17:24",
+ "when": "2026-12-30 17:26",
  "ok": true,
  "steps": [
   {
    "step": "fetch",
    "required": false,
    "ok": true,
-   "seconds": 4.0,
+   "seconds": 2.2,
    "last": "append_bar: added=129 skipped=0 stale=0 date=2026-12-30"
   },
   {
    "step": "card",
    "required": true,
    "ok": true,
-   "seconds": 13.4,
+   "seconds": 11.9,
    "last": "تصنيف: مؤهل 0 · مراقبة 5 · بلا نمط 44 · مستبعد 79 = 128"
   },
   {
@@ -27,14 +27,14 @@
    "step": "spike_research",
    "required": false,
    "ok": true,
-   "seconds": 1.5,
+   "seconds": 1.4,
    "last": "السطر ده بيتحسب كل تشغيل — لو المحرك رن تاني، بيرجع بنفس الشكل مش بيتمسح."
   },
   {
    "step": "spike_candidates",
    "required": true,
    "ok": true,
-   "seconds": 4.1,
+   "seconds": 3.3,
    "last": "  SNFC   درجة 3 · حركة -0.85٪ · قيمة 1.5× · عن قمة٦٠ -5.2٪ · بناء السيولة ≥ ٢× · انفجار سابق في ٦٠ جلسة · فوق متوسط ٢٠ جلسة بـ٣٪ أو أكتر"
   },
   {
