@@ -2651,7 +2651,9 @@
         cb.appendChild(tr);
       });
       ct.appendChild(cb);
-      box.appendChild(ct);
+      var wrap = el('div', 'tbl-scroll');
+      wrap.appendChild(ct);
+      box.appendChild(wrap);
     }
   }
 
