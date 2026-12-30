@@ -723,3 +723,13 @@ main.wrap #prof-card .prof-stats .ps b { font-size: 12px; }
 main.wrap #prof-card .prof-stats .ps span { font-size: 9px; }
 main.wrap #prof-card .tabs { margin-bottom: 4px; }
 main.wrap #prof-card .tab { padding: 5px 10px; font-size: 11.5px; }
+
+@media (max-height: 640px) {
+  main.wrap #cls-card .buckets > * { padding: 2px 5px; }
+  main.wrap #cls-card .buckets b, main.wrap #cls-card .buckets .big { font-size: 13px; }
+  main.wrap #cls-card .fine { font-size: 10px; line-height: 1.45; }
+  main.wrap #prof-card .tabs { margin-bottom: 2px; }
+  main.wrap #prof-card .tab { padding: 4px 9px; }
+  main.wrap #prof-card .prof-stats .ps { padding: 1px 3px; }
+  main.wrap #prof-card .prof-stats { margin-bottom: 2px; }
+}
