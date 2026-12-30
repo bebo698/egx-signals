@@ -828,7 +828,7 @@ main.wrap .card, main.wrap .buckets > *, main.wrap .hero .card, main.wrap .lesso
 main.wrap .lesson-chart { overflow: hidden; }
 
 @media (max-height: 540px) {
-  .lesson-chart img { max-height: 10vh; }
+  .lesson-chart img { max-height: 55vh; }
   .lesson-top { padding: 4px 8px; }
   .lesson-case, .lesson-metric { font-size: 10.5px; margin: 2px 0; }
   .lesson-metric > div { padding: 4px 6px; }

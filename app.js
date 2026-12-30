@@ -1761,13 +1761,14 @@
     var full = lessonCard(L);
     var top = el('article', 'lesson');
     var body = el('article', 'lesson lesson-text');
+    var nums = el('article', 'lesson lesson-nums');
     var LONG = ['lesson-principle', 'lesson-concl', 'lesson-verdict', 'lesson-meta'];
     [].slice.call(full.children).forEach(function (c) {
       if ((c.className || '').indexOf('lesson-body') >= 0) {
         [].slice.call(c.children).forEach(function (inner) {
           var cls = (inner.className || '').toString();
           var isLong = LONG.some(function (k) { return cls.indexOf(k) >= 0; });
-          (isLong ? body : top).appendChild(inner);
+          (isLong ? body : nums).appendChild(inner);
         });
       } else {
         top.appendChild(c);
@@ -1787,6 +1788,7 @@
     });
     var out = [];
     if (top.children.length) out.push(top);
+    if (nums.children.length) out.push(nums);
     if (notes.children.length) out.push(notes);
     if (longs.children.length) out.push(longs);
     return out;
