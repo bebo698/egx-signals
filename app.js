@@ -1797,7 +1797,6 @@
       if ($('lessons-note')) rich($('lessons-note'), 'كل درس: شارت الحالة، أرقام القياس، والنص التحليلي. الأوامر — لما تكون موجودة — محسوبة بقاعدة النموذج، مش أوامر اتنفذت.');
       structureHeads();
       initPagers();
-      setTimeout(fitVisibleSection, 80);
     });
   }
 
