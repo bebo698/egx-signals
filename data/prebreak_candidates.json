@@ -2,15 +2,15 @@
  "schema": "prebreak_candidates/v1",
  "label_ar": "قبل الاختراق — مرشحي الانفجار",
  "kind": "candidates",
- "generated_at_cairo": "2026-12-30 19:56",
- "as_of_bar": "2026-12-30",
- "for_session": "2026-12-31",
+ "generated_at_cairo": "2026-12-30 20:00",
+ "as_of_bar": "2026-12-29",
+ "for_session": "2026-12-30",
  "universe_scored": 129,
- "count": 10,
+ "count": 6,
  "rule_ar": "فوليوم الجلسة ≥ ١٫٥× متوسط ٢٠ جلسة قبلها · إغلاقين متتاليين أعلى · الإغلاق في أعلى ٤٠٪ من مدى الجلسة",
  "measured": {
-  "signals": 8596,
-  "per_year": 955,
+  "signals": 8590,
+  "per_year": 954,
   "vol_mult": 1.5,
   "cpos_min": 0.6,
   "r1_pct": 0.58,
@@ -18,12 +18,12 @@
   "t1": 12.57,
   "r3_pct": 1.09,
   "win3_pct": 47.8,
-  "t3": 13.11,
+  "t3": 13.12,
   "r5_pct": 1.78,
   "win5_pct": 50.4,
-  "t5": 16.25,
+  "t5": 16.24,
   "baseline_r3_pct": 0.13,
-  "baseline_n": 31349,
+  "baseline_n": 31340,
   "explode_hit_pct": 2.04,
   "explode_lift": 5.0,
   "explosions": 1094,
@@ -31,7 +31,7 @@
   "periods_r3_raw_pct": {
    "2018-21": 1.54,
    "2022-24": 0.92,
-   "2025-26": 0.87
+   "2025-26": 0.88
   },
   "periods_r3_adj_pct": {},
   "market_benchmark": "مخصوم مفيش ملف مؤشر على نفس نافذة كل إشارة · التكلفة ٠٫٣٪ · r = خام بعد التكلفة · adj = بعد خصم السوق"
@@ -48,174 +48,106 @@
  ],
  "rows": [
   {
-   "ticker": "MOED",
-   "close": 0.48,
-   "vol_x": 8.02,
-   "cpos": 0.75,
-   "move_pct": 6.19,
+   "ticker": "ICFC",
+   "close": 30.49,
+   "vol_x": 2.72,
+   "cpos": 0.81,
+   "move_pct": 5.5,
    "two_up": true,
-   "vs_52w_close_pct": -51.47,
-   "vs_52w_high_pct": -51.47,
-   "need_to_high_pct": 106.04,
+   "vs_52w_close_pct": 1.7,
+   "vs_52w_high_pct": -1.65,
+   "need_to_high_pct": 1.67,
    "flags_ar": [
-    "فوليوم ٨٫٠٢× متوسط ٢٠",
+    "فوليوم ٢٫٧٢× متوسط ٢٠",
     "إغلاقين متتاليين أعلى",
-    "الإغلاق في أعلى ٧٥٪ من المدى"
+    "الإغلاق في أعلى ٨١٪ من المدى"
    ],
    "rank": 1
   },
   {
-   "ticker": "GDWA",
-   "close": 0.52,
-   "vol_x": 4.2,
-   "cpos": 1.0,
-   "move_pct": 3.38,
+   "ticker": "COSG",
+   "close": 1.83,
+   "vol_x": 2.16,
+   "cpos": 0.78,
+   "move_pct": 1.67,
    "two_up": true,
-   "vs_52w_close_pct": -48.0,
-   "vs_52w_high_pct": -48.87,
-   "need_to_high_pct": 95.58,
+   "vs_52w_close_pct": -5.67,
+   "vs_52w_high_pct": -8.5,
+   "need_to_high_pct": 9.29,
    "flags_ar": [
-    "فوليوم ٤٫٢٠× متوسط ٢٠",
+    "فوليوم ٢٫١٦× متوسط ٢٠",
     "إغلاقين متتاليين أعلى",
-    "الإغلاق في أعلى ١٠٠٪ من المدى"
+    "الإغلاق في أعلى ٧٨٪ من المدى"
    ],
    "rank": 2
   },
   {
-   "ticker": "FCMD",
-   "close": 8.9,
-   "vol_x": 3.28,
-   "cpos": 0.74,
-   "move_pct": 4.58,
+   "ticker": "AIFI",
+   "close": 2.87,
+   "vol_x": 2.08,
+   "cpos": 0.75,
+   "move_pct": 1.06,
    "two_up": true,
-   "vs_52w_close_pct": -8.72,
-   "vs_52w_high_pct": -10.55,
-   "need_to_high_pct": 11.8,
+   "vs_52w_close_pct": 1.06,
+   "vs_52w_high_pct": -1.03,
+   "need_to_high_pct": 1.05,
    "flags_ar": [
-    "فوليوم ٣٫٢٨× متوسط ٢٠",
+    "فوليوم ٢٫٠٨× متوسط ٢٠",
     "إغلاقين متتاليين أعلى",
-    "الإغلاق في أعلى ٧٤٪ من المدى"
+    "الإغلاق في أعلى ٧٥٪ من المدى"
    ],
    "rank": 3
   },
   {
-   "ticker": "VALU",
-   "close": 9.04,
-   "vol_x": 2.07,
-   "cpos": 0.94,
-   "move_pct": 2.73,
+   "ticker": "ACAMD",
+   "close": 1.71,
+   "vol_x": 1.78,
+   "cpos": 0.71,
+   "move_pct": 3.01,
    "two_up": true,
-   "vs_52w_close_pct": -29.87,
-   "vs_52w_high_pct": -31.46,
-   "need_to_high_pct": 45.91,
+   "vs_52w_close_pct": -30.49,
+   "vs_52w_high_pct": -34.23,
+   "need_to_high_pct": 52.05,
    "flags_ar": [
-    "فوليوم ٢٫٠٧× متوسط ٢٠",
+    "فوليوم ١٫٧٨× متوسط ٢٠",
     "إغلاقين متتاليين أعلى",
-    "الإغلاق في أعلى ٩٤٪ من المدى"
+    "الإغلاق في أعلى ٧١٪ من المدى"
    ],
    "rank": 4
   },
   {
-   "ticker": "MPRC",
-   "close": 31.0,
-   "vol_x": 2.01,
-   "cpos": 0.71,
-   "move_pct": 3.02,
+   "ticker": "MCRO",
+   "close": 1.25,
+   "vol_x": 1.59,
+   "cpos": 0.75,
+   "move_pct": 2.46,
    "two_up": true,
-   "vs_52w_close_pct": -28.65,
-   "vs_52w_high_pct": -29.93,
-   "need_to_high_pct": 42.71,
+   "vs_52w_close_pct": -28.16,
+   "vs_52w_high_pct": -30.94,
+   "need_to_high_pct": 44.8,
    "flags_ar": [
-    "فوليوم ٢٫٠١× متوسط ٢٠",
+    "فوليوم ١٫٥٩× متوسط ٢٠",
     "إغلاقين متتاليين أعلى",
-    "الإغلاق في أعلى ٧١٪ من المدى"
+    "الإغلاق في أعلى ٧٥٪ من المدى"
    ],
    "rank": 5
   },
   {
-   "ticker": "KABO",
-   "close": 9.35,
-   "vol_x": 2.01,
-   "cpos": 1.0,
-   "move_pct": 0.65,
-   "two_up": true,
-   "vs_52w_close_pct": -6.5,
-   "vs_52w_high_pct": -8.06,
-   "need_to_high_pct": 8.77,
-   "flags_ar": [
-    "فوليوم ٢٫٠١× متوسط ٢٠",
-    "إغلاقين متتاليين أعلى",
-    "الإغلاق في أعلى ١٠٠٪ من المدى"
-   ],
-   "rank": 6
-  },
-  {
-   "ticker": "CERA",
-   "close": 0.97,
-   "vol_x": 1.87,
-   "cpos": 0.75,
-   "move_pct": 3.52,
-   "two_up": true,
-   "vs_52w_close_pct": -46.11,
-   "vs_52w_high_pct": -53.37,
-   "need_to_high_pct": 114.43,
-   "flags_ar": [
-    "فوليوم ١٫٨٧× متوسط ٢٠",
-    "إغلاقين متتاليين أعلى",
-    "الإغلاق في أعلى ٧٥٪ من المدى"
-   ],
-   "rank": 7
-  },
-  {
-   "ticker": "MBSC",
-   "close": 324.93,
-   "vol_x": 1.71,
-   "cpos": 0.79,
-   "move_pct": 2.51,
-   "two_up": true,
-   "vs_52w_close_pct": -29.36,
-   "vs_52w_high_pct": -30.87,
-   "need_to_high_pct": 44.65,
-   "flags_ar": [
-    "فوليوم ١٫٧١× متوسط ٢٠",
-    "إغلاقين متتاليين أعلى",
-    "الإغلاق في أعلى ٧٩٪ من المدى"
-   ],
-   "rank": 8
-  },
-  {
-   "ticker": "EMFD",
-   "close": 12.0,
-   "vol_x": 1.68,
-   "cpos": 1.0,
-   "move_pct": 0.84,
-   "two_up": true,
-   "vs_52w_close_pct": -19.46,
-   "vs_52w_high_pct": -21.57,
-   "need_to_high_pct": 27.5,
-   "flags_ar": [
-    "فوليوم ١٫٦٨× متوسط ٢٠",
-    "إغلاقين متتاليين أعلى",
-    "الإغلاق في أعلى ١٠٠٪ من المدى"
-   ],
-   "rank": 9
-  },
-  {
-   "ticker": "DSCW",
-   "close": 1.43,
+   "ticker": "ARAB",
+   "close": 0.292,
    "vol_x": 1.52,
-   "cpos": 0.8,
-   "move_pct": 2.88,
+   "cpos": 0.75,
+   "move_pct": 2.82,
    "two_up": true,
-   "vs_52w_close_pct": -34.7,
-   "vs_52w_high_pct": -35.29,
-   "need_to_high_pct": 54.55,
+   "vs_52w_close_pct": -2.67,
+   "vs_52w_high_pct": -8.18,
+   "need_to_high_pct": 8.9,
    "flags_ar": [
     "فوليوم ١٫٥٢× متوسط ٢٠",
     "إغلاقين متتاليين أعلى",
-    "الإغلاق في أعلى ٨٠٪ من المدى"
+    "الإغلاق في أعلى ٧٥٪ من المدى"
    ],
-   "rank": 10
+   "rank": 6
   }
  ],
  "excluded_events": [
@@ -226,5 +158,5 @@
    "detail_ar": "أول جلسة من غير حمل حق الاكتتاب (آخر جلسة بأحقية ٢٩ ديسمبر · تداول الحقوق من ٣ يناير)"
   }
  ],
- "caveat_ar": "الشرط ده مقاس على ٨٥٩٦ إشارة: بعد ٣ جلسات +١٫٠٩٪ بعد التكلفة، وخط الأساس لكل سهم-جلسة ٠٫١٣٪. ده شرط ميكانيكي للمراقبة — مش توصية ولا احتمال مكسب لسهم بعينه."
+ "caveat_ar": "الشرط ده مقاس على ٨٥٩٠ إشارة: بعد ٣ جلسات +١٫٠٩٪ بعد التكلفة، وخط الأساس لكل سهم-جلسة ٠٫١٣٪. ده شرط ميكانيكي للمراقبة — مش توصية ولا احتمال مكسب لسهم بعينه."
 }

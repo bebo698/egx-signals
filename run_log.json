@@ -1,48 +1,48 @@
 {
- "when": "2026-12-30 19:56",
- "ok": true,
+ "when": "2026-12-30 20:00",
+ "ok": false,
  "steps": [
   {
    "step": "fetch",
    "required": false,
-   "ok": true,
-   "seconds": 2.7,
-   "last": "append_bar: added=129 skipped=0 stale=0 date=2026-12-30"
+   "ok": false,
+   "seconds": 60.8,
+   "last": "urllib.error.URLError: <urlopen error timed out>"
   },
   {
    "step": "card",
    "required": true,
    "ok": true,
-   "seconds": 16.2,
-   "last": "تصنيف: مؤهل 0 · مراقبة 5 · بلا نمط 44 · مستبعد 79 = 128"
+   "seconds": 6.4,
+   "last": "تصنيف: مؤهل 2 · مراقبة 5 · بلا نمط 37 · مستبعد 84 = 128"
   },
   {
    "step": "prebreak",
    "required": false,
    "ok": true,
-   "seconds": 1.0,
-   "last": "  DSCW   1.430 · فوليوم 1.52x · cpos 0.80 · حركة +2.88٪"
+   "seconds": 0.7,
+   "last": "  ARAB   0.292 · فوليوم 1.52x · cpos 0.75 · حركة +2.82٪"
   },
   {
    "step": "spike_research",
    "required": false,
    "ok": true,
-   "seconds": 1.6,
+   "seconds": 1.1,
    "last": "السطر ده بيتحسب كل تشغيل — لو المحرك رن تاني، بيرجع بنفس الشكل مش بيتمسح."
   },
   {
    "step": "spike_candidates",
    "required": true,
    "ok": true,
-   "seconds": 3.9,
-   "last": "  SNFC   درجة 3 · حركة -0.85٪ · قيمة 1.5× · عن قمة٦٠ -5.2٪ · بناء السيولة ≥ ٢× · انفجار سابق في ٦٠ جلسة · فوق متوسط ٢٠ جلسة بـ٣٪ أو أكتر"
+   "seconds": 2.6,
+   "last": "  SNFC   درجة 3 · حركة -0.84٪ · قيمة 1.9× · عن قمة٦٠ -4.3٪ · بناء السيولة ≥ ٢× · انفجار سابق في ٦٠ جلسة · فوق متوسط ٢٠ جلسة بـ٣٪ أو أكتر"
   },
   {
    "step": "push",
    "required": false,
    "ok": false,
    "seconds": 0.0,
-   "last": "session: HTTP 401 {\"ok\": false, \"error\": \"مفتاح الجهاز غلط أو ناقص (X-Bebo-Key).\"}"
+   "last": "qualified: HTTP 401 {\"ok\": false, \"error\": \"مفتاح الجهاز غلط أو ناقص (X-Bebo-Key).\"}"
   }
  ],
  "outputs": [

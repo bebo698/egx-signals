@@ -1,6 +1,6 @@
 {
  "schema": "spike_research/v1",
- "generated_at_cairo": "2026-12-30 19:56",
+ "generated_at_cairo": "2026-12-30 20:00",
  "title_ar": "الانفجارات المفاجئة — بحث",
  "subtitle_ar": "سهم بيطير في جلسة واحدة: إيه اللي بيسبقها، وهل ينفع نتنبأ بيها",
  "sample": {
@@ -971,11 +971,11 @@
     {
      "rule_id": "prebreak_1_5x",
      "rule_ar": "قبل الاختراق (فوليوم ١٫٥× + إغلاقين أعلى + إغلاق في أعلى ٤٠٪ من المدى)",
-     "per_year": 955,
+     "per_year": 954,
      "hit_pct": 2.04,
      "lift": 5.0,
      "recall_pct": 16.0,
-     "n_signals": 8596,
+     "n_signals": 8590,
      "measured_on": "2026-12-30 · prices_merged.json · محسوبة في المحرك (prebreak_candidates.scan + نفس تعريف الانفجار)",
      "explosions": 1094
     }
