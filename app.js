@@ -1681,7 +1681,7 @@
   /* ---------- هيكل الصفحة: بلوكات ---------- */
   var BLOCKS = [
     { id: 'snapshot', label: 'لقطة السوق', pages: ['hero', 'cls-card', 'live-card'] },
-    { id: 'candidates', label: 'المرشحون', pages: ['prof-card', 'spikec-card'] },
+    { id: 'candidates', label: 'المرشحون', pages: ['prof-card', 'spikec-card', 'side-card'] },
     { id: 'followup', label: 'المتابعة والتقييم', pages: ['review-card', 'eval-card', 'movers-card', 'watch-card'] },
     { id: 'lessons', label: 'دروس تحليلية', pages: ['lessons-card'] },
     { id: 'tools', label: 'الأدوات والمنهج', pages: ['calc-card', 'stats-card', 'spike-card', 'hist-card', 'rule-card'] }
@@ -1893,7 +1893,7 @@
 
   var TAB_LABELS = {
     'hero': 'الملخص', 'live-card': 'السعر الحالي', 'cls-card': 'تصنيف الجلسة',
-    'prof-card': 'مرشحي الجلسة', 'spikec-card': 'مرشحي الانفجار',
+    'prof-card': 'مرشحي الجلسة', 'spikec-card': 'مرشحي الانفجار', 'side-card': 'نموذج تاني',
     'review-card': 'أسهم جلسة اليوم', 'eval-card': 'تقييم الجلسة السابقة',
     'movers-card': 'اللي اتحرك النهاردة', 'watch-card': 'تحت المراقبة',
     'lessons-card': 'دروس تحليلية', 'calc-card': 'حاسبة الدخول', 'stats-card': 'الأرقام المقيسة',
@@ -2489,12 +2489,171 @@
     box.appendChild(foot);
   }
 
+
+  /* ---------- نموذج تاني (side_model) — كل رقم بيتطبع زي ما هو من الملف ---------- */
+  function sideBold(host, text) {
+    host.textContent = '';
+    String(text == null ? '' : text).split(/\*\*/).forEach(function (part, i) {
+      if (!part) return;
+      if (i % 2) host.appendChild(el('b', null, part));
+      else host.appendChild(document.createTextNode(part));
+    });
+  }
+  function sideStat(host, label, value, cls) {
+    var d = el('div', 'ps' + (cls ? ' ' + cls : ''));
+    d.appendChild(el('b', null, value));
+    d.appendChild(el('span', null, label));
+    host.appendChild(d);
+  }
+  function renderSide(sm) {
+    var box = $('side'); if (!box) return;
+    box.innerHTML = '';
+    if (!sm || !sm.id) {
+      var e0 = el('div', 'empty');
+      e0.appendChild(el('b', null, 'مفيش ملف للنموذج التاني.'));
+      box.appendChild(e0);
+      return;
+    }
+    var lab = $('side-label');
+    if (lab) lab.textContent = sm.title_ar || 'نموذج تاني';
+
+    if (sm.subtitle_ar) {
+      var sub = el('p', 'fine');
+      sideBold(sub, sm.subtitle_ar);
+      box.appendChild(sub);
+    }
+
+    /* التنبيهات — نص الملف زي ما هو */
+    if ((sm.notices_ar || []).length) {
+      var ntc = el('div', 'notice caveat side-notice');
+      (sm.notices_ar || []).forEach(function (t) {
+        var ln = el('div');
+        sideBold(ln, t);
+        ntc.appendChild(ln);
+      });
+      box.appendChild(ntc);
+    }
+
+    /* أرقامه هو على الأيام الفاضية */
+    var se = sm.stats_empty_days || {};
+    box.appendChild(el('h4', 'spk-group', 'أرقامه على الأيام الفاضية'));
+    var line = el('div', 'prof-stats spk-counts');
+    if (se.signals != null) sideStat(line, 'إشارة', i(se.signals));
+    if (se.win_pct != null) sideStat(line, 'فوز ٪', n(se.win_pct, 1));
+    if (se.R != null) sideStat(line, 'R', (se.R > 0 ? '+' : '') + n(se.R, 3));
+    if (se.t != null) sideStat(line, 't', n(se.t, 2));
+    box.appendChild(line);
+
+    var cov = [];
+    if (se.coverage_pct != null) cov.push('تغطية ' + n(se.coverage_pct, 0) + '٪ من الأيام الفاضية');
+    if (se.days_covered != null && se.empty_days != null) cov.push(i(se.days_covered) + ' يوم من ' + i(se.empty_days));
+    if (se.per_year != null) cov.push(i(se.per_year) + ' إشارة/سنة');
+    if (cov.length) { var cv = el('p', 'spk-strong'); rich(cv, cov.join(' · ')); box.appendChild(cv); }
+
+    /* القاعدة */
+    if ((sm.rule_ar || []).length) {
+      box.appendChild(el('h4', 'spk-group', 'القاعدة'));
+      var ol = el('ul', 'side-rule');
+      (sm.rule_ar || []).forEach(function (t) {
+        var li = el('li');
+        sideBold(li, t);
+        ol.appendChild(li);
+      });
+      box.appendChild(ol);
+    }
+    if (sm.exit_ar) {
+      var ex = el('p', 'fine');
+      rich(ex, sm.exit_ar);
+      box.appendChild(ex);
+    }
+
+    /* المقارنة: كل الإشارات · الأيام الفاضية · خارج العينة */
+    var sa = sm.stats_all || {}, oo = sm.oos || {};
+    box.appendChild(el('h4', 'spk-group', 'الأرقام — كل الإشارات وخارج العينة'));
+    var t = el('table', 'tbl side-tbl');
+    t.innerHTML = '<thead><tr><th>المجموعة</th><th>إشارات</th><th>فوز ٪</th><th>R</th><th>t</th></tr></thead>';
+    var tb = el('tbody');
+    function row(label, o, winKey) {
+      if (!o || !Object.keys(o).length) return;
+      var tr = el('tr');
+      tr.appendChild(el('td', 'name', label));
+      tr.appendChild(el('td', 'num', o.n != null ? i(o.n) : (o.signals != null ? i(o.signals) : '—')));
+      var w = o[winKey || 'win_pct'];
+      tr.appendChild(el('td', 'num', w != null ? n(w, 1) + '٪' : '—'));
+      tr.appendChild(el('td', 'num', o.R != null ? (o.R > 0 ? '+' : '') + n(o.R, 3) : '—'));
+      tr.appendChild(el('td', 'num', o.t != null ? n(o.t, 2) : '—'));
+      tb.appendChild(tr);
+    }
+    row('الأيام الفاضية', sa && Object.keys(sa).length ? Object.assign({}, se) : null);
+    row('كل الإشارات', sa);
+    row('بناء (خارج العينة)', oo.build, 'win');
+    row('اختبار (خارج العينة)', oo.test, 'win');
+    row('بناء — أيام فاضية', oo.build_empty, 'win');
+    row('اختبار — أيام فاضية', oo.test_empty, 'win');
+    t.appendChild(tb);
+    box.appendChild(t);
+
+    if (sm.benchmark_ar) {
+      var bm = el('p', 'fine');
+      rich(bm, sm.benchmark_ar);
+      box.appendChild(bm);
+    }
+
+    if ((sm.caveats_ar || []).length) {
+      box.appendChild(el('h4', 'spk-group', 'تحفّظات'));
+      var ul = el('ul', 'side-cavs');
+      (sm.caveats_ar || []).forEach(function (x) {
+        var li = el('li');
+        rich(li, x);
+        ul.appendChild(li);
+      });
+      box.appendChild(ul);
+    }
+
+    /* آخر جلسة — مثال بس */
+    var ex2 = el('div', 'side-example');
+    var hd = el('p', 'spk-strong');
+    hd.appendChild(el('span', 'tag', 'مثال — التبويب مش شغال النهاردة. '));
+    var note = el('span');
+    sideBold(note, sm.last_session_note_ar || '');
+    hd.appendChild(note);
+    ex2.appendChild(hd);
+    if (sm.last_session) {
+      var dt = el('p', 'fine');
+      rich(dt, 'آخر جلسة: ' + sm.last_session);
+      ex2.appendChild(dt);
+    }
+    var cs = sm.last_session_candidates || [];
+    if (cs.length) {
+      var ct = el('table', 'tbl side-tbl');
+      ct.innerHTML = '<thead><tr><th>السهم</th><th>إغلاق</th><th>وقف</th><th>هدف</th>'
+        + '<th>قوة نسبية ٪</th><th>موضع الإغلاق ٪</th><th>عائد ٢٠ج ٪</th><th>فوليوم ×</th></tr></thead>';
+      var cb = el('tbody');
+      cs.forEach(function (r) {
+        var tr = el('tr');
+        tr.appendChild(el('td', 'name', r.ticker || ''));
+        tr.appendChild(el('td', 'num', n(r.close, 3)));
+        tr.appendChild(el('td', 'num', n(r.stop, 3)));
+        tr.appendChild(el('td', 'num', n(r.target, 3)));
+        tr.appendChild(el('td', 'num', n(r.rs_pct, 2)));
+        tr.appendChild(el('td', 'num', n(r.cpos_pct, 0)));
+        tr.appendChild(el('td', 'num', n(r.r20_pct, 1)));
+        tr.appendChild(el('td', 'num', n(r.vol_x, 2) + '×'));
+        cb.appendChild(tr);
+      });
+      ct.appendChild(cb);
+      ex2.appendChild(ct);
+    }
+    box.appendChild(ex2);
+  }
+
   /* ---------- التشغيل ---------- */
-  Promise.all([getJSON('data/signal.json'), getJSON('data/history.json'), getJSON('data/live.json'), getJSON('data/review_v7.json'), getJSON('data/spike_research.json'), getJSON('data/spike_candidates.json'), getJSON('data/prebreak_candidates.json'), getJSON('data/movers_why.json')])
+  Promise.all([getJSON('data/signal.json'), getJSON('data/history.json'), getJSON('data/live.json'), getJSON('data/review_v7.json'), getJSON('data/spike_research.json'), getJSON('data/spike_candidates.json'), getJSON('data/prebreak_candidates.json'), getJSON('data/movers_why.json'), getJSON('data/side_model.json')])
     .then(function (r) {
       var sig = r[0] || { state: 'no_data', signals: [], watch: [], engine: {} };
       var hist = r[1], live = r[2], v7 = r[3], spike = r[4], spikec = r[5], prebreak = r[6];
       var movers = r[7];
+      var side = r[8];
       V7 = v7;
       window.__live = live;
       window.__prebreak = prebreak;
@@ -2514,6 +2673,7 @@
       safe(function () { renderSpike(spike); });
       safe(function () { renderSpikeCand(spikec); });
       safe(function () { renderMovers(movers); });
+      safe(function () { renderSide(side); });
       safe(function () { bindCalc(sig); });
       safe(renderFoot, sig);
       safe(initLessons);

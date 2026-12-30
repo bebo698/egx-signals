@@ -882,3 +882,19 @@ main.wrap > footer, main.wrap > .coverage { display: block !important; }
   .movers-tbl th:nth-child(7), .movers-tbl td:nth-child(7) { display: none; }
   .movers-tbl tr.whyrow td { padding: 0 6px 6px; }
 }
+
+/* ---------- نموذج تاني (side_model) ---------- */
+.side-rule { margin: 4px 0 10px; padding-inline-start: 4px; list-style: none; }
+.side-rule li { font-size: 12.5px; line-height: 1.9; color: #cfe3d8; margin-bottom: 3px; }
+.side-cavs { margin: 4px 0 10px; padding-inline-start: 16px; }
+.side-cavs li { font-size: 12px; line-height: 1.8; color: var(--muted); margin-bottom: 2px; }
+.side-notice b, .side-rule b { color: #ffd479; font-weight: 700; }
+.side-example { border: 1px dashed rgba(0,255,136,.28); border-radius: 12px; padding: 8px 10px; margin-top: 10px; }
+.side-example .tag { font-size: 11.5px; color: #ffd479; font-weight: 700; }
+@media (max-width:760px){
+  .side-tbl th, .side-tbl td { font-size: 11.5px; padding: 8px 6px; }
+  /* جدول المثال: الأعمدة الثانوية بتتشال على الشاشة الضيقة */
+  .side-tbl th:nth-child(6), .side-tbl td:nth-child(6),
+  .side-tbl th:nth-child(7), .side-tbl td:nth-child(7),
+  .side-tbl th:nth-child(8), .side-tbl td:nth-child(8) { display: none; }
+}
