@@ -1350,6 +1350,8 @@
   /* ---------- مرشحي الانفجار (spike_candidates) ---------- */
   function renderSpikeCand(sc) {
     var box = $('spikec'); if (!box) return;
+    /* مجموعة «قبل الاختراق» بتيجي في ملف مستقل وقت النشر؛ لو الملف المدموج فيه prebreak بنستخدمه */
+    if (sc && !sc.prebreak && window.__prebreak) sc.prebreak = window.__prebreak;
     box.innerHTML = '';
     if (!sc || !(sc.rows || []).length) {
       var e0 = el('div', 'empty');
@@ -2308,12 +2310,13 @@
   }
 
   /* ---------- التشغيل ---------- */
-  Promise.all([getJSON('data/signal.json'), getJSON('data/history.json'), getJSON('data/live.json'), getJSON('data/review_v7.json'), getJSON('data/spike_research.json'), getJSON('data/spike_candidates.json')])
+  Promise.all([getJSON('data/signal.json'), getJSON('data/history.json'), getJSON('data/live.json'), getJSON('data/review_v7.json'), getJSON('data/spike_research.json'), getJSON('data/spike_candidates.json'), getJSON('data/prebreak_candidates.json')])
     .then(function (r) {
       var sig = r[0] || { state: 'no_data', signals: [], watch: [], engine: {} };
-      var hist = r[1], live = r[2], v7 = r[3], spike = r[4], spikec = r[5];
+      var hist = r[1], live = r[2], v7 = r[3], spike = r[4], spikec = r[5], prebreak = r[6];
       V7 = v7;
       window.__live = live;
+      window.__prebreak = prebreak;
       function safe(fn, arg) { try { fn(arg); } catch (e) { if (window.console) console.error(e); } }
       safe(paintStatus, sig);
       safe(function () { renderTopBar(sig, live); });
