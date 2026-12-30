@@ -1682,7 +1682,7 @@
   var BLOCKS = [
     { id: 'snapshot', label: 'لقطة السوق', pages: ['hero', 'cls-card', 'live-card'] },
     { id: 'candidates', label: 'المرشحون', pages: ['prof-card', 'spikec-card'] },
-    { id: 'followup', label: 'المتابعة والتقييم', pages: ['review-card', 'eval-card', 'watch-card'] },
+    { id: 'followup', label: 'المتابعة والتقييم', pages: ['review-card', 'eval-card', 'movers-card', 'watch-card'] },
     { id: 'lessons', label: 'دروس تحليلية', pages: ['lessons-card'] },
     { id: 'tools', label: 'الأدوات والمنهج', pages: ['calc-card', 'stats-card', 'spike-card', 'hist-card', 'rule-card'] }
   ];
@@ -1894,7 +1894,8 @@
   var TAB_LABELS = {
     'hero': 'الملخص', 'live-card': 'السعر الحالي', 'cls-card': 'تصنيف الجلسة',
     'prof-card': 'مرشحي الجلسة', 'spikec-card': 'مرشحي الانفجار',
-    'review-card': 'أسهم جلسة اليوم', 'eval-card': 'تقييم الجلسة السابقة', 'watch-card': 'تحت المراقبة',
+    'review-card': 'أسهم جلسة اليوم', 'eval-card': 'تقييم الجلسة السابقة',
+    'movers-card': 'اللي اتحرك النهاردة', 'watch-card': 'تحت المراقبة',
     'lessons-card': 'دروس تحليلية', 'calc-card': 'حاسبة الدخول', 'stats-card': 'الأرقام المقيسة',
     'spike-card': 'الانفجارات', 'hist-card': 'السجل', 'rule-card': 'الشرط المؤهل'
   };
@@ -2340,14 +2341,15 @@
       box.appendChild(e0);
       return;
     }
-    var lab = $('movers-label');
-    if (lab) lab.textContent = mw.label_ar || 'اللي اتحرك النهاردة وليه';
-    var meta = $('movers-meta');
-    if (meta) {
-      var mb = [];
-      if (mw.bar_date) mb.push('شمعة ' + mw.bar_date);
-      if (mw.session) mb.push('لجلسة ' + mw.session);
-      meta.textContent = mb.join(' · ');
+    /* تاريخ الشمعة والجلسة أول سطر جوه المحتوى */
+    var mb = [];
+    if (mw.bar_date) mb.push('شمعة ' + mw.bar_date);
+    if (mw.session) mb.push('لجلسة ' + mw.session);
+    if (mw.generated_at_cairo) mb.push('اتولد ' + mw.generated_at_cairo);
+    if (mb.length) {
+      var meta = el('p', 'fine');
+      rich(meta, mb.join(' · '));
+      box.appendChild(meta);
     }
 
     /* التحذير فوق: ده تقييم بعدي مش توصية */
@@ -2369,16 +2371,17 @@
     cnt('توقعناه', c.predicted);
     cnt('فاتنا', c.missed);
     cnt('توقعناه هادي', c.predicted_quiet, 'dim');
-    if (c.hit_rate_pct != null) cnt('نسبة الإصابة', n(c.hit_rate_pct, 1) + '٪', 'dim');
+    if (c.hit_rate_pct != null) cnt('نسبة الإصابة ٪', c.hit_rate_pct, 'dim');
     box.appendChild(line);
 
     if (mw.market && mw.market.ar) {
-      var mk = el('p', 'spk-strong');
-      rich(mk, mw.market.ar);
+      /* سطر السوق طويل ومخلوط عربي/لاتيني — بنقسّمه سطور قصيرة عشان البيدي ما يلخبطش */
+      var mk = el('div', 'spk-strong');
+      mk.appendChild(document.createTextNode(String(mw.market.ar)));
       if (mw.market.url) {
         var a = el('a', 'spk-src', 'المصدر');
         a.href = mw.market.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
-        mk.appendChild(document.createTextNode(' '));
+        mk.appendChild(document.createTextNode(' · '));
         mk.appendChild(a);
       }
       box.appendChild(mk);

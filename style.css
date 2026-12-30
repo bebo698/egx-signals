@@ -872,7 +872,13 @@ main.wrap > footer, main.wrap > .coverage { display: block !important; }
 .movers-tbl .whycell b.documented { color: #ffd479; font-weight: 600; }
 .movers-cmp .tbl { font-size: 12.5px; margin-top: 4px; }
 .movers-cmp .grp { font-size: 12.5px; font-weight: 600; color: var(--muted2); margin: 12px 0 0; }
+.movers-tbl td.name { font-size: 11.5px; line-height: 1.5; }
+.movers-tbl td.name b.tk { display: block; font-size: 12.5px; color: #e6f5ee; }
 @media (max-width:760px){
   .movers-tbl th, .movers-tbl td { font-size: 11.5px; padding: 8px 6px; }
-  .movers-tbl td.name .nm { display: inline-block; max-width: 92px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
+  .movers-tbl td.name { font-size: 10.5px; }
+  /* على الشاشة الضيقة: الأعمدة الثانوية بتتشال، الحركة والسبب هما المهم */
+  .movers-tbl th:nth-child(6), .movers-tbl td:nth-child(6),
+  .movers-tbl th:nth-child(7), .movers-tbl td:nth-child(7) { display: none; }
+  .movers-tbl tr.whyrow td { padding: 0 6px 6px; }
 }
