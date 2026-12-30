@@ -40,8 +40,11 @@ if [ "$repo_ok" = "1" ]; then
 fi
 
 allow=0
+today_cairo=$(TZ=Africa/Cairo date +%F)
+last_data_day=$(TZ=Africa/Cairo git log -1 --format=%cd --date=format-local:%F -- data/signal.json 2>/dev/null || echo "")
 if [ "$MODE" = "daily" ]; then
-  allow=1
+  # مرة واحدة في اليوم: أول رن daily بعد الإغلاق اللي لسه داتا النهاردة مش متعمله commit
+  if [ "$last_data_day" != "$today_cairo" ]; then allow=1; fi
 elif [ "$MODE" = "intraday" ]; then
   hhmm=$(TZ=Africa/Cairo date +%H%M)
   case "$hhmm" in

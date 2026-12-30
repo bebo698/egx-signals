@@ -1728,7 +1728,7 @@
       body.appendChild(mrow);
     }
 
-    if (L.principle) { var p1 = el('p'); rich(p1, L.principle); body.appendChild(p1); }
+    if (L.principle) { var p1 = el('p', 'lesson-principle'); rich(p1, L.principle); body.appendChild(p1); }
     if (L.conclusion) { var p2 = el('p', 'lesson-concl'); rich(p2, L.conclusion); body.appendChild(p2); }
     if (L.exercise) {
       var ex = el('p', 'lesson-ex');
@@ -1755,12 +1755,22 @@
     var full = lessonCard(L);
     var top = el('article', 'lesson');
     var body = el('article', 'lesson lesson-text');
+    var LONG = ['lesson-principle', 'lesson-concl', 'lesson-verdict', 'lesson-meta'];
     [].slice.call(full.children).forEach(function (c) {
-      if (c.className.indexOf('lesson-body') >= 0) body.appendChild(c);
-      else top.appendChild(c);
+      if ((c.className || '').indexOf('lesson-body') >= 0) {
+        [].slice.call(c.children).forEach(function (inner) {
+          var cls = (inner.className || '').toString();
+          var isLong = LONG.some(function (k) { return cls.indexOf(k) >= 0; });
+          (isLong ? body : top).appendChild(inner);
+        });
+      } else {
+        top.appendChild(c);
+      }
     });
-    if (!top.children.length) return [body];
-    return [top, body];
+    var out = [];
+    if (top.children.length) out.push(top);
+    if (body.children.length) out.push(body);
+    return out;
   }
 
   function initLessons() {
