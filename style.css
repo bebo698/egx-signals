@@ -819,3 +819,10 @@ main.wrap > section > .sec-body { flex: 1 1 auto; min-height: 0; }
   main.wrap .card { padding: 6px 9px; }
   main.wrap > section.card > h2 { font-size: 12px; padding: 2px 8px; margin-bottom: 2px; }
 }
+
+@media (max-height: 540px) {
+  .lesson-chart img { max-height: 42vh; }
+}
+@media (max-width: 600px) {
+  .lesson-chart img { max-height: 40vh; }
+}

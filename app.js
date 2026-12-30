@@ -1775,6 +1775,11 @@
     });
     var notes = el('article', 'lesson lesson-notes');
     var longs = el('article', 'lesson lesson-text');
+    /* الأوامر والملاحظة والتمرين مع بعض في صفحة، والصورة لوحدها في صفحة */
+    [].slice.call(top.children).forEach(function (c) {
+      var cls = (c.className || '').toString();
+      if (cls.indexOf('lesson-orders') >= 0) notes.appendChild(c);
+    });
     [].slice.call(body.children).forEach(function (c) {
       var cls = (c.className || '').toString();
       if (cls.indexOf('lesson-ex') >= 0 || cls.indexOf('lesson-warn') >= 0) notes.appendChild(c);
