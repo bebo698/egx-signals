@@ -1909,7 +1909,7 @@
   /* ---------- صفحات جوه التبويب: مفيش سكرول ---------- */
   var PAGERS = [
     { host: 'live-body', per: 6 },
-    { host: 'profile-body', per: 3 },
+    { host: 'profile-body', per: 1, mode: 'children' },
     { host: 'spikec', per: 6 },
     { host: 'watch', per: 3 },
     { host: 'history', per: 5 },
@@ -1976,8 +1976,10 @@
   }
 
   function contentHost(sec) {
-    var inner = sec.querySelector('.sec-content');
-    if (inner) return inner;
+    var body = sec.querySelector(':scope > .sec-body');
+    if (body) return body;
+    var wrap = sec.querySelector(':scope > .sec-content');
+    if (wrap) return wrap;
     wrap = el('div', 'sec-content');
     [].slice.call(sec.children).forEach(function (c) {
       if ((c.className + '').match(/blk-head/)) return;

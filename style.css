@@ -682,3 +682,16 @@ main.wrap > section { overflow: hidden; }
 .lesson-chart img { max-height: 40vh; width: 100%; object-fit: contain; }
 .lesson-text .lesson-body p { font-size: 12px; line-height: 1.8; }
 main.wrap > section > .blk-head { margin: -4px 0 8px; }
+
+/* تصنيف الجلسة ومرشحي الجلسة على الشاشات القصيرة */
+@media (max-height: 640px) {
+  main.wrap .buckets { gap: 8px; }
+  main.wrap .buckets > * { padding: 8px 10px; }
+  main.wrap .buckets .big, main.wrap .buckets b { font-size: 22px; }
+  main.wrap .prof-stats { gap: 6px; margin-bottom: 8px; }
+  main.wrap .prof-stats .ps { padding: 6px 8px; }
+  main.wrap .prof-stats .ps b { font-size: 14px; }
+  main.wrap .prof-stats .ps span { font-size: 10px; }
+  main.wrap .tabs { margin-bottom: 8px; }
+  main.wrap .tab { padding: 6px 12px; font-size: 12px; }
+}
