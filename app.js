@@ -2534,6 +2534,25 @@
       box.appendChild(ntc);
     }
 
+    /* الحالة: شغال ولا مقفول النهاردة — من active في الملف */
+    var on = sm.active === true;
+    var st = el('div', on ? 'notice side-on' : 'notice caveat');
+    var stT = el('div');
+    stT.appendChild(el('b', null, on
+      ? (sm.active_reason_ar || 'شغال النهاردة')
+      : 'مقفول النهاردة — الأساسي عنده مرشحين النهاردة'));
+    st.appendChild(stT);
+    var pm = [];
+    if (sm.primary_qualified) pm.push('الأساسي: ' + i(sm.primary_qualified.length) + ' مؤهل');
+    if (sm.primary_watch) pm.push(i(sm.primary_watch.length) + ' مراقبة');
+    if (sm.bar_date) pm.push('شمعة ' + sm.bar_date);
+    if (pm.length) {
+      var st2 = el('div');
+      rich(st2, pm.join(' · '));
+      st.appendChild(st2);
+    }
+    box.appendChild(st);
+
     /* أرقامه هو على الأيام الفاضية */
     var se = sm.stats_empty_days || {};
     box.appendChild(el('h4', 'spk-group', 'أرقامه على الأيام الفاضية'));
@@ -2610,41 +2629,30 @@
       box.appendChild(ul);
     }
 
-    /* آخر جلسة — مثال بس */
-    var ex2 = el('div', 'side-example');
-    var hd = el('p', 'spk-strong');
-    hd.appendChild(el('span', 'tag', 'مثال — التبويب مش شغال النهاردة. '));
-    var note = el('span');
-    sideBold(note, sm.last_session_note_ar || '');
-    hd.appendChild(note);
-    ex2.appendChild(hd);
-    if (sm.last_session) {
-      var dt = el('p', 'fine');
-      rich(dt, 'آخر جلسة: ' + sm.last_session);
-      ex2.appendChild(dt);
-    }
-    var cs = sm.last_session_candidates || [];
-    if (cs.length) {
+    /* المرشحين — بس لو التبويب شغال */
+    if (on && (sm.candidates || []).length) {
+      box.appendChild(el('h4', 'spk-group', sm.candidates_note_ar || 'مرشحي النموذج التاني'));
       var ct = el('table', 'tbl side-tbl');
       ct.innerHTML = '<thead><tr><th>السهم</th><th>إغلاق</th><th>وقف</th><th>هدف</th>'
-        + '<th>قوة نسبية ٪</th><th>موضع الإغلاق ٪</th><th>عائد ٢٠ج ٪</th><th>فوليوم ×</th></tr></thead>';
+        + '<th>قوة نسبية (نقطة ٪)</th><th>عائد ٢٠ج ٪</th><th>موضع الإغلاق ٪</th>'
+        + '<th>فوليوم ×</th><th>قيمة التداول (م)</th></tr></thead>';
       var cb = el('tbody');
-      cs.forEach(function (r) {
+      (sm.candidates || []).forEach(function (r) {
         var tr = el('tr');
         tr.appendChild(el('td', 'name', r.ticker || ''));
         tr.appendChild(el('td', 'num', n(r.close, 3)));
         tr.appendChild(el('td', 'num', n(r.stop, 3)));
         tr.appendChild(el('td', 'num', n(r.target, 3)));
-        tr.appendChild(el('td', 'num', n(r.rs_pct, 2)));
-        tr.appendChild(el('td', 'num', n(r.cpos_pct, 0)));
+        tr.appendChild(el('td', 'num', n(r.rs_pp, 2)));
         tr.appendChild(el('td', 'num', n(r.r20_pct, 1)));
+        tr.appendChild(el('td', 'num', n(r.cpos_pct, 0)));
         tr.appendChild(el('td', 'num', n(r.vol_x, 2) + '×'));
+        tr.appendChild(el('td', 'num', n(r.turnover_m, 1)));
         cb.appendChild(tr);
       });
       ct.appendChild(cb);
-      ex2.appendChild(ct);
+      box.appendChild(ct);
     }
-    box.appendChild(ex2);
   }
 
   /* ---------- التشغيل ---------- */

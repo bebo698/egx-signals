@@ -898,3 +898,9 @@ main.wrap > footer, main.wrap > .coverage { display: block !important; }
   .side-tbl th:nth-child(7), .side-tbl td:nth-child(7),
   .side-tbl th:nth-child(8), .side-tbl td:nth-child(8) { display: none; }
 }
+
+.side-on {
+  background: rgba(0,255,136,.08); border: 1px solid rgba(0,255,136,.38);
+  border-right: 4px solid #00ff88; color: #c8ffe4;
+}
+.side-on b { color: #00ff88; }
