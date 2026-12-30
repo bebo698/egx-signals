@@ -2309,11 +2309,189 @@
     rich($('foot-meta'), bits.join(' · '));
   }
 
+
+  /* ---------- اللي اتحرك النهاردة وليه (movers_why) ----------
+     كل رقم بيتطبع زي ما هو من الملف — مفيش أي حساب هنا. */
+  var MOVER_BUCKET_AR = { watch: 'مراقبة', no_pattern: 'بلا نمط', excluded: 'مستبعد', outside: 'بره الكون' };
+  function dec(t) {
+    return String(t == null ? '' : t).replace(/&amp;/g, '&').replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'");
+  }
+  function moverBucket(b) { return MOVER_BUCKET_AR[b] || b || '—'; }
+  function moversTbl(cols, rows, fill) {
+    var t = el('table', 'tbl');
+    t.innerHTML = '<thead><tr>' + cols.map(function (c) { return '<th>' + c + '</th>'; }).join('') + '</tr></thead>';
+    var tb = el('tbody');
+    (rows || []).forEach(function (r) {
+      var tr = el('tr');
+      fill(tr, r);
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb);
+    return t;
+  }
+  function renderMovers(mw) {
+    var box = $('movers'); if (!box) return;
+    box.innerHTML = '';
+    if (!mw || !(mw.movers || []).length) {
+      var e0 = el('div', 'empty');
+      e0.appendChild(el('b', null, 'مفيش ملف حركة لسه.'));
+      e0.appendChild(document.createTextNode(' السكشن بيظهر أول ما movers_why.json ينزل.'));
+      box.appendChild(e0);
+      return;
+    }
+    var lab = $('movers-label');
+    if (lab) lab.textContent = mw.label_ar || 'اللي اتحرك النهاردة وليه';
+    var meta = $('movers-meta');
+    if (meta) {
+      var mb = [];
+      if (mw.bar_date) mb.push('شمعة ' + mw.bar_date);
+      if (mw.session) mb.push('لجلسة ' + mw.session);
+      meta.textContent = mb.join(' · ');
+    }
+
+    /* التحذير فوق: ده تقييم بعدي مش توصية */
+    var cav = el('div', 'notice caveat');
+    rich(cav, (mw.caveat_ar ? mw.caveat_ar + ' ' : '') + 'ده تقييم بعدي للي حصل فعلاً في الجلسة، مش توصية ولا إشارة للجلسة الجاية.');
+    box.appendChild(cav);
+
+    var c = mw.counts || {};
+    var line = el('div', 'prof-stats spk-counts');
+    function cnt(k, v, cls) {
+      var d = el('div', 'ps' + (cls ? ' ' + cls : ''));
+      d.appendChild(el('b', null, i(v)));
+      d.appendChild(el('span', null, k));
+      line.appendChild(d);
+    }
+    cnt('اتحرك ±' + n(mw.threshold_pct, 1) + '٪', c.movers);
+    cnt('طلع', c.up);
+    cnt('نزل', c.down, 'dim');
+    cnt('توقعناه', c.predicted);
+    cnt('فاتنا', c.missed);
+    cnt('توقعناه هادي', c.predicted_quiet, 'dim');
+    if (c.hit_rate_pct != null) cnt('نسبة الإصابة', n(c.hit_rate_pct, 1) + '٪', 'dim');
+    box.appendChild(line);
+
+    if (mw.market && mw.market.ar) {
+      var mk = el('p', 'spk-strong');
+      rich(mk, mw.market.ar);
+      if (mw.market.url) {
+        var a = el('a', 'spk-src', 'المصدر');
+        a.href = mw.market.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        mk.appendChild(document.createTextNode(' '));
+        mk.appendChild(a);
+      }
+      box.appendChild(mk);
+    }
+
+    /* جدول اللي اتحرك: السهم + السبب في سطر تحته */
+    box.appendChild(el('h4', 'spk-group', 'اللي اتحرك ±' + n(mw.threshold_pct, 1) + '٪ وسببه'));
+    var t = el('table', 'tbl spk-tbl movers-tbl');
+    t.innerHTML = '<thead><tr><th>#</th><th>السهم</th><th>الحركة</th><th>الحالة</th>'
+      + '<th>فوليوم ×</th><th>عن قمة ٥٢ أسبوع</th><th>قيمة التداول (م)</th></tr></thead>';
+    var tb = el('tbody');
+    (mw.movers || []).forEach(function (r, k) {
+      var tr = el('tr');
+      tr.appendChild(el('td', 'num', i(k + 1)));
+      var nd = el('td', 'name');
+      nd.appendChild(el('b', 'tk', r.ticker || ''));
+      var nm = el('span', 'nm', ' ' + dec(r.name));
+      nd.appendChild(nm);
+      tr.appendChild(nd);
+      tr.appendChild(el('td', r.chg > 0 ? 'num up' : (r.chg < 0 ? 'num down' : 'num'), pct(r.chg)));
+      tr.appendChild(el('td', 'num', moverBucket(r.bucket)));
+      tr.appendChild(el('td', 'num', r.vol_x == null ? '—' : n(r.vol_x, 2) + '×'));
+      tr.appendChild(el('td', 'num', r.vs_high == null ? '—' : n(r.vs_high, 1) + '٪'));
+      tr.appendChild(el('td', 'num', r.turnover_m == null ? '—' : n(r.turnover_m, 1)));
+      tb.appendChild(tr);
+
+      var wr = el('tr', 'whyrow');
+      var wd = el('td', 'whycell');
+      wd.colSpan = 7;
+      var why = el('div');
+      var documented = r.reason_ar && r.reason_ar !== 'مفيش سبب موثق';
+      if (documented) { why.appendChild(el('b', 'documented', 'السبب: ')); }
+      why.appendChild(document.createTextNode(r.reason_ar || 'مفيش سبب موثق'));
+      wd.appendChild(why);
+      wr.appendChild(wd);
+      tb.appendChild(wr);
+    });
+    t.appendChild(tb);
+    box.appendChild(t);
+
+    /* المقارنة: متوقعين · فاتنا · توقعناه ومطلعش */
+    var cmp = mw.comparison || {};
+    box.appendChild(el('h4', 'spk-group', 'اللي توقعناه مقابل اللي حصل'));
+    var cbox = el('div', 'movers-cmp');
+
+    cbox.appendChild(el('p', 'grp', 'توقعناه وطلع (' + i((cmp.predicted || []).length) + ')'));
+    cbox.appendChild(moversTbl(['السهم', 'الحركة', 'الحالة'], cmp.predicted, function (tr, r) {
+      tr.appendChild(el('td', 'name', r.ticker || ''));
+      tr.appendChild(el('td', r.chg > 0 ? 'num up' : 'num down', pct(r.chg)));
+      tr.appendChild(el('td', 'num', moverBucket(r.bucket)));
+    }));
+
+    cbox.appendChild(el('p', 'grp', 'فاتنا (' + i((cmp.missed || []).length) + ')'));
+    cbox.appendChild(moversTbl(['السهم', 'الحركة', 'الحالة'], cmp.missed, function (tr, r) {
+      tr.appendChild(el('td', 'name', r.ticker || ''));
+      tr.appendChild(el('td', r.chg > 0 ? 'num up' : 'num down', pct(r.chg)));
+      tr.appendChild(el('td', 'num', moverBucket(r.bucket)));
+    }));
+
+    cbox.appendChild(el('p', 'grp', 'توقعناه ومطلعش (' + i((cmp.predicted_quiet || []).length) + ')'));
+    cbox.appendChild(moversTbl(['السهم', 'الحركة'], cmp.predicted_quiet, function (tr, r) {
+      tr.appendChild(el('td', 'name', r.ticker || ''));
+      tr.appendChild(el('td', r.chg > 0 ? 'num up' : (r.chg < 0 ? 'num down' : 'num'), pct(r.chg)));
+    }));
+    box.appendChild(cbox);
+
+    if (cmp.feature_note_ar || mw.feature_note_ar) {
+      box.appendChild(el('h4', 'spk-group', 'الفرق في صفات اللي فاتنا'));
+      var fn = el('p', 'fine');
+      rich(fn, cmp.feature_note_ar || mw.feature_note_ar);
+      box.appendChild(fn);
+    }
+    if (cmp.fixable_ar) {
+      box.appendChild(el('h4', 'spk-group', 'الحكم'));
+      var fxA = el('p', 'fine');
+      rich(fxA, cmp.fixable_ar);
+      box.appendChild(fxA);
+    }
+    if ((mw.sources_checked || []).length) {
+      box.appendChild(el('h4', 'spk-group', 'المصادر اللي اتفحصت'));
+      var ul = el('ul', 'spk-src-list');
+      (mw.sources_checked || []).forEach(function (s) {
+        var li = el('li');
+        var txt = String(s);
+        var m = txt.match(/^(https?:\/\/\S+)\s*—?\s*([\s\S]*)$/);
+        if (m) {
+          var a = el('a', 'spk-src', m[1]);
+          a.href = m[1]; a.target = '_blank'; a.rel = 'noopener noreferrer';
+          li.appendChild(a);
+          if (m[2]) li.appendChild(document.createTextNode(' — ' + m[2]));
+        } else {
+          li.appendChild(document.createTextNode(txt));
+        }
+        ul.appendChild(li);
+      });
+      box.appendChild(ul);
+    }
+    var foot = el('p', 'fine');
+    var fb = [];
+    if (mw.bar_date) fb.push('شمعة ' + mw.bar_date);
+    if (mw.session) fb.push('لجلسة ' + mw.session);
+    if (mw.generated_at_cairo) fb.push('اتولد ' + mw.generated_at_cairo);
+    fb.push('تقييم بعدي مش توصية');
+    rich(foot, fb.join(' · '));
+    box.appendChild(foot);
+  }
+
   /* ---------- التشغيل ---------- */
-  Promise.all([getJSON('data/signal.json'), getJSON('data/history.json'), getJSON('data/live.json'), getJSON('data/review_v7.json'), getJSON('data/spike_research.json'), getJSON('data/spike_candidates.json'), getJSON('data/prebreak_candidates.json')])
+  Promise.all([getJSON('data/signal.json'), getJSON('data/history.json'), getJSON('data/live.json'), getJSON('data/review_v7.json'), getJSON('data/spike_research.json'), getJSON('data/spike_candidates.json'), getJSON('data/prebreak_candidates.json'), getJSON('data/movers_why.json')])
     .then(function (r) {
       var sig = r[0] || { state: 'no_data', signals: [], watch: [], engine: {} };
       var hist = r[1], live = r[2], v7 = r[3], spike = r[4], spikec = r[5], prebreak = r[6];
+      var movers = r[7];
       V7 = v7;
       window.__live = live;
       window.__prebreak = prebreak;
@@ -2332,6 +2510,7 @@
       safe(renderStats, sig);
       safe(function () { renderSpike(spike); });
       safe(function () { renderSpikeCand(spikec); });
+      safe(function () { renderMovers(movers); });
       safe(function () { bindCalc(sig); });
       safe(renderFoot, sig);
       safe(initLessons);

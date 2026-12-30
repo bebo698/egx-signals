@@ -224,7 +224,7 @@ jobs:
           cp index.html style.css app.js _site/
           cp -f data/live.json data/signal.json data/history.json data/review_v7.json \
                 data/spike_research.json data/spike_candidates.json data/prebreak_candidates.json \
-                data/lessons.json _site/data/ 2>/dev/null || true
+                data/lessons.json data/movers_why.json _site/data/ 2>/dev/null || true
           cp -f card_rows.json _site/ 2>/dev/null || true
           cp -f data/lessons/*.png _site/data/lessons/ 2>/dev/null || true
 
