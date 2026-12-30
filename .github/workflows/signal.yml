@@ -145,6 +145,23 @@ jobs:
           echo "$BODY"
           gh issue create --title "نشر الداتا فشل — $(date -u +%Y-%m-%dT%H:%MZ)" --body "$BODY" || true
 
+      # أثر مرئي لكل رن: marker بيتكتب دايمًا (حتى لو الـgate قال skip)،
+      # والكوميت رسالته بتبدأ بـsignal: عشان الـjob ما يعملش loop على نفسه.
+      - name: تسجيل الرن في الريبو
+        if: always()
+        continue-on-error: true
+        env:
+          MODE: ${{ steps.gate.outputs.mode }}
+        run: |
+          python3 -c "import json,os,datetime;json.dump(dict(event=os.environ.get('GITHUB_EVENT_NAME',''),mode=os.environ.get('MODE',''),run_id=os.environ.get('GITHUB_RUN_ID',''),sha=os.environ.get('GITHUB_SHA','')[:7],finished_utc=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')),open('data/run_marker.json','w'),ensure_ascii=False,indent=1)"
+          cat data/run_marker.json
+          git config user.name "bebo698"
+          git config user.email "bebo698@users.noreply.github.com"
+          git add data/run_marker.json data/last_run.json
+          if git diff --cached --quiet; then echo "مفيش تغيير"; exit 0; fi
+          git commit -q -m "signal: run $(date -u +%Y-%m-%dT%H:%MZ) [${{ github.event_name }}]"
+          git push origin HEAD:main
+
       - name: فشل الـjob لو المحرك فشل
         if: steps.engine.outcome == 'failure'
         run: |
