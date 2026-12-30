@@ -695,3 +695,14 @@ main.wrap > section > .blk-head { margin: -4px 0 8px; }
   main.wrap .tabs { margin-bottom: 8px; }
   main.wrap .tab { padding: 6px 12px; font-size: 12px; }
 }
+
+@media (max-height: 640px) {
+  main.wrap #cls-card .buckets { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  main.wrap #cls-card .buckets > * { padding: 6px 8px; }
+  main.wrap #cls-card .buckets b, main.wrap #cls-card .buckets .big { font-size: 20px; }
+  main.wrap #prof-card .prof-stats { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  main.wrap #prof-card .prof-stats .ps { padding: 4px 6px; }
+  main.wrap #prof-card .prof-stats .ps b { font-size: 12px; }
+  main.wrap #prof-card .prof-stats .ps span { font-size: 9px; }
+  main.wrap #prof-card .caveat { display: none; }
+}
