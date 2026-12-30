@@ -1,19 +1,19 @@
 {
  "schema": "spike_candidates/v1",
  "id": "spike_candidates",
- "label_ar": "مرشحي الانفجار — جلسة ٣٠ ديسمبر",
+ "label_ar": "مرشحي الانفجار — جلسة ٣١ ديسمبر",
  "kind": "judgment",
- "generated_at_cairo": "2026-12-30 20:00",
- "as_of_bar": "2026-12-29",
- "for_session": "2026-12-30",
+ "generated_at_cairo": "2026-12-30 20:07",
+ "as_of_bar": "2026-12-30",
+ "for_session": "2026-12-31",
  "universe_scored": 128,
  "threshold_ar": "اللي بيظهر هنا درجته ٣ من ٦ أو أكتر. الدرجة ٥ أو ٦ مفيش ولا سهم فيها النهاردة.",
  "counts": {
   "score6": 0,
   "score5": 0,
-  "score4": 2,
-  "score3": 7,
-  "score_below3": 119
+  "score4": 1,
+  "score3": 3,
+  "score_below3": 124
  },
  "base_rate_all_pct": 0.41,
  "base_rate_2022_2026_pct": 0.74,
@@ -58,14 +58,14 @@
    "rate_all_pct": 4.06,
    "lift_all": 9.81,
    "rate_2022_2026_pct": 5.35,
-   "lift_2022_2026": 7.22
+   "lift_2022_2026": 7.23
   },
   {
    "score": 6,
    "rate_all_pct": 7.12,
-   "lift_all": 17.19,
+   "lift_all": 17.2,
    "rate_2022_2026_pct": 7.51,
-   "lift_2022_2026": 10.14
+   "lift_2022_2026": 10.15
   }
  ],
  "score_columns_ar": [
@@ -89,27 +89,6 @@
  "rows": [
   {
    "rank": 1,
-   "ticker": "TAQA",
-   "name": "Taqa Arabia",
-   "score": 4,
-   "flags_ar": [
-    "حركة اليوم ≥ ٣٪",
-    "اتساع المدى > ٢×",
-    "بناء السيولة ≥ ٢×",
-    "فوق متوسط ٢٠ جلسة بـ٣٪ أو أكتر"
-   ],
-   "flags_count": 4,
-   "move_pct": 3.17,
-   "value_multiple": 7.1,
-   "vs_60d_high_pct": -23.2,
-   "vs_ma20_pct": 3.8,
-   "pos_52w_pct": 27.0,
-   "rate_all_pct": 1.88,
-   "rate_2022_2026_pct": 2.7,
-   "ambiguous": false
-  },
-  {
-   "rank": 2,
    "ticker": "COSG",
    "name": "Cairo Oils & Soap",
    "score": 4,
@@ -120,117 +99,17 @@
     "فوق متوسط ٢٠ جلسة بـ٣٪ أو أكتر"
    ],
    "flags_count": 4,
-   "move_pct": 1.67,
-   "value_multiple": 11.0,
-   "vs_60d_high_pct": 1.7,
-   "vs_ma20_pct": 30.2,
+   "move_pct": 0.0,
+   "value_multiple": 8.2,
+   "vs_60d_high_pct": 0.0,
+   "vs_ma20_pct": 28.2,
    "pos_52w_pct": 86.0,
    "rate_all_pct": 1.88,
    "rate_2022_2026_pct": 2.7,
    "ambiguous": true
   },
   {
-   "rank": 3,
-   "ticker": "LUTS",
-   "name": "Lotus For Agricultural Investments And Development",
-   "score": 3,
-   "flags_ar": [
-    "حركة اليوم ≥ ٣٪",
-    "اتساع المدى > ٢×",
-    "فوق متوسط ٢٠ جلسة بـ٣٪ أو أكتر"
-   ],
-   "flags_count": 3,
-   "move_pct": 14.2,
-   "value_multiple": 4.4,
-   "vs_60d_high_pct": -38.6,
-   "vs_ma20_pct": 4.1,
-   "pos_52w_pct": 35.0,
-   "rate_all_pct": 0.88,
-   "rate_2022_2026_pct": 1.35,
-   "ambiguous": false
-  },
-  {
-   "rank": 4,
-   "ticker": "AREH",
-   "name": "Egyptian Real Estate Group",
-   "score": 3,
-   "flags_ar": [
-    "حركة اليوم ≥ ٣٪",
-    "انفجار سابق في ٦٠ جلسة",
-    "فوق متوسط ٢٠ جلسة بـ٣٪ أو أكتر"
-   ],
-   "flags_count": 3,
-   "move_pct": 7.89,
-   "value_multiple": 3.6,
-   "vs_60d_high_pct": -6.8,
-   "vs_ma20_pct": 13.4,
-   "pos_52w_pct": 37.0,
-   "rate_all_pct": 0.88,
-   "rate_2022_2026_pct": 1.35,
-   "ambiguous": true
-  },
-  {
-   "rank": 5,
-   "ticker": "KABO",
-   "name": "El Nasr Clothes & Textiles (Kabo)",
-   "score": 3,
-   "flags_ar": [
-    "حركة اليوم ≥ ٣٪",
-    "عند قمة ٦٠ جلسة",
-    "فوق متوسط ٢٠ جلسة بـ٣٪ أو أكتر"
-   ],
-   "flags_count": 3,
-   "move_pct": 5.69,
-   "value_multiple": 2.7,
-   "vs_60d_high_pct": 2.0,
-   "vs_ma20_pct": 21.0,
-   "pos_52w_pct": 85.0,
-   "rate_all_pct": 0.88,
-   "rate_2022_2026_pct": 1.35,
-   "ambiguous": false
-  },
-  {
-   "rank": 6,
-   "ticker": "ICFC",
-   "name": "International Company For Fertilizers & Chemicals",
-   "score": 3,
-   "flags_ar": [
-    "حركة اليوم ≥ ٣٪",
-    "عند قمة ٦٠ جلسة",
-    "فوق متوسط ٢٠ جلسة بـ٣٪ أو أكتر"
-   ],
-   "flags_count": 3,
-   "move_pct": 5.5,
-   "value_multiple": 3.9,
-   "vs_60d_high_pct": 1.7,
-   "vs_ma20_pct": 7.9,
-   "pos_52w_pct": 100.0,
-   "rate_all_pct": 0.88,
-   "rate_2022_2026_pct": 1.35,
-   "ambiguous": false
-  },
-  {
-   "rank": 7,
-   "ticker": "NCCW",
-   "name": "Nasr Company for Civil Works",
-   "score": 3,
-   "flags_ar": [
-    "حركة اليوم ≥ ٣٪",
-    "اتساع المدى > ٢×",
-    "فوق متوسط ٢٠ جلسة بـ٣٪ أو أكتر"
-   ],
-   "flags_count": 3,
-   "move_pct": 4.88,
-   "value_multiple": 7.7,
-   "vs_60d_high_pct": -22.4,
-   "vs_ma20_pct": 3.9,
-   "pos_52w_pct": 39.0,
-   "rate_all_pct": 0.88,
-   "rate_2022_2026_pct": 1.35,
-   "ambiguous": true
-  },
-  {
-   "rank": 8,
+   "rank": 2,
    "ticker": "TWSA",
    "name": "TAWASOA For Factoring",
    "score": 3,
@@ -240,17 +119,37 @@
     "فوق متوسط ٢٠ جلسة بـ٣٪ أو أكتر"
    ],
    "flags_count": 3,
-   "move_pct": -0.12,
-   "value_multiple": 0.9,
-   "vs_60d_high_pct": -0.1,
-   "vs_ma20_pct": 23.6,
+   "move_pct": 1.84,
+   "value_multiple": 1.4,
+   "vs_60d_high_pct": 1.7,
+   "vs_ma20_pct": 23.7,
    "pos_52w_pct": 100.0,
    "rate_all_pct": 0.88,
    "rate_2022_2026_pct": 1.35,
    "ambiguous": false
   },
   {
-   "rank": 9,
+   "rank": 3,
+   "ticker": "KABO",
+   "name": "El Nasr Clothes & Textiles (Kabo)",
+   "score": 3,
+   "flags_ar": [
+    "عند قمة ٦٠ جلسة",
+    "بناء السيولة ≥ ٢×",
+    "فوق متوسط ٢٠ جلسة بـ٣٪ أو أكتر"
+   ],
+   "flags_count": 3,
+   "move_pct": 0.65,
+   "value_multiple": 3.1,
+   "vs_60d_high_pct": 0.6,
+   "vs_ma20_pct": 20.9,
+   "pos_52w_pct": 86.0,
+   "rate_all_pct": 0.88,
+   "rate_2022_2026_pct": 1.35,
+   "ambiguous": false
+  },
+  {
+   "rank": 4,
    "ticker": "SNFC",
    "name": "Sharkia National Food",
    "score": 3,
@@ -260,11 +159,11 @@
     "فوق متوسط ٢٠ جلسة بـ٣٪ أو أكتر"
    ],
    "flags_count": 3,
-   "move_pct": -0.84,
-   "value_multiple": 1.9,
-   "vs_60d_high_pct": -4.3,
-   "vs_ma20_pct": 7.5,
-   "pos_52w_pct": 86.0,
+   "move_pct": -0.85,
+   "value_multiple": 1.5,
+   "vs_60d_high_pct": -5.2,
+   "vs_ma20_pct": 5.8,
+   "pos_52w_pct": 84.0,
    "rate_all_pct": 0.88,
    "rate_2022_2026_pct": 1.35,
    "ambiguous": false
