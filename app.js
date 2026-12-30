@@ -1629,6 +1629,12 @@
       head.appendChild(el('span', 'bh-name', v.blk.label));
       head.appendChild(el('span', 'bh-pos', 'تبويب ' + (k + 1) + ' من ' + total));
     });
+    BLOCKS.forEach(function (b) {
+      b.pages.forEach(function (id) {
+        var sec = $(id);
+        if (sec && !sec.hidden) contentHost(sec);
+      });
+    });
     buildTopTabs();
     if (TAB_STATE.cur) showSection(TAB_STATE.cur, true);
   }
@@ -1917,7 +1923,9 @@
 
   function pagerItems(host, mode) {
     if (mode === 'children') {
-      return [].slice.call(host.children).filter(function (c) { return !(c.className + '').match(/pgbar/); });
+      return [].slice.call(host.children).filter(function (c) {
+        return !(c.className + '').match(/pgbar|blk-head|sec-body|sec-content/);
+      });
     }
     var rows = host.querySelectorAll('tbody tr');
     if (rows.length > 1) return [].slice.call(rows);
@@ -1967,11 +1975,26 @@
     setTimeout(function () { host.__applying = false; }, 150);
   }
 
+  function contentHost(sec) {
+    var body = sec.querySelector(':scope > .sec-body');
+    if (body) return body;
+    var wrap = sec.querySelector(':scope > .sec-content');
+    if (wrap) return wrap;
+    wrap = el('div', 'sec-content');
+    [].slice.call(sec.children).forEach(function (c) {
+      if ((c.className + '').match(/blk-head/)) return;
+      if (c.tagName === 'H2') return;
+      wrap.appendChild(c);
+    });
+    sec.appendChild(wrap);
+    return wrap;
+  }
+
   /* شبكة أمان: أي سكشن لسه فايض عن الشاشة → صفحات بعنصر واحد */
   function fitSection(sec) {
     if (!sec || sec.hidden) return;
     if (sec.scrollHeight - sec.clientHeight <= 4) return;
-    var host = sec.querySelector('.sec-body') || sec;
+    var host = contentHost(sec);
     if (host.getAttribute('data-fit') === '1') return;
     var kids = [].slice.call(host.children).filter(function (c) {
       return !(c.className + '').match(/pgbar|blk-head|sec-body/);
