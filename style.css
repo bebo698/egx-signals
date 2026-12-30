@@ -828,7 +828,9 @@ main.wrap .card, main.wrap .buckets > *, main.wrap .hero .card, main.wrap .lesso
 main.wrap .lesson-chart { overflow: hidden; }
 
 @media (max-height: 540px) {
-  .lesson-chart img { max-height: 55vh; }
+  .lesson { display: flex; flex-direction: column; min-height: 0; }
+  .lesson-chart { flex: 1 1 auto; min-height: 0; display: flex; align-items: flex-start; justify-content: center; }
+  .lesson-chart img { max-height: 100%; max-width: 100%; width: auto; height: auto; }
   .lesson-top { padding: 4px 8px; }
   .lesson-case, .lesson-metric { font-size: 10.5px; margin: 2px 0; }
   .lesson-metric > div { padding: 4px 6px; }
