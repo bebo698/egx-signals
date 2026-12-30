@@ -47,6 +47,8 @@ def official_overlay():
     out = {}
     import glob
     for fn in sorted(glob.glob(os.path.join(ROOT, 'official*.json'))):
+        if '_log' in os.path.basename(fn):      # ملفات السجل مش سلاسل أسعار
+            continue
         d = load_json(fn, {}) or {}
         if isinstance(d, dict):
             out.update(d)

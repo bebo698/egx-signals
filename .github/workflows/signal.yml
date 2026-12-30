@@ -59,7 +59,7 @@ jobs:
       - name: فك ملفات المصدر
         if: steps.gate.outputs.mode != 'skip'
         run: |
-          for f in officialN prices7 prices6 officialN_log; do
+          for f in officialN prices7 prices6; do
             if [ -f "$f.json.gz" ]; then gunzip -c "$f.json.gz" > "$f.json"; fi
           done
           ls -lh officialN.json prices7.json prices6.json 2>&1 | tee -a /tmp/run.log
