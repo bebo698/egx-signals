@@ -2597,7 +2597,7 @@
       var tr = el('tr');
       tr.appendChild(el('td', 'name', label));
       tr.appendChild(el('td', 'num', o.n != null ? i(o.n) : (o.signals != null ? i(o.signals) : '—')));
-      var w = o[winKey || 'win_pct'];
+      var w = (o.win_pct != null) ? o.win_pct : o[winKey || 'win'];
       tr.appendChild(el('td', 'num', w != null ? n(w, 1) + '٪' : '—'));
       tr.appendChild(el('td', 'num', o.R != null ? (o.R > 0 ? '+' : '') + n(o.R, 3) : '—'));
       tr.appendChild(el('td', 'num', o.t != null ? n(o.t, 2) : '—'));
