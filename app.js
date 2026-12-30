@@ -1797,6 +1797,7 @@
       if ($('lessons-note')) rich($('lessons-note'), 'كل درس: شارت الحالة، أرقام القياس، والنص التحليلي. الأوامر — لما تكون موجودة — محسوبة بقاعدة النموذج، مش أوامر اتنفذت.');
       structureHeads();
       initPagers();
+      setTimeout(fitVisibleSection, 80);
     });
   }
 
@@ -1879,6 +1880,7 @@
       });
     }
     buildSubnav();
+    setTimeout(fitVisibleSection, 40);
     if (!noHash) {
       try { history.replaceState(null, '', '#' + id); } catch (e) {}
       var sec = target;
@@ -1906,15 +1908,17 @@
 
   /* ---------- صفحات جوه التبويب: مفيش سكرول ---------- */
   var PAGERS = [
-    { host: 'live-body', per: 4 },
-    { host: 'profile-body', per: 2 },
-    { host: 'spikec', per: 3 },
-    { host: 'watch', per: 2 },
-    { host: 'history', per: 3 },
+    { host: 'live-body', per: 6 },
+    { host: 'profile-body', per: 1, mode: 'children' },
+    { host: 'spikec', per: 6 },
+    { host: 'watch', per: 3 },
+    { host: 'history', per: 5 },
     { host: 'spike', per: 1 },
-    { host: 'review', per: 3 },
+    { host: 'review', per: 5 },
     { host: 'lessons', per: 1 },
-    { host: 'eval', per: 3 }
+    { host: 'eval', per: 4 },
+    { host: 'buckets', per: 2 },
+    { host: 'rule-conditions', per: 3 }
   ];
 
   function pagerItems(host, mode) {
