@@ -55,6 +55,33 @@ jobs:
           fi
           cat "$GITHUB_OUTPUT"
 
+      # ملفات المصدر بتوصل مضغوطة عشان الريبو ما يتضخمش — بتتفك هنا في الجذر قبل أي حاجة
+      - name: فك ملفات المصدر
+        if: steps.gate.outputs.mode != 'skip'
+        run: |
+          for f in officialN prices7 prices6 officialN_log; do
+            if [ -f "$f.json.gz" ]; then gunzip -c "$f.json.gz" > "$f.json"; fi
+          done
+          ls -lh officialN.json prices7.json prices6.json 2>&1 | tee -a /tmp/run.log
+
+      # المحرك اليومي: شمعة الجلسة (بحاجز وقت) → الكارت + prices_merged → قبل الاختراق → البحث
+      # TZ=Africa/Cairo عشان الحاجز الزمني يقارن بساعة القاهرة مش UTC.
+      # continue-on-error + exit 0: فشله مايكسرش تشغيل المحرك اللي بعده.
+      - name: المحرك اليومي
+        if: steps.gate.outputs.mode == 'daily'
+        continue-on-error: true
+        env:
+          TZ: Africa/Cairo
+        run: |
+          cp -f prices_merged.json /tmp/pm_before.json 2>/dev/null || true
+          python3 run_nightly.py 2>&1 | tee -a /tmp/run.log || true
+          python3 scripts/check_prices_shrink.py 2>&1 | tee -a /tmp/run.log || true
+          cp -f card_rows.json data/card_rows.json 2>/dev/null || true
+          cp -f prebreak_candidates.json data/prebreak_candidates.json 2>/dev/null || true
+          cp -f spike_research.json data/spike_research.json 2>/dev/null || true
+          cp -f corporate_events.json data/corporate_events.json 2>/dev/null || true
+          exit 0
+
       - name: تشغيل المحرك
         id: engine
         if: steps.gate.outputs.mode != 'skip'
@@ -157,7 +184,7 @@ jobs:
           cat data/run_marker.json
           git config user.name "bebo698"
           git config user.email "bebo698@users.noreply.github.com"
-          git add data/run_marker.json data/last_run.json
+          git add data/run_marker.json data/last_run.json card_rows.json prices6.json eac_today.json data/card_rows.json
           if git diff --cached --quiet; then echo "مفيش تغيير"; exit 0; fi
           git commit -q -m "signal: run $(date -u +%Y-%m-%dT%H:%MZ) [${{ github.event_name }}]"
           git push origin HEAD:main

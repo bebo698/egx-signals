@@ -6,7 +6,7 @@ set -uo pipefail
 note() { python3 scripts/note_publish_path.py "$*" >/dev/null 2>&1 || true; echo "$*"; }
 
 MODE="${MODE:-unknown}"
-FILES="live.json last_run.json signal.json history.json review_v7.json spike_research.json spike_candidates.json lessons.json"
+FILES="live.json last_run.json signal.json history.json review_v7.json spike_research.json spike_candidates.json lessons.json card_rows.json corporate_events.json"
 
 repo_ok=0
 if [ -n "${DATA_REPO_TOKEN:-}" ]; then
@@ -17,6 +17,17 @@ if [ -n "${DATA_REPO_TOKEN:-}" ]; then
       [ -f "data/$f" ] && [ "$f" != "last_run.json" ] && cp "data/$f" "/tmp/datarepo/$f"
     done
     if [ -d data/lessons ]; then cp data/lessons/*.png /tmp/datarepo/lessons/ 2>/dev/null || true; fi
+    # prebreak_candidates.json بيتدمج جوه spike_candidates.json كمفتاح prebreak — ملف واحد مش ملفين
+    if [ -f data/prebreak_candidates.json ] && [ -f /tmp/datarepo/spike_candidates.json ]; then
+      python3 - <<'PYMERGE'
+import json
+sc = json.load(open('/tmp/datarepo/spike_candidates.json', encoding='utf-8'))
+pb = json.load(open('data/prebreak_candidates.json', encoding='utf-8'))
+sc['prebreak'] = pb
+json.dump(sc, open('/tmp/datarepo/spike_candidates.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+print('merged prebreak into spike_candidates.json')
+PYMERGE
+    fi
     note "DATA PATH: data-repo (محاولة النشر)"
     cp data/last_run.json /tmp/datarepo/last_run.json 2>/dev/null || true
     (
