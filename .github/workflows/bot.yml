@@ -1,0 +1,44 @@
+name: egx-signals bot
+
+# بيشتغل من نفسه: كل جولة ٥ ساعات و٢٥ دقيقة، وفي آخرها بيعمل dispatch لجولة جديدة.
+# الـcron شبكة أمان لو الـdispatch فشل (مثلاً GITHUB_TOKEN مقفول للقراءة بس).
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 */6 * * *"
+
+# نسخة واحدة بس في نفس الوقت — الجديدة تستنى في الطابور (مش تقتل القديمة).
+# كمان تليجرام بيرفض اتنين getUpdates مع بعض (409).
+concurrency:
+  group: egx-signals-bot
+  cancel-in-progress: false
+
+permissions:
+  actions: write   # عشان يقدر يعيد تشغيل نفسه
+  contents: read
+
+jobs:
+  poll:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350        # أقصى مدة للجوب ٦ ساعات، واللوب ٥:٢٥
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: تأكد إن المحرك بيتحمّل
+        run: python3 -c "import bot.reply; print('reply engine ok')"
+
+      - name: long polling
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BOT_MAX_RUNTIME_S: "19500"   # 5 ساعات و٢٥ دقيقة
+          BOT_POLL_TIMEOUT: "50"
+          BOT_DISPATCH_BEFORE: "180"   # يجدد قبل الخروج بـ٣ دقايق
+          BOT_WORKFLOW: "bot.yml"
+          BOT_REF: ${{ github.ref_name }}
+        run: python3 bot/poll.py
