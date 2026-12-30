@@ -2084,7 +2084,7 @@
   }
 
   function repaginateSection(sec) {
-    if (!sec) return;
+    return;
     PAGERS.forEach(function (p) {
       var host = pagerHost(p);
       if (!host || !sec.contains(host)) return;
@@ -2094,6 +2094,8 @@
   }
 
   function initPagers() {
+    /* الصفحة بقت بتسكرول عادي — مفيش تقسيم لصفحات ولا شريط تنقل */
+    return;
     PAGERS.forEach(function (p) {
       var host = pagerHost(p);
       if (!host) return;

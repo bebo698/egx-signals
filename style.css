@@ -846,3 +846,23 @@ main.wrap .lesson-chart { overflow: hidden; }
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .bucket .bucket-open { display: none !important; }
 }
+
+
+/* ---------- صفحة عادية بتسكرول: مفيش قفل ارتفاع ولا قص ولا صفحات ---------- */
+html, body { height: auto !important; max-height: none !important; overflow-x: hidden !important; overflow-y: auto !important; }
+main.wrap {
+  height: auto !important; max-height: none !important; min-height: 0 !important;
+  overflow: visible !important; display: block !important;
+}
+main.wrap > section, main.wrap > section.card {
+  height: auto !important; max-height: none !important; min-height: 0 !important;
+  overflow: visible !important; display: block !important; flex: none !important;
+}
+main.wrap > section > .sec-content {
+  height: auto !important; max-height: none !important; overflow: visible !important;
+}
+main.wrap > footer, main.wrap > .coverage { display: block !important; }
+.pgbar, .pager { display: none !important; }
+.lesson, .lesson-chart, .card { max-height: none !important; overflow: visible !important; }
+.lesson-chart img { max-height: 78vh !important; width: auto !important; }
+.buckets { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
