@@ -95,6 +95,19 @@ jobs:
           echo "run: mode=${{ steps.gate.outputs.mode }} $EXTRA"
           python3 scripts/run_signal.py --mode ${{ steps.gate.outputs.mode }} $EXTRA 2>&1 | tee /tmp/run.log
 
+      # وضع الجلسة: سعر لحظي + crossings + تنبيهات تليجرام — بيشتغل في كل تحريك جوه ساعة الجلسة،
+      # ومش بيتأثر بتقييد النشر اليومي، ومش بيكتب شمعة ولا بيلمس prices_merged أو card_rows.
+      - name: وضع الجلسة (سعر لحظي + تنبيهات)
+        if: always()
+        continue-on-error: true
+        env:
+          TZ: Africa/Cairo
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          python3 scripts/run_signal.py --mode intraday 2>&1 | tee -a /tmp/run.log || true
+          python3 scripts/intraday_alerts.py 2>&1 | tee -a /tmp/run.log || true
+          exit 0
+
       - name: مطابقة card_rows.json المولّد مع المرجع
         if: steps.gate.outputs.mode != 'skip'
         run: |

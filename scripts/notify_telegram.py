@@ -18,7 +18,7 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIVE = os.path.join(ROOT, 'data', 'live.json')
-SITE = 'https://egx-signals-nu.vercel.app/'
+SITE = 'https://bebo698.github.io/egx-signals/'
 API = 'https://api.telegram.org/bot%s/%s'
 
 
