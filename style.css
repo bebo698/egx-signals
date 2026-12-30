@@ -856,7 +856,7 @@ main.wrap {
 }
 main.wrap > section, main.wrap > section.card {
   height: auto !important; max-height: none !important; min-height: 0 !important;
-  overflow: visible !important; display: block !important; flex: none !important;
+  overflow: visible !important; flex: none !important;
 }
 main.wrap > section > .sec-content {
   height: auto !important; max-height: none !important; overflow: visible !important;
