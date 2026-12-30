@@ -52,10 +52,17 @@ def main():
         sent['keys'][key] = True
         return True
 
+    # التنبيهات للأسهم اللي تهم بس: مرشحي الجلسة (لهم مستوى) وأسهم جلسة اليوم وتحت المراقبة.
+    # الـ128 سهم كلهم بيتحدّث سعرهم على الصفحة، بس مش كلهم يستاهلوا رسالة.
+    def matters(it):
+        if it.get('level') is not None:
+            return True
+        return it.get('kind') in ('session', 'watch')
+
     for it in items:
         t = it.get('ticker')
         px = it.get('last_price') or it.get('px')
-        if not t or not px:
+        if not t or not px or not matters(it):
             continue
         prev = state['px'].get(t)
         if prev:
@@ -91,7 +98,10 @@ def main():
         return 0
     qt = ps.get('quote_time') or ''
     head = 'تنبيه جلسة %s' % (qt or sess)
-    text = head + '\n' + '\n'.join('• ' + m for m in msgs)
+    show = msgs[:8]
+    text = head + '\n' + '\n'.join('• ' + m for m in show)
+    if len(msgs) > len(show):
+        text += '\n… و%d تنبيه كمان' % (len(msgs) - len(show))
     ok, note = send(token, chat, text)
     print('intraday_alerts: %d تنبيه · send=%s · %s' % (len(msgs), ok, note))
     return 0
