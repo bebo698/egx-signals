@@ -1881,7 +1881,7 @@
     if (!sub) return;
     sub.textContent = '';
     var secs = sectionsOf(TAB_STATE.block);
-    if (secs.length < 2) { sub.hidden = true; return; }
+    if (compactChrome() || secs.length < 2) { sub.hidden = true; return; }
     sub.hidden = false;
     secs.forEach(function (sec) {
       var a = el('a', 'sub-chip', TAB_LABELS[sec.id] || sec.id);
@@ -1949,8 +1949,8 @@
 
   /* ---------- صفحات جوه التبويب: مفيش سكرول ---------- */
   var PAGERS = [
-    { host: 'live-body', per: 2 },
-    { host: 'profile-body', per: 2 },
+    { host: 'live-body', per: 1 },
+    { host: 'profile-body', per: 1 },
     { host: 'spikec', per: 3 },
     { host: 'watch', per: 2 },
     { host: 'history', per: 3 },
