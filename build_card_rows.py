@@ -52,6 +52,7 @@ def load_inputs(prices_path):
     off_files, covered = [], 0
     merged = dict(base)
     longer = []
+    newest = {}          # أحدث شمعة لكل سهم في ملفات prices* — مصدر الإلحاق
     for f in sorted(os.listdir(base_dir)):
         if not (f.startswith('prices') and f.endswith('.json')):
             continue
@@ -67,6 +68,8 @@ def load_inputs(prices_path):
             first = bars[0]
             if not (isinstance(first, list) and len(first) >= 6 and isinstance(first[0], str)):
                 continue
+            if t not in newest or bars[-1][0] > newest[t][-1][0]:
+                newest[t] = bars
             if (bars[-1][0], len(bars)) > (merged[t][-1][0], len(merged[t])):
                 merged[t] = bars
                 longer.append((t, f, len(bars)))
@@ -92,18 +95,32 @@ def load_inputs(prices_path):
     # إلحاق الشمعات الأحدث من prices6 لو السلسلة المصححة أقدم — بشرط تطابق المستوى
     appended = 0
     for t, bars in list(merged.items()):
-        newer = base.get(t)
+        newer = newest.get(t) or base.get(t)
         if not newer or newer[-1][0] <= bars[-1][0]:
             continue
         common = {r[0]: r[4] for r in newer}
         last_official = bars[-1]
-        ref = common.get(last_official[0])
-        if not ref or not last_official[4]:
+        # نقطة التحقق = أحدث تاريخ مشترك بين السلسلتين (مش بالضرورة آخر شمعة رسمية —
+        # ممكن تكون فاتت جلسة في المصدر اليومي، والرسمي هو اللي شايلها).
+        ref_day = last_official[0] if last_official[0] in common else None
+        if ref_day is None:
+            shared = [d for d in common if d <= last_official[0] and d in {r[0] for r in bars}]
+            ref_day = max(shared) if shared else None
+        ref = common.get(ref_day) if ref_day else None
+        off_ref = next((r[4] for r in bars if r[0] == ref_day), None) if ref_day else None
+        if not ref or not off_ref:
             continue
-        if abs(ref / last_official[4] - 1) > 0.01:      # المستوى مختلف — منلحقش
+        # سماحية المستوى: ٢٫٥٪ مش ١٪ — في الأسهم الرخيصة فرق تِك واحد (٠٫٠٠٥ على ٠٫٣٣)
+        # بيساوي ١٫٥٪، وكان بيمنع إلحاق شمعة اليوم. القفزة الميكانيكية بتتمسك بالحاجز اللي تحت (١٢٪).
+        if abs(ref / off_ref - 1) > 0.025:              # المستوى مختلف — منلحقش
             continue
         add = [r for r in newer if r[0] > last_official[0]]
         if not add or len(add) > 10:
+            continue
+        # حماية من قفزة ميكانيكية (سبلت/حقوق) في الشمعات الملحقة
+        _seq = [last_official] + add
+        if any(_seq[k][4] and _seq[k-1][4] and abs(_seq[k][4] / _seq[k-1][4] - 1) > 0.12
+               for k in range(1, len(_seq))):
             continue
         merged[t] = bars + add
         appended += 1
