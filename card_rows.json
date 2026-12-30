@@ -19,7 +19,7 @@
   "quote_time": "14:30",
   "kind": "close",
   "label_ar": "إغلاق ٢٩ ديسمبر ٢٠٢٦ · ١٤:٣٠ — مش سعر لحظي",
-  "generated_at": "2026-12-30T13:19:51",
+  "generated_at": "2026-12-30T13:22:48",
   "in_session": true,
   "rule_ar": "وقت السعر هو وقته هو (١٤:٣٠ إغلاق الجلسة) — مش وقت ما الشغل شاف الرقم"
  },
@@ -2974,7 +2974,7 @@
    "quote_time": "14:30",
    "kind": "close",
    "label_ar": "إغلاق ٢٩ ديسمبر ٢٠٢٦ · ١٤:٣٠ — مش سعر لحظي",
-   "generated_at": "2026-12-30T13:19:51",
+   "generated_at": "2026-12-30T13:22:48",
    "in_session": true,
    "rule_ar": "وقت السعر هو وقته هو (١٤:٣٠ إغلاق الجلسة) — مش وقت ما الشغل شاف الرقم"
   }
@@ -4198,7 +4198,7 @@
    "last_price_at": "2026-12-29T14:30:00+02:00",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق ٢٩ ديسمبر ٢٠٢٦ · ١٤:٣٠ — مش سعر لحظي",
-   "last_price_generated_at": "2026-12-30T13:19:51"
+   "last_price_generated_at": "2026-12-30T13:22:48"
   },
   {
    "ticker": "AIFI",
@@ -4232,7 +4232,7 @@
    "last_price_at": "2026-12-29T14:30:00+02:00",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق ٢٩ ديسمبر ٢٠٢٦ · ١٤:٣٠ — مش سعر لحظي",
-   "last_price_generated_at": "2026-12-30T13:19:51"
+   "last_price_generated_at": "2026-12-30T13:22:48"
   }
  ],
  "watch": {
