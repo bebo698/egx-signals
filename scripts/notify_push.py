@@ -92,6 +92,9 @@ def post(payload):
     data = json.dumps(payload, ensure_ascii=False).encode('utf-8')
     req = urllib.request.Request(ENDPOINT, data=data, method='POST')
     req.add_header('Content-Type', 'application/json; charset=utf-8')
+    # الـendpoint بيقول في رسالة الخطأ إن اسم الهيدر X-Bebo-Key — بنبعت الاتنين
+    # (التاني زي ما كان متفق عليه) عشان أي نسخة من السيرفر تلاقي اللي بتدور عليه.
+    req.add_header('X-Bebo-Key', KEY)
     req.add_header('X-Bebo-Push-Key', KEY)
     try:
         with urllib.request.urlopen(req, timeout=25) as r:
