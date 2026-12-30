@@ -18,9 +18,9 @@
   "quote_at": "2026-12-29T14:30:00+02:00",
   "quote_time": "14:30",
   "kind": "close",
-  "label_ar": "إغلاق ٢٩ ديسمبر ٢٠٢٦ · ١٤:٣٠",
-  "generated_at": "2026-12-29T18:52:58",
-  "in_session": false,
+  "label_ar": "إغلاق ٢٩ ديسمبر ٢٠٢٦ · ١٤:٣٠ — مش سعر لحظي",
+  "generated_at": "2026-12-30T11:05:43",
+  "in_session": true,
   "rule_ar": "وقت السعر هو وقته هو (١٤:٣٠ إغلاق الجلسة) — مش وقت ما الشغل شاف الرقم"
  },
  "funnel": {
@@ -70,7 +70,8 @@
      "failed_filter": null,
      "failed_filters": [],
      "exec_failed_filters": [],
-     "reason_ar": "قفل 30.490 فوق قمة 29.980 بـ+١٫٧٪ · فوليوم ٢٫٤٣× · سيولة ٢٧٫٢M"
+     "pattern_failed_filters": [],
+     "reason_ar": "قفل 30.490 فوق قمة 29.980 بـ+١٫٧٪ · فوليوم ٢٫٤٣× (متوسط ٢٠ شامل الجلسة) · سيولة ٢٧٫٢M"
     },
     {
      "ticker": "AIFI",
@@ -89,7 +90,8 @@
      "failed_filter": null,
      "failed_filters": [],
      "exec_failed_filters": [],
-     "reason_ar": "قفل 2.870 فوق قمة 2.840 بـ+١٫١٪ · فوليوم ٢٫٠٥× · سيولة ٢٤٫٤M"
+     "pattern_failed_filters": [],
+     "reason_ar": "قفل 2.870 فوق قمة 2.840 بـ+١٫١٪ · فوليوم ٢٫٠٥× (متوسط ٢٠ شامل الجلسة) · سيولة ٢٤٫٤M"
     }
    ],
    "watch": [
@@ -108,7 +110,8 @@
      "failed_filter": null,
      "failed_filters": [],
      "exec_failed_filters": [],
-     "reason_ar": "بعيد ١٠٫٨٪ تحت القمة · فوليوم ١٫١٣× · محتاج +١٢٫١٪ للوصول للمستوى 143.510"
+     "pattern_failed_filters": [],
+     "reason_ar": "بعيد ١٠٫٨٪ تحت القمة · فوليوم ١٫١٣× (متوسط ٢٠ شامل الجلسة) · محتاج +١٢٫١٪ للوصول للمستوى 143.510"
     },
     {
      "ticker": "ALCN",
@@ -125,7 +128,8 @@
      "failed_filter": null,
      "failed_filters": [],
      "exec_failed_filters": [],
-     "reason_ar": "بعيد ١٣٫٧٪ تحت القمة · فوليوم ٣٫٥١× · محتاج +١٥٫٩٪ للوصول للمستوى 35.070"
+     "pattern_failed_filters": [],
+     "reason_ar": "بعيد ١٣٫٧٪ تحت القمة · فوليوم ٣٫٥١× (متوسط ٢٠ شامل الجلسة) · محتاج +١٥٫٩٪ للوصول للمستوى 35.070"
     },
     {
      "ticker": "KABO",
@@ -142,7 +146,8 @@
      "failed_filter": null,
      "failed_filters": [],
      "exec_failed_filters": [],
-     "reason_ar": "بعيد ٧٫١٪ تحت القمة · فوليوم ١٫٧٤× · محتاج +٧٫٦٪ للوصول للمستوى 10.000"
+     "pattern_failed_filters": [],
+     "reason_ar": "بعيد ٧٫١٪ تحت القمة · فوليوم ١٫٧٤× (متوسط ٢٠ شامل الجلسة) · محتاج +٧٫٦٪ للوصول للمستوى 10.000"
     },
     {
      "ticker": "COSG",
@@ -159,7 +164,8 @@
      "failed_filter": null,
      "failed_filters": [],
      "exec_failed_filters": [],
-     "reason_ar": "بعيد ٥٫٧٪ تحت القمة · فوليوم ١٫٩٨× · محتاج +٦٫٠٪ للوصول للمستوى 1.940"
+     "pattern_failed_filters": [],
+     "reason_ar": "بعيد ٥٫٧٪ تحت القمة · فوليوم ١٫٩٨× (متوسط ٢٠ شامل الجلسة) · محتاج +٦٫٠٪ للوصول للمستوى 1.940"
     },
     {
      "ticker": "ARAB",
@@ -176,7 +182,8 @@
      "failed_filter": null,
      "failed_filters": [],
      "exec_failed_filters": [],
-     "reason_ar": "بعيد ٢٫٧٪ تحت القمة · فوليوم ١٫٤٩× · محتاج +٢٫٧٪ للوصول للمستوى 0.300"
+     "pattern_failed_filters": [],
+     "reason_ar": "بعيد ٢٫٧٪ تحت القمة · فوليوم ١٫٤٩× (متوسط ٢٠ شامل الجلسة) · محتاج +٢٫٧٪ للوصول للمستوى 0.300"
     }
    ],
    "no_pattern": [
@@ -195,7 +202,11 @@
      "failed_filter": null,
      "failed_filters": [],
      "exec_failed_filters": [],
-     "reason_ar": "عدّى التنفيذ · فوليوم ١٫٣١× أقل من ١٫٥× · بعيد ٣٣٫٠٪ عن القمة"
+     "pattern_failed_filters": [
+      "pattern_above_52w",
+      "pattern_volume"
+     ],
+     "reason_ar": "عدّى التنفيذ · مش فوق أعلى إغلاق ٢٥٢ (446.000) — بعيد ٣٣٫٠٪ · فوليوم ١٫٣١× أقل من ١٫٥× (متوسط ٢٠ شامل الجلسة)"
     },
     {
      "ticker": "ARCC",
@@ -212,7 +223,11 @@
      "failed_filter": null,
      "failed_filters": [],
      "exec_failed_filters": [],
-     "reason_ar": "عدّى التنفيذ · فوليوم ٠٫٥٣× أقل من ١٫٥× · بعيد ٣١٫١٪ عن القمة"
+     "pattern_failed_filters": [
+      "pattern_above_52w",
+      "pattern_volume"
+     ],
+     "reason_ar": "عدّى التنفيذ · مش فوق أعلى إغلاق ٢٥٢ (80.850) — بعيد ٣١٫١٪ · فوليوم ٠٫٥٣× أقل من ١٫٥× (متوسط ٢٠ شامل الجلسة)"
     },
     {
      "ticker": "MPRC",
@@ -229,7 +244,11 @@
      "failed_filter": null,
      "failed_filters": [],
      "exec_failed_filters": [],
-     "reason_ar": "عدّى التنفيذ · فوليوم ١٫٢٠× أقل من ١٫٥× · بعيد ٣٠٫٨٪ عن القمة"
+     "pattern_failed_filters": [
+      "pattern_above_52w",
+      "pattern_volume"
+     ],
+     "reason_ar": "عدّى التنفيذ · مش فوق أعلى إغلاق ٢٥٢ (43.450) — بعيد ٣٠٫٨٪ · فوليوم ١٫٢٠× أقل من ١٫٥× (متوسط ٢٠ شامل الجلسة)"
     },
     {
      "ticker": "VLMRA",
@@ -246,7 +265,11 @@
      "failed_filter": null,
      "failed_filters": [],
      "exec_failed_filters": [],
-     "reason_ar": "عدّى التنفيذ · فوليوم ٠٫٤٠× أقل من ١٫٥× · بعيد ٢٩٫٨٪ عن القمة"
+     "pattern_failed_filters": [
+      "pattern_above_52w",
+      "pattern_volume"
+     ],
+     "reason_ar": "عدّى التنفيذ · مش فوق أعلى إغلاق ٢٥٢ (34.900) — بعيد ٢٩٫٨٪ · فوليوم ٠٫٤٠× أقل من ١٫٥× (متوسط ٢٠ شامل الجلسة)"
     },
     {
      "ticker": "JUFO",
@@ -263,7 +286,11 @@
      "failed_filter": null,
      "failed_filters": [],
      "exec_failed_filters": [],
-     "reason_ar": "عدّى التنفيذ · فوليوم ٠٫٧٩× أقل من ١٫٥× · بعيد ٢٤٫٨٪ عن القمة"
+     "pattern_failed_filters": [
+      "pattern_above_52w",
+      "pattern_volume"
+     ],
+     "reason_ar": "عدّى التنفيذ · مش فوق أعلى إغلاق ٢٥٢ (27.600) — بعيد ٢٤٫٨٪ · فوليوم ٠٫٧٩× أقل من ١٫٥× (متوسط ٢٠ شامل الجلسة)"
     },
     {
      "ticker": "GBCO",
@@ -280,7 +307,11 @@
      "failed_filter": null,
      "failed_filters": [],
      "exec_failed_filters": [],
-     "reason_ar": "عدّى التنفيذ · فوليوم ٠٫٥٥× أقل من ١٫٥× · بعيد ٤٢٫٠٪ عن القمة"
+     "pattern_failed_filters": [
+      "pattern_above_52w",
+      "pattern_volume"
+     ],
+     "reason_ar": "عدّى التنفيذ · مش فوق أعلى إغلاق ٢٥٢ (33.280) — بعيد ٤٢٫٠٪ · فوليوم ٠٫٥٥× أقل من ١٫٥× (متوسط ٢٠ شامل الجلسة)"
     },
     {
      "ticker": "FWRY",
@@ -297,7 +328,11 @@
      "failed_filter": null,
      "failed_filters": [],
      "exec_failed_filters": [],
-     "reason_ar": "عدّى التنفيذ · فوليوم ٠٫٥٢× أقل من ١٫٥× · بعيد ١٥٫٩٪ عن القمة"
+     "pattern_failed_filters": [
+      "pattern_above_52w",
+      "pattern_volume"
+     ],
+     "reason_ar": "عدّى التنفيذ · مش فوق أعلى إغلاق ٢٥٢ (21.250) — بعيد ١٥٫٩٪ · فوليوم ٠٫٥٢× أقل من ١٫٥× (متوسط ٢٠ شامل الجلسة)"
     },
     {
      "ticker": "TAQA",
@@ -314,7 +349,10 @@
      "failed_filter": null,
      "failed_filters": [],
      "exec_failed_filters": [],
-     "reason_ar": "عدّى التنفيذ · فوليوم ٣٫٦٤× أقل من ١٫٥× · بعيد ٢٣٫٢٪ عن القمة"
+     "pattern_failed_filters": [
+      "pattern_above_52w"
+     ],
+     "reason_ar": "عدّى التنفيذ · مش فوق أعلى إغلاق ٢٥٢ (17.800) — بعيد ٢٣٫٢٪"
     },
     {
      "ticker": "CLHO",
@@ -331,7 +369,11 @@
      "failed_filter": null,
      "failed_filters": [],
      "exec_failed_filters": [],
-     "reason_ar": "عدّى التنفيذ · فوليوم ١٫٠٥× أقل من ١٫٥× · بعيد ٢٦٫٠٪ عن القمة"
+     "pattern_failed_filters": [
+      "pattern_above_52w",
+      "pattern_volume"
+     ],
+     "reason_ar": "عدّى التنفيذ · مش فوق أعلى إغلاق ٢٥٢ (18.320) — بعيد ٢٦٫٠٪ · فوليوم ١٫٠٥× أقل من ١٫٥× (متوسط ٢٠ شامل الجلسة)"
     },
     {
      "ticker": "EXPA",
@@ -348,7 +390,11 @@
      "failed_filter": null,
      "failed_filters": [],
      "exec_failed_filters": [],
-     "reason_ar": "عدّى التنفيذ · فوليوم ٠٫٩١× أقل من ١٫٥× · بعيد ٢٠٫٠٪ عن القمة"
+     "pattern_failed_filters": [
+      "pattern_above_52w",
+      "pattern_volume"
+     ],
+     "reason_ar": "عدّى التنفيذ · مش فوق أعلى إغلاق ٢٥٢ (16.640) — بعيد ٢٠٫٠٪ · فوليوم ٠٫٩١× أقل من ١٫٥× (متوسط ٢٠ شامل الجلسة)"
     },
     {
      "ticker": "ORHD",
@@ -365,7 +411,11 @@
      "failed_filter": null,
      "failed_filters": [],
      "exec_failed_filters": [],
-     "reason_ar": "عدّى التنفيذ · فوليوم ٠٫٨٥× أقل من ١٫٥× · بعيد ٢٤٫٣٪ عن القمة"
+     "pattern_failed_filters": [
+      "pattern_above_52w",
+      "pattern_volume"
+     ],
+     "reason_ar": "عدّى التنفيذ · مش فوق أعلى إغلاق ٢٥٢ (13.560) — بعيد ٢٤٫٣٪ · فوليوم ٠٫٨٥× أقل من ١٫٥× (متوسط ٢٠ شامل الجلسة)"
     },
     {
      "ticker": "ISPH",
@@ -382,7 +432,11 @@
      "failed_filter": null,
      "failed_filters": [],
      "exec_failed_filters": [],
-     "reason_ar": "عدّى التنفيذ · فوليوم ٠٫٣١× أقل من ١٫٥× · بعيد ٣١٫٨٪ عن القمة"
+     "pattern_failed_filters": [
+      "pattern_above_52w",
+      "pattern_volume"
+     ],
+     "reason_ar": "عدّى التنفيذ · مش فوق أعلى إغلاق ٢٥٢ (14.110) — بعيد ٣١٫٨٪ · فوليوم ٠٫٣١× أقل من ١٫٥× (متوسط ٢٠ شامل الجلسة)"
     },
     {
      "ticker": "EGCH",
@@ -399,7 +453,11 @@
      "failed_filter": null,
      "failed_filters": [],
      "exec_failed_filters": [],
-     "reason_ar": "عدّى التنفيذ · فوليوم ٠٫٤٢× أقل من ١٫٥× · بعيد ٣٦٫٨٪ عن القمة"
+     "pattern_failed_filters": [
+      "pattern_above_52w",
+      "pattern_volume"
+     ],
+     "reason_ar": "عدّى التنفيذ · مش فوق أعلى إغلاق ٢٥٢ (15.200) — بعيد ٣٦٫٨٪ · فوليوم ٠٫٤٢× أقل من ١٫٥× (متوسط ٢٠ شامل الجلسة)"
     },
     {
      "ticker": "VALU",
@@ -416,7 +474,11 @@
      "failed_filter": null,
      "failed_filters": [],
      "exec_failed_filters": [],
-     "reason_ar": "عدّى التنفيذ · فوليوم ٠٫٦٤× أقل من ١٫٥× · بعيد ٣١٫٧٪ عن القمة"
+     "pattern_failed_filters": [
+      "pattern_above_52w",
+      "pattern_volume"
+     ],
+     "reason_ar": "عدّى التنفيذ · مش فوق أعلى إغلاق ٢٥٢ (12.890) — بعيد ٣١٫٧٪ · فوليوم ٠٫٦٤× أقل من ١٫٥× (متوسط ٢٠ شامل الجلسة)"
     },
     {
      "ticker": "SVCE",
@@ -433,7 +495,11 @@
      "failed_filter": null,
      "failed_filters": [],
      "exec_failed_filters": [],
-     "reason_ar": "عدّى التنفيذ · فوليوم ٠٫٥٨× أقل من ١٫٥× · بعيد ٣٤٫١٪ عن القمة"
+     "pattern_failed_filters": [
+      "pattern_above_52w",
+      "pattern_volume"
+     ],
+     "reason_ar": "عدّى التنفيذ · مش فوق أعلى إغلاق ٢٥٢ (13.120) — بعيد ٣٤٫١٪ · فوليوم ٠٫٥٨× أقل من ١٫٥× (متوسط ٢٠ شامل الجلسة)"
     },
     {
      "ticker": "PRDC",
@@ -450,7 +516,11 @@
      "failed_filter": null,
      "failed_filters": [],
      "exec_failed_filters": [],
-     "reason_ar": "عدّى التنفيذ · فوليوم ٠٫٣٨× أقل من ١٫٥× · بعيد ٣٧٫٠٪ عن القمة"
+     "pattern_failed_filters": [
+      "pattern_above_52w",
+      "pattern_volume"
+     ],
+     "reason_ar": "عدّى التنفيذ · مش فوق أعلى إغلاق ٢٥٢ (10.150) — بعيد ٣٧٫٠٪ · فوليوم ٠٫٣٨× أقل من ١٫٥× (متوسط ٢٠ شامل الجلسة)"
     },
     {
      "ticker": "POUL",
@@ -467,7 +537,11 @@
      "failed_filter": null,
      "failed_filters": [],
      "exec_failed_filters": [],
-     "reason_ar": "عدّى التنفيذ · فوليوم ٠٫٥٢× أقل من ١٫٥× · بعيد ٤١٫٣٪ عن القمة"
+     "pattern_failed_filters": [
+      "pattern_above_52w",
+      "pattern_volume"
+     ],
+     "reason_ar": "عدّى التنفيذ · مش فوق أعلى إغلاق ٢٥٢ (10.780) — بعيد ٤١٫٣٪ · فوليوم ٠٫٥٢× أقل من ١٫٥× (متوسط ٢٠ شامل الجلسة)"
     },
     {
      "ticker": "RAYA",
@@ -484,7 +558,11 @@
      "failed_filter": null,
      "failed_filters": [],
      "exec_failed_filters": [],
-     "reason_ar": "عدّى التنفيذ · فوليوم ٠٫٣٥× أقل من ١٫٥× · بعيد ٢٥٫٦٪ عن القمة"
+     "pattern_failed_filters": [
+      "pattern_above_52w",
+      "pattern_volume"
+     ],
+     "reason_ar": "عدّى التنفيذ · مش فوق أعلى إغلاق ٢٥٢ (8.290) — بعيد ٢٥٫٦٪ · فوليوم ٠٫٣٥× أقل من ١٫٥× (متوسط ٢٠ شامل الجلسة)"
     },
     {
      "ticker": "NCCW",
@@ -501,7 +579,10 @@
      "failed_filter": null,
      "failed_filters": [],
      "exec_failed_filters": [],
-     "reason_ar": "عدّى التنفيذ · فوليوم ٣٫٧٣× أقل من ١٫٥× · بعيد ٣٤٫٦٪ عن القمة"
+     "pattern_failed_filters": [
+      "pattern_above_52w"
+     ],
+     "reason_ar": "عدّى التنفيذ · مش فوق أعلى إغلاق ٢٥٢ (8.550) — بعيد ٣٤٫٦٪"
     },
     {
      "ticker": "RMDA",
@@ -518,7 +599,11 @@
      "failed_filter": null,
      "failed_filters": [],
      "exec_failed_filters": [],
-     "reason_ar": "عدّى التنفيذ · فوليوم ٠٫٨٦× أقل من ١٫٥× · بعيد ٢٧٫٩٪ عن القمة"
+     "pattern_failed_filters": [
+      "pattern_above_52w",
+      "pattern_volume"
+     ],
+     "reason_ar": "عدّى التنفيذ · مش فوق أعلى إغلاق ٢٥٢ (6.940) — بعيد ٢٧٫٩٪ · فوليوم ٠٫٨٦× أقل من ١٫٥× (متوسط ٢٠ شامل الجلسة)"
     },
     {
      "ticker": "SIPC",
@@ -535,7 +620,11 @@
      "failed_filter": null,
      "failed_filters": [],
      "exec_failed_filters": [],
-     "reason_ar": "عدّى التنفيذ · فوليوم ٠٫٦٨× أقل من ١٫٥× · بعيد ٣١٫٦٪ عن القمة"
+     "pattern_failed_filters": [
+      "pattern_above_52w",
+      "pattern_volume"
+     ],
+     "reason_ar": "عدّى التنفيذ · مش فوق أعلى إغلاق ٢٥٢ (6.300) — بعيد ٣١٫٦٪ · فوليوم ٠٫٦٨× أقل من ١٫٥× (متوسط ٢٠ شامل الجلسة)"
     },
     {
      "ticker": "AMER",
@@ -552,7 +641,11 @@
      "failed_filter": null,
      "failed_filters": [],
      "exec_failed_filters": [],
-     "reason_ar": "عدّى التنفيذ · فوليوم ١٫١٨× أقل من ١٫٥× · بعيد ٤٥٫٣٪ عن القمة"
+     "pattern_failed_filters": [
+      "pattern_above_52w",
+      "pattern_volume"
+     ],
+     "reason_ar": "عدّى التنفيذ · مش فوق أعلى إغلاق ٢٥٢ (7.150) — بعيد ٤٥٫٣٪ · فوليوم ١٫١٨× أقل من ١٫٥× (متوسط ٢٠ شامل الجلسة)"
     },
     {
      "ticker": "EHDR",
@@ -569,7 +662,11 @@
      "failed_filter": null,
      "failed_filters": [],
      "exec_failed_filters": [],
-     "reason_ar": "عدّى التنفيذ · فوليوم ٠٫٣٧× أقل من ١٫٥× · بعيد ٣٧٫١٪ عن القمة"
+     "pattern_failed_filters": [
+      "pattern_above_52w",
+      "pattern_volume"
+     ],
+     "reason_ar": "عدّى التنفيذ · مش فوق أعلى إغلاق ٢٥٢ (3.150) — بعيد ٣٧٫١٪ · فوليوم ٠٫٣٧× أقل من ١٫٥× (متوسط ٢٠ شامل الجلسة)"
     },
     {
      "ticker": "KORA",
@@ -586,7 +683,10 @@
      "failed_filter": null,
      "failed_filters": [],
      "exec_failed_filters": [],
-     "reason_ar": "عدّى التنفيذ · فوليوم ٣٫٧٧× أقل من ١٫٥× · بعيد ٥٦٫٩٪ عن القمة"
+     "pattern_failed_filters": [
+      "pattern_above_52w"
+     ],
+     "reason_ar": "عدّى التنفيذ · مش فوق أعلى إغلاق ٢٥٢ (4.060) — بعيد ٥٦٫٩٪"
     },
     {
      "ticker": "ACAMD",
@@ -603,7 +703,10 @@
      "failed_filter": null,
      "failed_filters": [],
      "exec_failed_filters": [],
-     "reason_ar": "عدّى التنفيذ · فوليوم ١٫٦٩× أقل من ١٫٥× · بعيد ٣٠٫٥٪ عن القمة"
+     "pattern_failed_filters": [
+      "pattern_above_52w"
+     ],
+     "reason_ar": "عدّى التنفيذ · مش فوق أعلى إغلاق ٢٥٢ (2.460) — بعيد ٣٠٫٥٪"
     },
     {
      "ticker": "GPIM",
@@ -620,7 +723,11 @@
      "failed_filter": null,
      "failed_filters": [],
      "exec_failed_filters": [],
-     "reason_ar": "عدّى التنفيذ · فوليوم ٠٫٥٥× أقل من ١٫٥× · بعيد ١٥٫٤٪ عن القمة"
+     "pattern_failed_filters": [
+      "pattern_above_52w",
+      "pattern_volume"
+     ],
+     "reason_ar": "عدّى التنفيذ · مش فوق أعلى إغلاق ٢٥٢ (1.950) — بعيد ١٥٫٤٪ · فوليوم ٠٫٥٥× أقل من ١٫٥× (متوسط ٢٠ شامل الجلسة)"
     },
     {
      "ticker": "ELEC",
@@ -637,7 +744,10 @@
      "failed_filter": null,
      "failed_filters": [],
      "exec_failed_filters": [],
-     "reason_ar": "عدّى التنفيذ · فوليوم ٢٫٩٧× أقل من ١٫٥× · بعيد ٥٠٫٨٪ عن القمة"
+     "pattern_failed_filters": [
+      "pattern_above_52w"
+     ],
+     "reason_ar": "عدّى التنفيذ · مش فوق أعلى إغلاق ٢٥٢ (3.170) — بعيد ٥٠٫٨٪"
     },
     {
      "ticker": "OIH",
@@ -654,7 +764,10 @@
      "failed_filter": null,
      "failed_filters": [],
      "exec_failed_filters": [],
-     "reason_ar": "عدّى التنفيذ · فوليوم ٢٫٢٦× أقل من ١٫٥× · بعيد ٢٨٫١٪ عن القمة"
+     "pattern_failed_filters": [
+      "pattern_above_52w"
+     ],
+     "reason_ar": "عدّى التنفيذ · مش فوق أعلى إغلاق ٢٥٢ (2.170) — بعيد ٢٨٫١٪"
     },
     {
      "ticker": "DSCW",
@@ -671,7 +784,11 @@
      "failed_filter": null,
      "failed_filters": [],
      "exec_failed_filters": [],
-     "reason_ar": "عدّى التنفيذ · فوليوم ٠٫٥٣× أقل من ١٫٥× · بعيد ٣٦٫٥٪ عن القمة"
+     "pattern_failed_filters": [
+      "pattern_above_52w",
+      "pattern_volume"
+     ],
+     "reason_ar": "عدّى التنفيذ · مش فوق أعلى إغلاق ٢٥٢ (2.190) — بعيد ٣٦٫٥٪ · فوليوم ٠٫٥٣× أقل من ١٫٥× (متوسط ٢٠ شامل الجلسة)"
     },
     {
      "ticker": "MCRO",
@@ -688,7 +805,10 @@
      "failed_filter": null,
      "failed_filters": [],
      "exec_failed_filters": [],
-     "reason_ar": "عدّى التنفيذ · فوليوم ١٫٥٧× أقل من ١٫٥× · بعيد ٢٨٫٢٪ عن القمة"
+     "pattern_failed_filters": [
+      "pattern_above_52w"
+     ],
+     "reason_ar": "عدّى التنفيذ · مش فوق أعلى إغلاق ٢٥٢ (1.740) — بعيد ٢٨٫٢٪"
     },
     {
      "ticker": "AREH",
@@ -705,7 +825,10 @@
      "failed_filter": null,
      "failed_filters": [],
      "exec_failed_filters": [],
-     "reason_ar": "عدّى التنفيذ · فوليوم ٢٫١٨× أقل من ١٫٥× · بعيد ٢٨٫١٪ عن القمة"
+     "pattern_failed_filters": [
+      "pattern_above_52w"
+     ],
+     "reason_ar": "عدّى التنفيذ · مش فوق أعلى إغلاق ٢٥٢ (1.710) — بعيد ٢٨٫١٪"
     },
     {
      "ticker": "IEEC",
@@ -722,7 +845,11 @@
      "failed_filter": null,
      "failed_filters": [],
      "exec_failed_filters": [],
-     "reason_ar": "عدّى التنفيذ · فوليوم ١٫١٦× أقل من ١٫٥× · بعيد ٤٣٫٣٪ عن القمة"
+     "pattern_failed_filters": [
+      "pattern_above_52w",
+      "pattern_volume"
+     ],
+     "reason_ar": "عدّى التنفيذ · مش فوق أعلى إغلاق ٢٥٢ (1.160) — بعيد ٤٣٫٣٪ · فوليوم ١٫١٦× أقل من ١٫٥× (متوسط ٢٠ شامل الجلسة)"
     },
     {
      "ticker": "LUTS",
@@ -739,7 +866,10 @@
      "failed_filter": null,
      "failed_filters": [],
      "exec_failed_filters": [],
-     "reason_ar": "عدّى التنفيذ · فوليوم ٣٫٨٥× أقل من ١٫٥× · بعيد ٥١٫٠٪ عن القمة"
+     "pattern_failed_filters": [
+      "pattern_above_52w"
+     ],
+     "reason_ar": "عدّى التنفيذ · مش فوق أعلى إغلاق ٢٥٢ (1.164) — بعيد ٥١٫٠٪"
     },
     {
      "ticker": "COPR",
@@ -756,7 +886,11 @@
      "failed_filter": null,
      "failed_filters": [],
      "exec_failed_filters": [],
-     "reason_ar": "عدّى التنفيذ · فوليوم ٠٫٨١× أقل من ١٫٥× · بعيد ١٤٫٧٪ عن القمة"
+     "pattern_failed_filters": [
+      "pattern_above_52w",
+      "pattern_volume"
+     ],
+     "reason_ar": "عدّى التنفيذ · مش فوق أعلى إغلاق ٢٥٢ (0.544) — بعيد ١٤٫٧٪ · فوليوم ٠٫٨١× أقل من ١٫٥× (متوسط ٢٠ شامل الجلسة)"
     },
     {
      "ticker": "MOED",
@@ -773,7 +907,11 @@
      "failed_filter": null,
      "failed_filters": [],
      "exec_failed_filters": [],
-     "reason_ar": "عدّى التنفيذ · فوليوم ٠٫٨٢× أقل من ١٫٥× · بعيد ٥٤٫٣٪ عن القمة"
+     "pattern_failed_filters": [
+      "pattern_above_52w",
+      "pattern_volume"
+     ],
+     "reason_ar": "عدّى التنفيذ · مش فوق أعلى إغلاق ٢٥٢ (0.989) — بعيد ٥٤٫٣٪ · فوليوم ٠٫٨٢× أقل من ١٫٥× (متوسط ٢٠ شامل الجلسة)"
     },
     {
      "ticker": "KRDI",
@@ -790,7 +928,10 @@
      "failed_filter": null,
      "failed_filters": [],
      "exec_failed_filters": [],
-     "reason_ar": "عدّى التنفيذ · فوليوم ٤٫١٠× أقل من ١٫٥× · بعيد ٣٠٫٤٪ عن القمة"
+     "pattern_failed_filters": [
+      "pattern_above_52w"
+     ],
+     "reason_ar": "عدّى التنفيذ · مش فوق أعلى إغلاق ٢٥٢ (0.484) — بعيد ٣٠٫٤٪"
     },
     {
      "ticker": "ASPI",
@@ -807,7 +948,11 @@
      "failed_filter": null,
      "failed_filters": [],
      "exec_failed_filters": [],
-     "reason_ar": "عدّى التنفيذ · فوليوم ٠٫٢٤× أقل من ١٫٥× · بعيد ٤٣٫٦٪ عن القمة"
+     "pattern_failed_filters": [
+      "pattern_above_52w",
+      "pattern_volume"
+     ],
+     "reason_ar": "عدّى التنفيذ · مش فوق أعلى إغلاق ٢٥٢ (0.557) — بعيد ٤٣٫٦٪ · فوليوم ٠٫٢٤× أقل من ١٫٥× (متوسط ٢٠ شامل الجلسة)"
     }
    ],
    "excluded": [
@@ -830,6 +975,7 @@
       "flow",
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "سيولة ٢٠ج 2.1M أقل من ٥M · flow 0.49 أقل من ١ · الإغلاق في 8٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -851,6 +997,7 @@
       "liquidity_20d",
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "سيولة ٢٠ج 4.2M أقل من ٥M · الإغلاق في 46٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -872,6 +1019,7 @@
       "flow",
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "سيولة ٢٠ج 3.9M أقل من ٥M · flow 0.62 أقل من ١ · الإغلاق في 33٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -893,6 +1041,7 @@
       "liquidity_20d",
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "سيولة ٢٠ج 2.5M أقل من ٥M · الإغلاق في 43٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -913,6 +1062,7 @@
      "exec_failed_filters": [
       "liquidity_20d"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "سيولة ٢٠ج 3.8M أقل من ٥M"
     },
     {
@@ -934,6 +1084,7 @@
       "liquidity_20d",
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "سيولة ٢٠ج 3.6M أقل من ٥M · الإغلاق في 33٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -954,6 +1105,7 @@
      "exec_failed_filters": [
       "flow"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "flow 0.59 أقل من ١"
     },
     {
@@ -974,6 +1126,7 @@
      "exec_failed_filters": [
       "flow"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "flow 0.63 أقل من ١"
     },
     {
@@ -995,6 +1148,7 @@
       "flow",
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "flow 0.44 أقل من ١ · الإغلاق في 9٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -1016,6 +1170,7 @@
       "flow",
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "flow 0.90 أقل من ١ · الإغلاق في 0٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -1037,6 +1192,7 @@
       "flow",
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "flow 0.79 أقل من ١ · الإغلاق في 28٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -1057,6 +1213,7 @@
      "exec_failed_filters": [
       "flow"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "flow 0.47 أقل من ١"
     },
     {
@@ -1077,6 +1234,7 @@
      "exec_failed_filters": [
       "flow"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "flow 0.87 أقل من ١"
     },
     {
@@ -1097,6 +1255,7 @@
      "exec_failed_filters": [
       "flow"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "flow 0.72 أقل من ١"
     },
     {
@@ -1118,6 +1277,7 @@
       "flow",
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "flow 0.65 أقل من ١ · الإغلاق في 20٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -1139,6 +1299,7 @@
       "flow",
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "flow 0.68 أقل من ١ · الإغلاق في 12٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -1159,6 +1320,7 @@
      "exec_failed_filters": [
       "flow"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "flow 0.69 أقل من ١"
     },
     {
@@ -1180,6 +1342,7 @@
       "flow",
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "flow 0.75 أقل من ١ · الإغلاق في 26٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -1201,6 +1364,7 @@
       "flow",
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "flow 0.11 أقل من ١ · الإغلاق في 11٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -1222,6 +1386,7 @@
       "flow",
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "flow 0.91 أقل من ١ · الإغلاق في 43٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -1243,6 +1408,7 @@
       "flow",
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "flow 0.81 أقل من ١ · الإغلاق في 12٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -1263,6 +1429,7 @@
      "exec_failed_filters": [
       "flow"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "flow 0.07 أقل من ١"
     },
     {
@@ -1284,6 +1451,7 @@
       "flow",
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "flow 0.87 أقل من ١ · الإغلاق في 14٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -1305,6 +1473,7 @@
       "flow",
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "flow 0.91 أقل من ١ · الإغلاق في 4٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -1325,6 +1494,7 @@
      "exec_failed_filters": [
       "flow"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "flow 0.23 أقل من ١"
     },
     {
@@ -1346,6 +1516,7 @@
       "flow",
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "flow 0.44 أقل من ١ · الإغلاق في 14٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -1366,6 +1537,7 @@
      "exec_failed_filters": [
       "flow"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "flow 0.46 أقل من ١"
     },
     {
@@ -1387,6 +1559,7 @@
       "flow",
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "flow 0.97 أقل من ١ · الإغلاق في 9٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -1407,6 +1580,7 @@
      "exec_failed_filters": [
       "flow"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "flow 0.74 أقل من ١"
     },
     {
@@ -1428,6 +1602,7 @@
       "flow",
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "flow 0.77 أقل من ١ · الإغلاق في 33٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -1449,6 +1624,7 @@
       "flow",
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "flow 0.59 أقل من ١ · الإغلاق في 29٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -1470,6 +1646,7 @@
       "flow",
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "flow 0.87 أقل من ١ · الإغلاق في 38٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -1490,6 +1667,7 @@
      "exec_failed_filters": [
       "flow"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "flow 0.48 أقل من ١"
     },
     {
@@ -1511,6 +1689,7 @@
       "flow",
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "flow 0.90 أقل من ١ · الإغلاق في 0٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -1532,6 +1711,7 @@
       "flow",
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "flow 0.86 أقل من ١ · الإغلاق في 12٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -1553,6 +1733,7 @@
       "flow",
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "flow 0.59 أقل من ١ · الإغلاق في 46٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -1573,6 +1754,7 @@
      "exec_failed_filters": [
       "flow"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "flow 0.45 أقل من ١"
     },
     {
@@ -1594,6 +1776,7 @@
       "flow",
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "flow 0.63 أقل من ١ · الإغلاق في 22٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -1615,6 +1798,7 @@
       "flow",
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "flow 0.68 أقل من ١ · الإغلاق في 25٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -1635,6 +1819,7 @@
      "exec_failed_filters": [
       "flow"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "flow 0.63 أقل من ١"
     },
     {
@@ -1656,6 +1841,7 @@
       "flow",
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "flow 0.92 أقل من ١ · الإغلاق في 50٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -1676,6 +1862,7 @@
      "exec_failed_filters": [
       "flow"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "flow 0.65 أقل من ١"
     },
     {
@@ -1697,6 +1884,7 @@
       "flow",
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "flow 0.80 أقل من ١ · الإغلاق في 33٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -1717,6 +1905,7 @@
      "exec_failed_filters": [
       "flow"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "flow 0.86 أقل من ١"
     },
     {
@@ -1737,6 +1926,7 @@
      "exec_failed_filters": [
       "flow"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "flow 0.87 أقل من ١"
     },
     {
@@ -1757,6 +1947,7 @@
      "exec_failed_filters": [
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "الإغلاق في 9٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -1777,6 +1968,7 @@
      "exec_failed_filters": [
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "الإغلاق في 45٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -1797,6 +1989,7 @@
      "exec_failed_filters": [
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "الإغلاق في 21٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -1817,6 +2010,7 @@
      "exec_failed_filters": [
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "الإغلاق في 12٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -1837,6 +2031,7 @@
      "exec_failed_filters": [
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "الإغلاق في 48٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -1857,6 +2052,7 @@
      "exec_failed_filters": [
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "الإغلاق في 40٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -1877,6 +2073,7 @@
      "exec_failed_filters": [
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "الإغلاق في 48٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -1897,6 +2094,7 @@
      "exec_failed_filters": [
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "الإغلاق في 44٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -1917,6 +2115,7 @@
      "exec_failed_filters": [
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "الإغلاق في 0٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -1937,6 +2136,7 @@
      "exec_failed_filters": [
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "الإغلاق في 21٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -1957,6 +2157,7 @@
      "exec_failed_filters": [
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "الإغلاق في 5٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -1977,6 +2178,7 @@
      "exec_failed_filters": [
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "الإغلاق في 6٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -1997,6 +2199,7 @@
      "exec_failed_filters": [
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "الإغلاق في 21٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -2017,6 +2220,7 @@
      "exec_failed_filters": [
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "الإغلاق في 27٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -2037,6 +2241,7 @@
      "exec_failed_filters": [
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "الإغلاق في 15٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -2057,6 +2262,7 @@
      "exec_failed_filters": [
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "الإغلاق في 40٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -2077,6 +2283,7 @@
      "exec_failed_filters": [
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "الإغلاق في 28٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -2097,6 +2304,7 @@
      "exec_failed_filters": [
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "الإغلاق في 48٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -2117,6 +2325,7 @@
      "exec_failed_filters": [
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "الإغلاق في 50٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -2137,6 +2346,7 @@
      "exec_failed_filters": [
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "الإغلاق في 44٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -2157,6 +2367,7 @@
      "exec_failed_filters": [
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "الإغلاق في 33٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -2177,6 +2388,7 @@
      "exec_failed_filters": [
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "الإغلاق في 24٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -2197,6 +2409,7 @@
      "exec_failed_filters": [
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "الإغلاق في 17٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -2217,6 +2430,7 @@
      "exec_failed_filters": [
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "الإغلاق في 39٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -2237,6 +2451,7 @@
      "exec_failed_filters": [
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "الإغلاق في 15٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -2257,6 +2472,7 @@
      "exec_failed_filters": [
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "الإغلاق في 10٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -2277,6 +2493,7 @@
      "exec_failed_filters": [
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "الإغلاق في 35٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -2297,6 +2514,7 @@
      "exec_failed_filters": [
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "الإغلاق في 46٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -2317,6 +2535,7 @@
      "exec_failed_filters": [
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "الإغلاق في 46٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -2337,6 +2556,7 @@
      "exec_failed_filters": [
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "الإغلاق في 10٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -2357,6 +2577,7 @@
      "exec_failed_filters": [
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "الإغلاق في 25٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -2377,6 +2598,7 @@
      "exec_failed_filters": [
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "الإغلاق في 15٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -2397,6 +2619,7 @@
      "exec_failed_filters": [
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "الإغلاق في 33٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -2417,6 +2640,7 @@
      "exec_failed_filters": [
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "الإغلاق في 20٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -2437,6 +2661,7 @@
      "exec_failed_filters": [
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "الإغلاق في 29٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -2457,6 +2682,7 @@
      "exec_failed_filters": [
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "الإغلاق في 0٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -2477,6 +2703,7 @@
      "exec_failed_filters": [
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "الإغلاق في 33٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -2497,6 +2724,7 @@
      "exec_failed_filters": [
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "الإغلاق في 42٪ من المدى أقل من ٥٠٪"
     },
     {
@@ -2517,6 +2745,7 @@
      "exec_failed_filters": [
       "close_in_lower_half"
      ],
+     "pattern_failed_filters": [],
      "reason_ar": "الإغلاق في 14٪ من المدى أقل من ٥٠٪"
     }
    ]
@@ -2559,6 +2788,18 @@
   "last_signal": "2026-12-07",
   "basis": "عائد خام بعد تكلفة 0.3٪ · R = 5٪ من سعر الدخول · دخول على إغلاق الإشارة",
   "years": 9
+ },
+ "live_record": {
+  "n": 45,
+  "open": 4,
+  "first": "2026-09-15",
+  "win_pct": 28.88888888888889,
+  "R": -0.21771111111111116,
+  "same": {
+   "signals": 44,
+   "win_pct": 29.5,
+   "expectancy_R": -0.199
+  }
  },
  "profiles": [
   {
@@ -2719,113 +2960,22 @@
  "session_stocks": {
   "date": "2026-12-29",
   "title_ar": "أسهم جلسة اليوم",
-  "source": "كارت الصبح v7 — مبني على إغلاق ٢٨ ديسمبر (٣ أنماط: دايفرجنس RSI · شمعة ابتلاع · قاع مزدوج)",
-  "source_kind": "seed",
-  "count": 5,
-  "filled": 2,
-  "not_filled": 3,
+  "source": null,
+  "source_kind": null,
+  "count": 0,
+  "filled": 0,
+  "not_filled": 0,
   "no_data": 0,
-  "names": [
-   {
-    "ticker": "MBSC",
-    "name": "Misr Beni Suef Cement",
-    "entry": 320.34,
-    "stop": 309.59,
-    "target": 341.83,
-    "status": "not_filled",
-    "risk_pct": null,
-    "fill_kind": null,
-    "fill_price": null,
-    "close": 316.98,
-    "pnl_pct": null,
-    "pnl_net_pct": null,
-    "hit_stop": false,
-    "hit_target": false,
-    "gap_pct": -0.11,
-    "comment_ar": "ما اتنفذش — أعلى 320.000 أقل من الدخول 320.340 بـ٠٫١٪"
-   },
-   {
-    "ticker": "CLHO",
-    "name": "Cleopatra Hospital Company",
-    "entry": 13.59,
-    "stop": 12.08,
-    "target": 16.61,
-    "status": "not_filled",
-    "risk_pct": null,
-    "fill_kind": null,
-    "fill_price": null,
-    "close": 13.56,
-    "pnl_pct": null,
-    "pnl_net_pct": null,
-    "hit_stop": false,
-    "hit_target": false,
-    "gap_pct": -0.07,
-    "comment_ar": "ما اتنفذش — أعلى 13.580 أقل من الدخول 13.590 بـ٠٫١٪"
-   },
-   {
-    "ticker": "OIH",
-    "name": "Orascom Investment Holding",
-    "entry": 1.568,
-    "stop": 1.465,
-    "target": 1.774,
-    "status": "open",
-    "risk_pct": 6.57,
-    "fill_kind": "لمس",
-    "fill_price": 1.568,
-    "close": 1.56,
-    "pnl_pct": -0.51,
-    "pnl_net_pct": -0.81,
-    "hit_stop": false,
-    "hit_target": false,
-    "gap_pct": null,
-    "comment_ar": "اتنفذ عند 1.568 · قفل 1.560 · −0.51٪ · لسه مفتوح (وقف 1.465 · هدف 1.774)"
-   },
-   {
-    "ticker": "HELI",
-    "name": "Heliopolis Housing",
-    "entry": 6.532,
-    "stop": 5.96,
-    "target": 7.676,
-    "status": "not_filled",
-    "risk_pct": null,
-    "fill_kind": null,
-    "fill_price": null,
-    "close": 6.4,
-    "pnl_pct": null,
-    "pnl_net_pct": null,
-    "hit_stop": false,
-    "hit_target": false,
-    "gap_pct": -0.34,
-    "comment_ar": "ما اتنفذش — أعلى 6.510 أقل من الدخول 6.532 بـ٠٫٣٪"
-   },
-   {
-    "ticker": "GBCO",
-    "name": "GB Corp",
-    "entry": 19.35,
-    "stop": 18.14,
-    "target": 21.78,
-    "status": "open",
-    "risk_pct": 6.25,
-    "fill_kind": "لمس",
-    "fill_price": 19.35,
-    "close": 19.3,
-    "pnl_pct": -0.26,
-    "pnl_net_pct": -0.56,
-    "hit_stop": false,
-    "hit_target": false,
-    "gap_pct": null,
-    "comment_ar": "اتنفذ عند 19.350 · قفل 19.300 · −0.26٪ · لسه مفتوح (وقف 18.140 · هدف 21.780)"
-   }
-  ],
-  "note_ar": "خطط كارت الجلسة ونتيجتها — قسم منفصل، مش مراكز مفتوحة ومش داخل في مرشحي النموذج.",
+  "names": [],
+  "note_ar": "مفيش كارت محفوظ لجلسة ٢٩ ديسمبر ٢٠٢٦ — القسم فاضي، ومفيش أرقام مخترعة.",
   "price_stamp": {
    "asof": "2026-12-29",
    "quote_at": "2026-12-29T14:30:00+02:00",
    "quote_time": "14:30",
    "kind": "close",
-   "label_ar": "إغلاق ٢٩ ديسمبر ٢٠٢٦ · ١٤:٣٠",
-   "generated_at": "2026-12-29T18:52:58",
-   "in_session": false,
+   "label_ar": "إغلاق ٢٩ ديسمبر ٢٠٢٦ · ١٤:٣٠ — مش سعر لحظي",
+   "generated_at": "2026-12-30T11:05:43",
+   "in_session": true,
    "rule_ar": "وقت السعر هو وقته هو (١٤:٣٠ إغلاق الجلسة) — مش وقت ما الشغل شاف الرقم"
   }
  },
@@ -3995,16 +4145,7 @@
      "days_held": 0,
      "status": "مفتوح",
      "exit_reason_ar": "مفتوح — اتنفذت النهاردة على إغلاق 30.490 · لسه مفيش نتيجة",
-     "outcome_r": null,
-     "legacy": true,
-     "legacy_numbers": {
-      "entry": 31.05,
-      "stop": 28.96,
-      "target": 35.22,
-      "risk": 6.7,
-      "source": "card29.json_rows.json"
-     },
-     "legacy_note": "كان على كارت 2026-12-29 بأرقام النسخة القديمة (دخول بكسر مستوى التأكيد)"
+     "outcome_r": null
     },
     {
      "ticker": "AIFI",
@@ -4019,16 +4160,7 @@
      "days_held": 0,
      "status": "مفتوح",
      "exit_reason_ar": "مفتوح — اتنفذت النهاردة على إغلاق 2.870 · لسه مفيش نتيجة",
-     "outcome_r": null,
-     "legacy": true,
-     "legacy_numbers": {
-      "entry": 2.904,
-      "stop": 2.727,
-      "target": 3.258,
-      "risk": 6.1,
-      "source": "card29.json_rows.json"
-     },
-     "legacy_note": "كان على كارت 2026-12-29 بأرقام النسخة القديمة (دخول بكسر مستوى التأكيد)"
+     "outcome_r": null
     }
    ]
   }
@@ -4060,13 +4192,13 @@
    "high252": 31.0,
    "invalidation_level": 29.98,
    "invalidation_rule_ar": "يقفل تحت 29.980 (مستوى الاختراق) — الشرط اللي بقى مش متحقق",
-   "why_line_ar": "كسر 29.980 (+١٫٧٪) · فوليوم ٢٫٤٣× · سيولة ٢٧٫٢ مليون",
+   "why_line_ar": "كسر 29.980 (+١٫٧٪) · فوليوم ٢٫٤٣× متوسط ٢٠ شامل الجلسة · سيولة ٢٧٫٢ مليون",
    "risk_line_ar": "وقف −5.0٪ · أعلى قمة سابقة 31.000 (+١٫٧٪) · يبطل لو قفل تحت 29.980",
    "last_price": 30.49,
    "last_price_at": "2026-12-29T14:30:00+02:00",
    "last_price_kind": "close",
-   "last_price_label_ar": "إغلاق ٢٩ ديسمبر ٢٠٢٦ · ١٤:٣٠",
-   "last_price_generated_at": "2026-12-29T18:52:58"
+   "last_price_label_ar": "إغلاق ٢٩ ديسمبر ٢٠٢٦ · ١٤:٣٠ — مش سعر لحظي",
+   "last_price_generated_at": "2026-12-30T11:05:43"
   },
   {
    "ticker": "AIFI",
@@ -4094,18 +4226,19 @@
    "high252": 2.9,
    "invalidation_level": 2.84,
    "invalidation_rule_ar": "يقفل تحت 2.840 (مستوى الاختراق) — الشرط اللي بقى مش متحقق",
-   "why_line_ar": "كسر 2.840 (+١٫١٪) · فوليوم ٢٫٠٥× · سيولة ٢٤٫٤ مليون",
+   "why_line_ar": "كسر 2.840 (+١٫١٪) · فوليوم ٢٫٠٥× متوسط ٢٠ شامل الجلسة · سيولة ٢٤٫٤ مليون",
    "risk_line_ar": "وقف −5.0٪ · أعلى قمة سابقة 2.900 (+١٫١٪) · يبطل لو قفل تحت 2.840",
    "last_price": 2.87,
    "last_price_at": "2026-12-29T14:30:00+02:00",
    "last_price_kind": "close",
-   "last_price_label_ar": "إغلاق ٢٩ ديسمبر ٢٠٢٦ · ١٤:٣٠",
-   "last_price_generated_at": "2026-12-29T18:52:58"
+   "last_price_label_ar": "إغلاق ٢٩ ديسمبر ٢٠٢٦ · ١٤:٣٠ — مش سعر لحظي",
+   "last_price_generated_at": "2026-12-30T11:05:43"
   }
  ],
  "watch": {
   "rule": "عدّى فلتر التنفيذ (سيولة 20ج ≥5M · بلا جلسة صفرية · flow ≥1 · إغلاق في أعلى نصف المدى) + فوليوم ≥1× متوسط 20 + بعيد عن قمة 52 ≤15% + مش في exclude + مش من المرشحين المؤهلين — مرتّب بالمسافة من القمة تصاعديًا",
   "rule_note": "العدد متغيّر بالقاعدة — مش رقم ثابت، وبيطلع من البيانات كل جلسة",
+  "volume_rule": "فوليوم ×متوسط = فوليوم الجلسة ÷ متوسط ٢٠ جلسة شامل الجلسة نفسها — التعريف الوحيد المستخدم في الكارت والتصنيف والفحص",
   "count": 5,
   "items": [
    {
@@ -4206,11 +4339,10 @@
  "inputs": {
   "prices": "prices_merged.json",
   "official_files": [
-   "official42.json",
    "official56.json",
    "officialN.json"
   ],
-  "official_covered": 226,
+  "official_covered": 184,
   "longer_series_used": 0,
   "last_bar_appended": 0,
   "universe_file": 129,
@@ -4219,24 +4351,24 @@
  "notes": "الدخول على إغلاق الإشارة (قاعدة موحّدة ٢٩ ديسمبر). مفيش أرقام غير مقاسة.",
  "session_eval": {
   "date": "2026-12-29",
-  "basis": "كارت الجلسة (5 سهم) · R لكل سهم = (دخول − وقف) ÷ دخول · التكلفة ٠.٣٪ · التسعير على إغلاق الجلسة",
-  "source": "كارت الصبح v7 — مبني على إغلاق ٢٨ ديسمبر (٣ أنماط: دايفرجنس RSI · شمعة ابتلاع · قاع مزدوج)",
+  "basis": "كارت الجلسة (0 سهم) · R لكل سهم = (دخول − وقف) ÷ دخول · التكلفة ٠.٣٪ · التسعير على إغلاق الجلسة",
+  "source": null,
   "counts": {
-   "total": 5,
-   "filled": 2,
+   "total": 0,
+   "filled": 0,
    "target": 0,
    "stop": 0,
-   "not_filled": 3,
+   "not_filled": 0,
    "no_data": 0
   },
   "net": {
-   "r_gross": -0.119,
-   "r_net": -0.213,
-   "pct_gross": -0.385,
-   "pct_net": -0.685,
+   "r_gross": null,
+   "r_net": null,
+   "pct_gross": null,
+   "pct_net": null,
    "per_trade_note": "R محسوب بمخاطرة كل سهم نفسه، مش ٥٪ مفترضة"
   },
-  "verdict_ar": "خسارة — صغيرة وغير محسومة: ولا صفقة اتقفلت، الأرقام تسعير على الإغلاق",
+  "verdict_ar": "مفيش صفقة اتنفذت — مفيش فوز ولا خسارة",
   "context": {
    "last_12": {
     "n": 12,
@@ -4266,24 +4398,9 @@
    },
    "context_ar": "آخر ١٢ مقفولة ١ فوز/١١ خسارة بمتوسط −0.901R · السجل الكامل ٢,٥٣٧ إشارة بفوز ٤٥٫٩٪ و+0.280R (t=9.71)"
   },
-  "feedback": [
-   {
-    "date": "2026-12-29",
-    "rule_ar": "الدخول = إغلاق الإشارة بدل كسر مستوى التأكيد +٠.٥٪",
-    "forced_by_ar": "نفس السهم كان له سعرين في نفس اليوم: AIFI 2.904 على الكارت مقابل 2.870 على الموقع (فرق ١.٢٪)، والقياس +0.278R كان محسوب على أساس الإغلاق",
-    "numbers_ar": "2.904 مقابل 2.870 · +0.278R على قاعدة الإغلاق",
-    "evidence_after_ar": "أول دليل بعد التبني: ٢ من ٥ أسهم ما اتنفذوش بـ٠.١٪ و٠.٣٪ · وبقاعدة الإغلاق كان متوسط الخمسة +0.155٪ بدل −0.385٪"
-   },
-   {
-    "date": "2026-12-29",
-    "rule_ar": "المقاومة = أعلى هاي سابق في ٢٥٢ جلسة (من غير شمعة النهاردة) بدل «أقرب قمة»",
-    "forced_by_ar": "أقرب قمة طلعت فتلة شمعة في نفس موجة الصعود، مش عرض بيع: ICFC 30.790 شمعة ٨ ديسمبر قافلة 29.65 · AIFI 2.880 شمعة ٢٨ ديسمبر قافلة 2.840",
-    "numbers_ar": "30.790 (+١.٠٪) و2.880 (+٠.٣٪) مقابل 31.000 (+١.٧٪) و2.900 (+١.١٪)",
-    "evidence_after_ar": "شمعة النهاردة كانت مستبعدة أصلًا — الغلط كان في التعريف مش في النافذة"
-   }
-  ],
-  "rules_changed": 2,
-  "feedback_note_ar": "كل قاعدة اتغيّرت ومعاها الرقم اللي فرضها.",
+  "feedback": [],
+  "rules_changed": 0,
+  "feedback_note_ar": "الجلسة ما غيّرت ولا قاعدة — الخسارة جوه المدى الطبيعي.",
   "not_attributed_ar": "مراجعة وقف ATR متجدولة ١١ يناير بطلب من المستخدم ٢٨ ديسمبر — مش رد فعل على نتيجة آخر ١٢."
  }
 }
