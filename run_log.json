@@ -1,41 +1,42 @@
 {
- "when": "2026-12-30 20:07",
+ "when": "2026-12-31 10:24",
  "ok": true,
  "steps": [
   {
    "step": "fetch",
    "required": false,
    "ok": true,
-   "seconds": 3.1,
-   "last": "append_bar: added=129 skipped=0 stale=0 date=2026-12-30"
+   "skipped": true,
+   "seconds": 0.0,
+   "last": "متخطّى: السوق لسه مفتوح (10:23) — eac بيرجّع سعر لحظي، مش إغلاق"
   },
   {
    "step": "card",
    "required": true,
    "ok": true,
-   "seconds": 11.9,
-   "last": "تصنيف: مؤهل 0 · مراقبة 5 · بلا نمط 44 · مستبعد 79 = 128"
+   "seconds": 9.1,
+   "last": "تصنيف: مؤهل 2 · مراقبة 5 · بلا نمط 37 · مستبعد 84 = 128"
   },
   {
    "step": "prebreak",
    "required": false,
    "ok": true,
-   "seconds": 0.9,
-   "last": "  DSCW   1.430 · فوليوم 1.52x · cpos 0.80 · حركة +2.88٪"
+   "seconds": 1.0,
+   "last": "  ARAB   0.292 · فوليوم 1.52x · cpos 0.75 · حركة +2.82٪"
   },
   {
    "step": "spike_research",
    "required": false,
    "ok": true,
-   "seconds": 1.3,
+   "seconds": 1.5,
    "last": "السطر ده بيتحسب كل تشغيل — لو المحرك رن تاني، بيرجع بنفس الشكل مش بيتمسح."
   },
   {
    "step": "spike_candidates",
    "required": true,
    "ok": true,
-   "seconds": 3.2,
-   "last": "  SNFC   درجة 3 · حركة -0.85٪ · قيمة 1.5× · عن قمة٦٠ -5.2٪ · بناء السيولة ≥ ٢× · انفجار سابق في ٦٠ جلسة · فوق متوسط ٢٠ جلسة بـ٣٪ أو أكتر"
+   "seconds": 3.6,
+   "last": "  SNFC   درجة 3 · حركة -0.84٪ · قيمة 1.9× · عن قمة٦٠ -4.3٪ · بناء السيولة ≥ ٢× · انفجار سابق في ٦٠ جلسة · فوق متوسط ٢٠ جلسة بـ٣٪ أو أكتر"
   },
   {
    "step": "push",
