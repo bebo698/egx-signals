@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "mode": "daily",
- "generated_at_utc": "2026-12-31T08:57:07Z",
- "generated_at_cairo": "2026-12-31 10:57",
+ "generated_at_utc": "2026-12-31T11:37:55Z",
+ "generated_at_cairo": "2026-12-31 13:37",
  "engine": {
   "version": "v9.7",
   "pattern": "اختراق قمة 52 أسبوع بفوليوم 1.5×",
@@ -4190,8 +4190,8 @@
    "quote_at": "2026-12-31T14:30:00+02:00",
    "quote_time": "14:30",
    "kind": "live",
-   "label_ar": "لحظي ١٠:٥٦ ص",
-   "generated_at": "2026-12-31T10:56:51",
+   "label_ar": "لحظي ١:٣٧ م",
+   "generated_at": "2026-12-31T13:37:30",
    "in_session": true,
    "rule_ar": "وقت السعر هو وقته هو (١٤:٣٠ إغلاق الجلسة) — مش وقت ما الشغل شاف الرقم"
   }
@@ -4210,8 +4210,8 @@
   "quote_at": "2026-12-31T14:30:00+02:00",
   "quote_time": "14:30",
   "kind": "live",
-  "label_ar": "لحظي ١٠:٥٦ ص",
-  "generated_at": "2026-12-31T10:56:51",
+  "label_ar": "لحظي ١:٣٧ م",
+  "generated_at": "2026-12-31T13:37:30",
   "in_session": true,
   "rule_ar": "وقت السعر هو وقته هو (١٤:٣٠ إغلاق الجلسة) — مش وقت ما الشغل شاف الرقم"
  },
@@ -4253,7 +4253,7 @@
  },
  "last_good": null,
  "attempts": [],
- "data_stamp_cairo": "2026-12-31 10:40:43",
+ "data_stamp_cairo": "2026-12-31 13:21:53",
  "source": "eac-finance.com",
  "source_note": "مصدر مجاني غير رسمي · تأخير معلن ١٥ دقيقة"
 }

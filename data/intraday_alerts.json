@@ -4,6 +4,8 @@
   "hi:MBSC": true,
   "hi:HELI": true,
   "lo:GBCO": true,
-  "lo:MBSC": true
+  "lo:MBSC": true,
+  "lo:OIH": true,
+  "lo:HELI": true
  }
 }
