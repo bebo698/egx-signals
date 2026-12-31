@@ -1,5 +1,5 @@
 {
- "when": "2026-12-31 10:24",
+ "when": "2026-12-31 10:32",
  "ok": true,
  "steps": [
   {
@@ -8,34 +8,34 @@
    "ok": true,
    "skipped": true,
    "seconds": 0.0,
-   "last": "متخطّى: السوق لسه مفتوح (10:23) — eac بيرجّع سعر لحظي، مش إغلاق"
+   "last": "متخطّى: السوق لسه مفتوح (10:32) — eac بيرجّع سعر لحظي، مش إغلاق"
   },
   {
    "step": "card",
    "required": true,
    "ok": true,
-   "seconds": 9.1,
+   "seconds": 6.6,
    "last": "تصنيف: مؤهل 2 · مراقبة 5 · بلا نمط 37 · مستبعد 84 = 128"
   },
   {
    "step": "prebreak",
    "required": false,
    "ok": true,
-   "seconds": 1.0,
+   "seconds": 0.7,
    "last": "  ARAB   0.292 · فوليوم 1.52x · cpos 0.75 · حركة +2.82٪"
   },
   {
    "step": "spike_research",
    "required": false,
    "ok": true,
-   "seconds": 1.5,
+   "seconds": 1.1,
    "last": "السطر ده بيتحسب كل تشغيل — لو المحرك رن تاني، بيرجع بنفس الشكل مش بيتمسح."
   },
   {
    "step": "spike_candidates",
    "required": true,
    "ok": true,
-   "seconds": 3.6,
+   "seconds": 2.6,
    "last": "  SNFC   درجة 3 · حركة -0.84٪ · قيمة 1.9× · عن قمة٦٠ -4.3٪ · بناء السيولة ≥ ٢× · انفجار سابق في ٦٠ جلسة · فوق متوسط ٢٠ جلسة بـ٣٪ أو أكتر"
   },
   {
