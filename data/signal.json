@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "mode": "daily",
- "generated_at_utc": "2026-12-31T11:37:55Z",
- "generated_at_cairo": "2026-12-31 13:37",
+ "generated_at_utc": "2026-12-31T12:40:04Z",
+ "generated_at_cairo": "2026-12-31 14:39",
  "engine": {
   "version": "v9.7",
   "pattern": "اختراق قمة 52 أسبوع بفوليوم 1.5×",
@@ -4189,10 +4189,10 @@
    "asof": "2026-12-31",
    "quote_at": "2026-12-31T14:30:00+02:00",
    "quote_time": "14:30",
-   "kind": "live",
-   "label_ar": "لحظي ١:٣٧ م",
-   "generated_at": "2026-12-31T13:37:30",
-   "in_session": true,
+   "kind": "close",
+   "label_ar": "إغلاق ٣١ ديسمبر ٢٠٢٦ · ١٤:٣٠",
+   "generated_at": "2026-12-31T14:39:43",
+   "in_session": false,
    "rule_ar": "وقت السعر هو وقته هو (١٤:٣٠ إغلاق الجلسة) — مش وقت ما الشغل شاف الرقم"
   }
  },
@@ -4209,10 +4209,10 @@
   "asof": "2026-12-31",
   "quote_at": "2026-12-31T14:30:00+02:00",
   "quote_time": "14:30",
-  "kind": "live",
-  "label_ar": "لحظي ١:٣٧ م",
-  "generated_at": "2026-12-31T13:37:30",
-  "in_session": true,
+  "kind": "close",
+  "label_ar": "إغلاق ٣١ ديسمبر ٢٠٢٦ · ١٤:٣٠",
+  "generated_at": "2026-12-31T14:39:43",
+  "in_session": false,
   "rule_ar": "وقت السعر هو وقته هو (١٤:٣٠ إغلاق الجلسة) — مش وقت ما الشغل شاف الرقم"
  },
  "analysis": {
@@ -4253,7 +4253,7 @@
  },
  "last_good": null,
  "attempts": [],
- "data_stamp_cairo": "2026-12-31 13:21:53",
+ "data_stamp_cairo": "2026-12-31 14:14:59",
  "source": "eac-finance.com",
  "source_note": "مصدر مجاني غير رسمي · تأخير معلن ١٥ دقيقة"
 }
