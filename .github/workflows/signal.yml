@@ -64,8 +64,39 @@ jobs:
       - name: فك ملفات المصدر
         if: steps.gate.outputs.mode != 'skip'
         run: |
+          # ممنوع نرجّع prices6.json لنسخة أقدم: المفكوك بيتكوميت مع الرن وبيشيل شمعة اليوم،
+          # ولو استبدلناه بالـ.gz كل رن بيفضل على آخر شمعة في الـ.gz (شمعة ٢٩).
+          # القاعدة: نستخدم الأحدث (بآخر شمعة) من المفكوك والـ.gz — مفيش أي تغيير في الأرقام.
           for f in officialN prices7 prices6; do
-            if [ -f "$f.json.gz" ]; then gunzip -c "$f.json.gz" > "$f.json"; fi
+            if [ -f "$f.json.gz" ]; then
+              python3 - "$f" <<'PYUNZIP'
+          import gzip, json, os, sys
+
+          f = sys.argv[1]
+          plain, gz = f + '.json', f + '.json.gz'
+
+
+          def last_date(path):
+              try:
+                  if path.endswith('.gz'):
+                      d = json.load(gzip.open(path, 'rt', encoding='utf-8'))
+                  else:
+                      d = json.load(open(path, encoding='utf-8'))
+                  return max((b[-1][0][:10] for b in d.values() if b), default='')
+              except Exception:
+                  return ''
+
+
+          lp = last_date(plain) if os.path.exists(plain) else ''
+          lg = last_date(gz)
+          if lg and (not lp or lg > lp):
+              with gzip.open(gz, 'rt', encoding='utf-8') as src, open(plain, 'w', encoding='utf-8') as dst:
+                  dst.write(src.read())
+              print('%s: فُك من .gz (آخر شمعة %s > %s)' % (f, lg, lp or '-'))
+          else:
+              print('%s: سيبت المفكوك (آخر شمعة %s >= %s)' % (f, lp, lg or '-'))
+          PYUNZIP
+            fi
           done
           ls -lh officialN.json prices7.json prices6.json 2>&1 | tee -a /tmp/run.log
 
