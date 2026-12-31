@@ -1,40 +1,40 @@
 {
- "when": "2026-12-31 14:39",
+ "when": "2026-12-31 19:07",
  "ok": true,
  "steps": [
   {
    "step": "fetch",
    "required": false,
    "ok": true,
-   "seconds": 2.3,
+   "seconds": 3.4,
    "last": "append_bar: added=0 skipped=129 stale=0 date=2026-12-31"
   },
   {
    "step": "card",
    "required": true,
    "ok": true,
-   "seconds": 11.8,
+   "seconds": 15.0,
    "last": "تصنيف: مؤهل 0 · مراقبة 0 · بلا نمط 49 · مستبعد 79 = 128"
   },
   {
    "step": "prebreak",
    "required": false,
    "ok": true,
-   "seconds": 0.8,
+   "seconds": 0.9,
    "last": "انفجار اليوم اللي بعده: 2.04٪ (رفع 5.0×) · استرجاع 16.0٪ من 1094 انفجار"
   },
   {
    "step": "spike_research",
    "required": false,
    "ok": true,
-   "seconds": 1.5,
+   "seconds": 1.4,
    "last": "السطر ده بيتحسب كل تشغيل — لو المحرك رن تاني، بيرجع بنفس الشكل مش بيتمسح."
   },
   {
    "step": "spike_candidates",
    "required": true,
    "ok": true,
-   "seconds": 3.3,
+   "seconds": 3.4,
    "last": "  SNFC   درجة 3 · حركة -1.00٪ · قيمة 0.1× · عن قمة٦٠ -5.3٪ · بناء السيولة ≥ ٢× · انفجار سابق في ٦٠ جلسة · فوق متوسط ٢٠ جلسة بـ٣٪ أو أكتر"
   },
   {

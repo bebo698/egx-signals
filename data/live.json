@@ -1,5 +1,5 @@
 {
- "generated_at_cairo": "2026-12-31 17:09",
+ "generated_at_cairo": "2026-12-31 19:08",
  "attempts": [],
  "session_open": false,
  "state": "ok",
@@ -11,7 +11,7 @@
   "quote_time": "14:29:59",
   "kind": "close",
   "label_ar": "إغلاق رسمي",
-  "generated_at": "2026-12-31 17:09",
+  "generated_at": "2026-12-31 19:08",
   "in_session": false,
   "rule_ar": "وقت الاقتباس هو اللي بيتكتب — مش وقت ما الجوب قرأ السعر"
  },
@@ -28,7 +28,7 @@
    "to_target_pct": 5.74,
    "last_price": 323.26,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -43,7 +43,7 @@
    "to_target_pct": 17.48,
    "last_price": 1.51,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -58,7 +58,7 @@
    "to_target_pct": 21.84,
    "last_price": 6.3,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -73,7 +73,7 @@
    "to_target_pct": 13.44,
    "last_price": 19.2,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -85,7 +85,7 @@
    "level": null,
    "last_price": 730.0,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -97,7 +97,7 @@
    "level": null,
    "last_price": 295.1,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -109,7 +109,7 @@
    "level": null,
    "last_price": 280.08,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -121,7 +121,7 @@
    "level": null,
    "last_price": 149.11,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -133,7 +133,7 @@
    "level": null,
    "last_price": 150.8,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -145,7 +145,7 @@
    "level": null,
    "last_price": 111.19,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -157,7 +157,7 @@
    "level": null,
    "last_price": 101.0,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -169,7 +169,7 @@
    "level": null,
    "last_price": 86.42,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -181,7 +181,7 @@
    "level": null,
    "last_price": 55.45,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -193,7 +193,7 @@
    "level": null,
    "last_price": 52.99,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -205,7 +205,7 @@
    "level": null,
    "last_price": 47.57,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -217,7 +217,7 @@
    "level": null,
    "last_price": 31.0,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -229,7 +229,7 @@
    "level": null,
    "last_price": 29.95,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -241,7 +241,7 @@
    "level": null,
    "last_price": 30.5,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -253,7 +253,7 @@
    "level": null,
    "last_price": 24.49,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -265,7 +265,7 @@
    "level": null,
    "last_price": 23.36,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -277,7 +277,7 @@
    "level": null,
    "last_price": 21.39,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -289,7 +289,7 @@
    "level": null,
    "last_price": 14.5,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -301,7 +301,7 @@
    "level": null,
    "last_price": 13.3,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -313,7 +313,7 @@
    "level": null,
    "last_price": 13.39,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -325,7 +325,7 @@
    "level": null,
    "last_price": 12.98,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -337,7 +337,7 @@
    "level": null,
    "last_price": 9.6,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -349,7 +349,7 @@
    "level": null,
    "last_price": 9.0,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -361,7 +361,7 @@
    "level": null,
    "last_price": 8.82,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -373,7 +373,7 @@
    "level": null,
    "last_price": 6.4,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -385,7 +385,7 @@
    "level": null,
    "last_price": 4.31,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -397,7 +397,7 @@
    "level": null,
    "last_price": 3.0,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -409,7 +409,7 @@
    "level": null,
    "last_price": 2.3,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -421,7 +421,7 @@
    "level": null,
    "last_price": 2.07,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -433,7 +433,7 @@
    "level": null,
    "last_price": 2.04,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -445,7 +445,7 @@
    "level": null,
    "last_price": 1.94,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -457,7 +457,7 @@
    "level": null,
    "last_price": 1.8,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -469,7 +469,7 @@
    "level": null,
    "last_price": 1.73,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -481,7 +481,7 @@
    "level": null,
    "last_price": 1.7,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -493,7 +493,7 @@
    "level": null,
    "last_price": 1.0,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -505,7 +505,7 @@
    "level": null,
    "last_price": 1.44,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -517,7 +517,7 @@
    "level": null,
    "last_price": 1.31,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -529,7 +529,7 @@
    "level": null,
    "last_price": 0.95,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -541,7 +541,7 @@
    "level": null,
    "last_price": 0.79,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -553,7 +553,7 @@
    "level": null,
    "last_price": 0.72,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -565,7 +565,7 @@
    "level": null,
    "last_price": 0.53,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -577,7 +577,7 @@
    "level": null,
    "last_price": 0.51,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -589,7 +589,7 @@
    "level": null,
    "last_price": 0.47,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -601,7 +601,7 @@
    "level": null,
    "last_price": 0.33,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -613,7 +613,7 @@
    "level": null,
    "last_price": 0.31,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -625,7 +625,7 @@
    "level": null,
    "last_price": 0.28,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -637,7 +637,7 @@
    "level": null,
    "last_price": 38.32,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -649,7 +649,7 @@
    "level": null,
    "last_price": 33.9,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -661,7 +661,7 @@
    "level": null,
    "last_price": 21.9,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -673,7 +673,7 @@
    "level": null,
    "last_price": 20.15,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -685,7 +685,7 @@
    "level": null,
    "last_price": 4.0,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -697,7 +697,7 @@
    "level": null,
    "last_price": 0.52,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -709,7 +709,7 @@
    "level": null,
    "last_price": 0.31,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -721,7 +721,7 @@
    "level": null,
    "last_price": 316.02,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -733,7 +733,7 @@
    "level": null,
    "last_price": 221.0,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -745,7 +745,7 @@
    "level": null,
    "last_price": 90.0,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -757,7 +757,7 @@
    "level": null,
    "last_price": 79.3,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -769,7 +769,7 @@
    "level": null,
    "last_price": 45.56,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -781,7 +781,7 @@
    "level": null,
    "last_price": 41.0,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -793,7 +793,7 @@
    "level": null,
    "last_price": 39.5,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -805,7 +805,7 @@
    "level": null,
    "last_price": 36.7,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -817,7 +817,7 @@
    "level": null,
    "last_price": 34.23,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -829,7 +829,7 @@
    "level": null,
    "last_price": 32.65,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -841,7 +841,7 @@
    "level": null,
    "last_price": 33.0,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -853,7 +853,7 @@
    "level": null,
    "last_price": 30.39,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -865,7 +865,7 @@
    "level": null,
    "last_price": 28.35,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -877,7 +877,7 @@
    "level": null,
    "last_price": 24.5,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -889,7 +889,7 @@
    "level": null,
    "last_price": 23.45,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -901,7 +901,7 @@
    "level": null,
    "last_price": 14.19,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -913,7 +913,7 @@
    "level": null,
    "last_price": 14.45,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -925,7 +925,7 @@
    "level": null,
    "last_price": 11.85,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -937,7 +937,7 @@
    "level": null,
    "last_price": 11.01,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -949,7 +949,7 @@
    "level": null,
    "last_price": 10.42,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -961,7 +961,7 @@
    "level": null,
    "last_price": 9.12,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -973,7 +973,7 @@
    "level": null,
    "last_price": 8.07,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -985,7 +985,7 @@
    "level": null,
    "last_price": 7.14,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -997,7 +997,7 @@
    "level": null,
    "last_price": 6.65,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -1009,7 +1009,7 @@
    "level": null,
    "last_price": 5.67,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -1021,7 +1021,7 @@
    "level": null,
    "last_price": 5.54,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -1033,7 +1033,7 @@
    "level": null,
    "last_price": 5.0,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -1045,7 +1045,7 @@
    "level": null,
    "last_price": 2.23,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -1057,7 +1057,7 @@
    "level": null,
    "last_price": 1.4,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -1069,7 +1069,7 @@
    "level": null,
    "last_price": 0.64,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -1081,7 +1081,7 @@
    "level": null,
    "last_price": 305.07,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -1093,7 +1093,7 @@
    "level": null,
    "last_price": 170.0,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -1105,7 +1105,7 @@
    "level": null,
    "last_price": 128.6,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -1117,7 +1117,7 @@
    "level": null,
    "last_price": 94.8,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -1129,7 +1129,7 @@
    "level": null,
    "last_price": 78.09,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -1141,7 +1141,7 @@
    "level": null,
    "last_price": 70.95,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -1153,7 +1153,7 @@
    "level": null,
    "last_price": 58.29,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -1165,7 +1165,7 @@
    "level": null,
    "last_price": 53.53,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -1177,7 +1177,7 @@
    "level": null,
    "last_price": 25.5,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -1189,7 +1189,7 @@
    "level": null,
    "last_price": 25.0,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -1201,7 +1201,7 @@
    "level": null,
    "last_price": 23.14,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -1213,7 +1213,7 @@
    "level": null,
    "last_price": 22.94,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -1225,7 +1225,7 @@
    "level": null,
    "last_price": 17.95,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -1237,7 +1237,7 @@
    "level": null,
    "last_price": 17.33,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -1249,7 +1249,7 @@
    "level": null,
    "last_price": 13.8,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -1261,7 +1261,7 @@
    "level": null,
    "last_price": 12.87,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -1273,7 +1273,7 @@
    "level": null,
    "last_price": 12.63,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -1285,7 +1285,7 @@
    "level": null,
    "last_price": 11.55,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -1297,7 +1297,7 @@
    "level": null,
    "last_price": 11.26,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -1309,7 +1309,7 @@
    "level": null,
    "last_price": 10.35,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -1321,7 +1321,7 @@
    "level": null,
    "last_price": 9.65,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -1333,7 +1333,7 @@
    "level": null,
    "last_price": 9.47,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -1345,7 +1345,7 @@
    "level": null,
    "last_price": 9.6,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -1357,7 +1357,7 @@
    "level": null,
    "last_price": 8.8,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -1369,7 +1369,7 @@
    "level": null,
    "last_price": 8.57,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -1381,7 +1381,7 @@
    "level": null,
    "last_price": 6.53,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -1393,7 +1393,7 @@
    "level": null,
    "last_price": 6.36,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -1405,7 +1405,7 @@
    "level": null,
    "last_price": 6.24,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -1417,7 +1417,7 @@
    "level": null,
    "last_price": 6.19,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -1429,7 +1429,7 @@
    "level": null,
    "last_price": 6.12,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -1441,7 +1441,7 @@
    "level": null,
    "last_price": 5.98,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -1453,7 +1453,7 @@
    "level": null,
    "last_price": 5.64,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -1465,7 +1465,7 @@
    "level": null,
    "last_price": 5.45,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -1477,7 +1477,7 @@
    "level": null,
    "last_price": 5.05,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -1489,7 +1489,7 @@
    "level": null,
    "last_price": 4.15,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -1501,7 +1501,7 @@
    "level": null,
    "last_price": 3.83,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -1513,7 +1513,7 @@
    "level": null,
    "last_price": 1.62,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -1525,7 +1525,7 @@
    "level": null,
    "last_price": 1.39,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -1537,7 +1537,7 @@
    "level": null,
    "last_price": 1.23,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -1549,7 +1549,7 @@
    "level": null,
    "last_price": 1.23,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   },
@@ -1561,7 +1561,7 @@
    "level": null,
    "last_price": 0.45,
    "last_price_at": "2026-12-31 14:29:59",
-   "last_price_generated_at": "2026-12-31 17:09",
+   "last_price_generated_at": "2026-12-31 19:08",
    "last_price_kind": "close",
    "last_price_label_ar": "إغلاق رسمي"
   }

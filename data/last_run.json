@@ -2,9 +2,9 @@
  "event": "push",
  "mode": "daily",
  "engine_outcome": "success",
- "run_id": "52966199335",
- "sha": "65590f3",
- "finished_utc": "2026-12-31T12:40:13Z",
+ "run_id": "53005384374",
+ "sha": "3e283a3",
+ "finished_utc": "2026-12-31T17:08:07Z",
  "log_tail": [
   "OK 2026-12-31 · إشارات النمط المؤهل: 0 · الحالات: {'مراقبة': 1, 'ممنوع': 127}",
   "LIVE ok · 128 سعر · مصدر eac-finance.com",
@@ -13,7 +13,7 @@
   "تليجرام: chat id محفوظ من قبل = 807719797",
   "تليجرام: chat id اتحفظ في data/telegram_chat.json",
   "تليجرام: مفيش لمسة جديدة — مفيش تنبيهات",
-  "ملخص: اتبعت ",
+  "ملخص: بره نافذة الإغلاق (19:08 القاهرة) — مفيش رسالة",
   "push: متوقف لحد ما المفتاح يتظبط",
   "DATA PATH: data-repo (مفيش DATA_REPO_TOKEN)",
   "DATA PATH: skipped (throttled · mode=daily)"
