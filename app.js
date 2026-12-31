@@ -170,7 +170,7 @@
     rich($('hero-note'), h.note || '');
     var cov = cfg.coverage || {};
     if (cov.verified != null) {
-      rich($('coverage'), cov.verified + ' من ' + cov.universe + ' سهم متحققين · ' + arabicDate(cfg.as_of));
+      rich($('coverage'), cov.verified + ' من ' + cov.universe + ' سهم متحققين · ' + arabicDate(covDate(sig)));
     }
     var lg = sig.last_good;
     var staleNow = sig.state !== 'ok';
@@ -191,6 +191,14 @@
     if (cls.total) sm.push('من ' + cls.total + ' سهم في التصنيف');
     if (live && live.session_open) sm.push('الجلسة مفتوحة دلوقتي');
     rich($('sess-meta'), sm.join(' · '));
+  }
+
+  /* تاريخ سطر التغطية: من card_rows.json (نفس مصدر الكارت) — مش من cfg.as_of المكتوب */
+  function covDate(sig) {
+    if (window.__card_date) return window.__card_date;
+    if (sig && sig.data_date) return sig.data_date;
+    var cfg = (sig && sig.engine && sig.engine.config) || {};
+    return cfg.as_of || null;
   }
 
   function arabicDate(iso) {
@@ -635,6 +643,7 @@
     });
     t.appendChild(tb);
     box.appendChild(t);
+
     if (w.excluded && w.excluded.length) {
       var ex = el('div', 'fine excluded');
       ex.appendChild(el('b', null, 'مستثنى: '));
@@ -1439,6 +1448,46 @@
     });
     t.appendChild(tb);
     box.appendChild(t);
+
+    /* نفس الصفوف كروت — بتظهر على العرض الصغير بدل الجدول (مفيش قصّ ولا سحب) */
+    var cards = el('div', 'cand-cards');
+    (sc.rows || []).forEach(function (r) {
+      var cd = el('article', 'cand-card');
+      var top = el('div', 'cc-top');
+      var nm = el('div', 'cc-name');
+      nm.appendChild(el('b', 'tk', r.ticker || ''));
+      nm.appendChild(document.createTextNode(' ' + (r.name || '')));
+      if (r.ambiguous) nm.appendChild(el('span', 'pill amb', 'اجتهاد'));
+      top.appendChild(nm);
+      top.appendChild(el('span', 'cc-rank', '#' + i(r.rank)));
+      cd.appendChild(top);
+      var kv = el('div', 'cc-kv');
+      function pair(k, v, cls) {
+        var w = el('div', 'cc-p');
+        w.appendChild(el('span', 'cc-k', k));
+        w.appendChild(el('span', 'cc-v' + (cls ? ' ' + cls : ''), v));
+        kv.appendChild(w);
+      }
+      var rf2 = ref[r.score] || {};
+      pair('الدرجة', i(r.score));
+      pair('حركة اليوم', pct(r.move_pct), r.move_pct > 0 ? 'up' : (r.move_pct < 0 ? 'down' : ''));
+      pair('قيمة التداول × الوسيط', r.value_multiple == null ? '—' : n(r.value_multiple, 1) + '×');
+      pair('عن قمة ٦٠ جلسة', r.vs_60d_high_pct == null ? '—' : n(r.vs_60d_high_pct, 1) + '٪');
+      pair('عن متوسط ٢٠ جلسة', r.vs_ma20_pct == null ? '—' : n(r.vs_ma20_pct, 1) + '٪');
+      pair('الاحتمال (٢٠٢٢–٢٠٢٦)', r.rate_2022_2026_pct == null ? '—' : n(r.rate_2022_2026_pct, 2) + '٪');
+      pair('الاحتمال (كل السنين)', r.rate_all_pct == null ? '—' : n(r.rate_all_pct, 2) + '٪');
+      pair('الرفع (٢٠٢٢–٢٠٢٦)', rf2.lift_2022_2026 == null ? '—' : n(rf2.lift_2022_2026, 2) + '×');
+      pair('الرفع (كل السنين)', rf2.lift_all == null ? '—' : n(rf2.lift_all, 2) + '×');
+      cd.appendChild(kv);
+      if (r.flags_ar && r.flags_ar.length) {
+        var fl2 = el('p', 'cc-flags');
+        fl2.appendChild(el('b', null, i(r.flags_count) + ' × '));
+        fl2.appendChild(document.createTextNode(r.flags_ar.join(' · ')));
+        cd.appendChild(fl2);
+      }
+      cards.appendChild(cd);
+    });
+    box.appendChild(cards);
 
     if (sc.ambiguous_note_ar) {
       var an = el('p', 'fine ambnote');
@@ -2303,7 +2352,7 @@
     rich($('disclaimer'), cfg.disclaimer || '');
     var cov = cfg.coverage || {};
     var bits = [];
-    if (cov.verified != null) bits.push(cov.verified + ' من ' + cov.universe + ' سهم متحققين (' + cov.listed + ' مدرج) · ' + arabicDate(cfg.as_of));
+    if (cov.verified != null) bits.push(cov.verified + ' من ' + cov.universe + ' سهم متحققين (' + cov.listed + ' مدرج) · ' + arabicDate(covDate(sig)));
     if (cfg.version) bits.push('الحزمة ' + cfg.version);
     if (sig.source) bits.push('مصدر الأسعار: ' + sig.source);
     if (sig.generated_at_cairo) bits.push('آخر تشغيل: ' + sig.generated_at_cairo);
@@ -2665,12 +2714,13 @@
   }
 
   /* ---------- التشغيل ---------- */
-  Promise.all([getJSON('data/signal.json'), getJSON('data/history.json'), getJSON('data/live.json'), getJSON('data/review_v7.json'), getJSON('data/spike_research.json'), getJSON('data/spike_candidates.json'), getJSON('data/prebreak_candidates.json'), getJSON('data/movers_why.json'), getJSON('data/side_model.json')])
+  Promise.all([getJSON('data/signal.json'), getJSON('data/history.json'), getJSON('data/live.json'), getJSON('data/review_v7.json'), getJSON('data/spike_research.json'), getJSON('data/spike_candidates.json'), getJSON('data/prebreak_candidates.json'), getJSON('data/movers_why.json'), getJSON('data/side_model.json'), getJSON('card_rows.json')])
     .then(function (r) {
       var sig = r[0] || { state: 'no_data', signals: [], watch: [], engine: {} };
       var hist = r[1], live = r[2], v7 = r[3], spike = r[4], spikec = r[5], prebreak = r[6];
       var movers = r[7];
       var side = r[8];
+      window.__card_date = (r[9] && r[9].date) || null;
       V7 = v7;
       window.__live = live;
       window.__prebreak = prebreak;

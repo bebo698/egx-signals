@@ -915,3 +915,51 @@ main.wrap > footer, main.wrap > .coverage { display: block !important; }
 .side-kv .k { font-size: 10.5px; color: var(--muted2); }
 .side-kv .v { font-size: 12.5px; color: var(--ink); font-variant-numeric: tabular-nums; }
 @media (max-width:760px){ .side-cand-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+
+/* ---------- جدول مرشحي الانفجار: يدخل جوه البانل على ١٤٤٠ ---------- */
+.cand-tbl { table-layout: fixed; }
+.cand-tbl th, .cand-tbl td {
+  font-size: 11.5px; padding: 6px 5px; line-height: 1.45;
+  white-space: normal; overflow-wrap: anywhere;
+}
+.cand-tbl th, .cand-tbl thead th { font-size: 10.5px; white-space: normal; line-height: 1.35; }
+.cand-tbl thead th { overflow: visible; }
+.cand-tbl th:nth-child(1), .cand-tbl td:nth-child(1) { width: 3.5%; }
+.cand-tbl th:nth-child(2), .cand-tbl td:nth-child(2) { width: 14%; }
+.cand-tbl th:nth-child(3), .cand-tbl td:nth-child(3) { width: 6.5%; }
+.cand-tbl th:nth-child(4), .cand-tbl td:nth-child(4) { width: 20%; }
+.cand-tbl .flags-txt { font-size: 10.5px; line-height: 1.5; }
+.cand-tbl .pill.amb { font-size: 10px; }
+.cand-cards { display: none; }
+
+/* ---------- الموبايل: تبويبات بتلف + الجدول كروت ---------- */
+@media (max-width: 760px) {
+  .topnav { flex-wrap: wrap; overflow-x: visible; row-gap: 5px; padding-bottom: 2px; }
+  .topnav::-webkit-scrollbar { display: none; }
+  .subnav { flex-wrap: wrap; overflow-x: visible; }
+  .cand-tbl { display: none; }
+  .cand-cards { display: block; }
+  /* جدول احتمال الدرجة (spk-tbl) يدخل جوه البانل على الموبايل */
+  .spk-tbl { table-layout: fixed; width: 100%; }
+  .spk-tbl th, .spk-tbl td,
+  .spk-tbl thead th, .spk-tbl tbody td {
+    font-size: 10.5px; padding: 5px 4px; line-height: 1.4;
+    white-space: normal; overflow-wrap: anywhere;
+  }
+  .cand-card {
+    background: var(--row); border: 1px solid var(--line2); border-radius: 11px;
+    padding: 10px 12px; margin: 0 0 8px;
+  }
+  .cc-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .cc-name { color: #fff; font-weight: 700; font-size: 13px; }
+  .cc-rank { color: var(--muted2); font-size: 11px; flex: 0 0 auto; }
+  .cc-kv { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; margin: 8px 0 0; }
+  .cc-p { display: flex; justify-content: space-between; gap: 6px; font-size: 11.5px; border-bottom: 1px dotted rgba(255,255,255,.07); padding-bottom: 2px; }
+  .cc-k { color: var(--muted); }
+  .cc-v { color: #e6f5ee; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .cc-v.up { color: var(--green); }
+  .cc-v.down { color: var(--red); }
+  .cc-flags { margin: 8px 0 0; font-size: 11px; line-height: 1.6; color: var(--muted); }
+  .cc-flags b { color: var(--neon, #00ff88); }
+}
