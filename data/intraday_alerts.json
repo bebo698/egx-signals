@@ -3,6 +3,7 @@
  "keys": {
   "hi:MBSC": true,
   "hi:HELI": true,
-  "lo:GBCO": true
+  "lo:GBCO": true,
+  "lo:MBSC": true
  }
 }
